@@ -1,0 +1,26 @@
+# Phase gates
+
+Each phase needs authorization. Begin with failing acceptance cases. Close with repeatable checks, documented limitations, status and build log. A failed gate requires correction or an explicit scope decision.
+
+|Phase|Deliverable|Exit evidence|
+|---|---|---|
+|0|Planning and compatibility review|Documents present, links checked, assumptions and deferred checks listed.|
+|1|Recheck metadata, resolve isolated locks, create backend and frontend, typed local settings, health route, initial SQLite migration and UI shell.|Clean install from locks, migrate fresh database and restart, test allowed and rejected origins, pytest/HTTPX, Ruff, Vitest, ESLint, typecheck and production build.|
+|2|Versioned ingestion, review, export and deletion.|Synthetic PDF/DOCX/TXT, paste/CSV/JSON round trips, corrupt and oversized rejection, duplicate replay and cascade tests.|
+|3|Pinned encoder, evidence cache, scoring and labeled baseline.|Offline replay, invalidation, deterministic score tests and comparative report per EVALUATION.md.|
+|4|Local templates and optional retrieval-based providers.|Disabled mode makes zero calls. Mock consent, injection, invalid claims, timeouts and 429. Live external tests separately approved.|
+|5|Seven responsive views and tracker.|Playwright covers offline journey, keyboard navigation, narrow viewport and failure recovery.|
+|6|Security review, held-out evaluation, usability and load tests.|Reproduce results, record failures and fix critical findings. Review score interpretation with users.|
+|7|Docker packaging and least-privilege Linux CI configuration.|Rebuild from pins, test loopback and persistent volumes, scan artifacts. Hosted runs and cloud provisioning separate.|
+|8|Release candidate and synthetic demo.|Fresh-machine walkthrough, license and privacy review, verify public claims against evidence, remove personal artifacts. Publication requires approval.|
+
+## Phase 0.5 amendment · Release separation
+
+- Phase 0.5 covers documentation and public research only. Phase 1 remains local. No AWS variables, account login or SDK required for startup, tests or builds.
+- Phases 2–4 keep synthetic fixtures separate from user storage and record reproducible evidence snapshots. Phase 5 separates the local client from a read-only demo adapter. Phase 6 tests profile isolation and excludes snapshot rendering from inference benchmarks.
+- Phase 7 plans GitHub Actions on pull requests and main, standard Linux runners, minimal read permissions, immutable action references and no deploy credentials. Run locked installs, backend tests, lint, type checks, both builds, fixture parity, artifact scans and browser isolation tests. No Amplify builds on development pushes or automatic preview branches.
+- Phase 8 selects a reviewed passing commit and records the static artifact digest. Verify Gen 3 Basic, region, remaining shared allowances, logging exposure, no backend and zero paid integrations. Obtain explicit approval for provisioning and publication. Verify digest, then upload only the staged prebuilt directory. Smoke-test deep links, labels, citations and network requests with the Mac offline. Record usage. On failure halt rollout and seek approval to restore the previous verified artifact. If delivery is paused, wait for reset. No upgrade.
+
+## Phase 1 gate · 2026-12-17
+
+Local foundation verified on macOS ARM64. See BUILD_LOG.md for evidence. Linux CI remains future work. Before Phase 2 data endpoints add session and origin tests, then synthetic parser failure cases, import validation, duplicate and version review, export and deletion tests. No Phase 2 implementation authorized.

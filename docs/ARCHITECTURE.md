@@ -1,0 +1,68 @@
+# ADR 001 · Local modular monolith
+
+Choose a React browser client and one FastAPI process with SQLite. One transaction can save a document and its evidence together. A single writer limits parallel updates, acceptable for one user. Serve built assets on the same origin. In development proxy /api through Vite. Bind both to 127.0.0.1.
+
+|Alternative|Advantage|Reason to defer|
+|---|---|---|
+|Browser-only with IndexedDB and in-browser inference|No local server|Browser storage eviction and variable model support complicate durable evidence and reproducibility.|
+|Hosted API, workers and managed database|Multi-device access and independent scaling|Adds personal data transfer, identity, operational cost and distributed failure modes before demand exists.|
+
+HTTP adapters validate requests and call services. Services own transactions and coordinate parser, embedding and generation interfaces. Pure domain functions normalize facts and compute scores without database or network access. SQLAlchemy repositories map domain records to SQLite. Run expensive parsing in bounded child processes and serialize inference initially. Batch work in small chunks. Measure contention before adding workers. No broker, distributed cache, orchestration platform, retrieval framework or vector service needed.
+
+## Logical schema
+
+Use opaque UUIDs, UTC timestamps, foreign keys enabled per connection and short transactions. Store under ~/Library/Application Support/RoleMatch on Mac or XDG data home on Linux. Keep extracted text, discard raw uploads after parsing.
+
+|Table|Fields beyond primary ID and constraints|
+|---|---|
+|resume, resume_version|label on parent. Child resume_id, sequence, content_hash, parser_version, created_at, unique parent + sequence. Immutable.|
+|evidence, fact|version_id, section, page or paragraph, offsets, exact text. Fact references evidence with type, normalized value, optional date range and review state.|
+|job, job_revision|parent normalized external key when known. Child job_id, title, company, location, source_url, description, imported_at, unique job + digest. Index digest.|
+|requirement|revision_id, source span, kind, normalized concept, optional minimum, review state. Null means unknown.|
+|embedding|evidence or requirement FK exclusively, text hash, encoder SHA, chunk policy, dimension, float32 blob. Unique per owner and configuration.|
+|match_run, assessment, citation|unique version + revision + scoring config hash including model and aliases. Store component values, coverage, eligibility and total. Assessment links run and requirement to outcome. Citation links assessment to evidence and similarity.|
+|draft, application, status_event|draft references run, selected evidence and edits. One application per job with optional submitted version. Append timestamped status events and derive current state.|
+
+Normalize Unicode, whitespace and case for keys only. Prefer source and listing ID, else normalized URL without known tracking parameters. Hash normalized title, company, location and body with SHA-256. Same key and digest skips, changed body creates revision, digest-only collision across sources prompts review. Never merge by title alone. Version deletion cascades derived runs, citations, drafts and vectors, clears submitted version reference and preserves independent job history. Job deletion removes dependent history after preview.
+
+## Retrieval and generation
+
+Evaluate [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) at revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41. Apache-2.0, six-layer English MiniLM, 384 dimensions, truncates beyond 256 word pieces. Preserve license and notices. CPU first on ARM and Linux, no remote code. Split by role and bullet with heading context, subdivide at sentence boundaries under 224 tokens including context, retain offsets. Cache by owner and configuration. Normalize nonzero vectors and multiply against all chunks for exact cosine. Return top three per requirement with stable ID ties. 10,000 vectors use about 15 MB before indexes. Similarity alone cannot prove a credential.
+
+Generation interface accepts reviewed requirements and retrieved snippets only. Disabled returns local templates. Ollama loopback or explicitly enabled Gemini can propose structured operations (move, highlight, omit) on supplied IDs. Validate schema, ownership and allowed operations. Render factual text deterministically from original spans. Reject free-form factual additions. Keep user edits separate. On failure preserve existing draft and offer templates.
+
+## Phase 0.5 deployment boundaries
+
+[ADR 002](ADR-002.md) preserves the local schema, API, AI pipeline and evaluation protocol.
+
+```mermaid
+flowchart TB
+  subgraph Private["Owner device"]
+    UI[Local React] --> API[Loopback FastAPI]
+    API --> DB[(Private SQLite)]
+    API --> ML[Parsing and hybrid retrieval]
+    ML --> RAG[Evidence validation and optional generation]
+    RAG --> OL[Optional local Ollama]
+  end
+  RAG -. approved eligible payload only .-> G[Optional Gemini]
+  subgraph Release["Clean synthetic workspace"]
+    F[Fictional fixtures] --> P[Same locked Python engine]
+    P --> S[Reviewed snapshots]
+    S --> B[Static React demo build]
+  end
+  B --> Q[Tests and explicit release approval]
+  Q --> CDN[Amplify Gen 3 Basic static files]
+  V[Visitor browser] --> CDN
+```
+
+No data path from the owner device to the showcase. No public API, database, SSR, middleware or live inference. Both builds can run without the other. An unavailable CDN has no effect on local startup or stored work.
+
+## Phase 1 implementation
+
+The FastAPI factory owns a SQLAlchemy engine for each lifespan. The API layer returns typed status objects. The readiness service checks the current Alembic head and expected tables using a short connection. Startup creates a private database file if missing but never upgrades it automatically. Liveness can succeed before migrations. The domain module defines evidence, encoder and suggestion interfaces without provider implementations.
+
+SQLite connections enable foreign keys, a five-second busy timeout and write-ahead logging (WAL). WAL lets a reader keep its snapshot while another connection writes. SQLite still serializes writers. Keep the database and sidecar files on local storage. Use engine.begin() for a short unit of work, automatically rolling back exceptions. Keep parsing and network calls outside transactions. SQLite stores UTC creation times without a timezone suffix. Future API serializers must explicitly mark them UTC.
+
+Migration aba80706e3fe establishes resume, resume_version, evidence, job, job_revision, requirement, match_run, application and status_event. Evidence locator and requirement source_span are reserved for parser locations. Facts, vectors, component assessments, citations and drafts wait for their owning phases. SQLAlchemy Core keeps storage separate from domain types. A PostgreSQL port would still require dialect and migration review.
+
+Vite selects a local or demo module at build time. The local client uses a four-second timeout per concurrent probe. A successful API response alone cannot prove database readiness. Demo mode imports no live client. The only current endpoints are read-only diagnostics and OpenAPI JSON. Session protection for data access remains a Phase 2 prerequisite.

@@ -1,0 +1,7 @@
+# Changelog
+
+## Unreleased · 0.1.0
+
+- Documented local operation and the optional synthetic portfolio profile.
+- Added health, readiness, correlation IDs, local database migration and the responsive navigation shell.
+- Added locked environments and isolated API, persistence, component and browser tests.
