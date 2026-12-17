@@ -32,7 +32,12 @@ test("demo only requests static assets", async ({ page }) => {
   await page.goto("http://127.0.0.1:4173");
   await expect(page.locator("header")).toContainText("Synthetic demo");
   await expect(page.getByText("Check again")).toHaveCount(0);
-  for (const name of ["Resume Library", "Job Inbox", "Settings"]) {
+  for (const name of [
+    "Resume Library",
+    "Job Inbox",
+    "Settings",
+    "Match Details",
+  ]) {
     await page.locator("nav").getByRole("link", { name }).click();
     await expect(page.locator("input[type=file]")).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Export data" })).toHaveCount(
@@ -88,4 +93,50 @@ test("private ingestion and review", async ({ page }) => {
   page.once("dialog", (dialog) => dialog.accept());
   await page.getByRole("button", { name: "Delete all data" }).click();
   await expect(page.getByText("All data deleted.")).toBeVisible();
+});
+
+test("local matching and saved report", async ({ page }) => {
+  test.skip(
+    process.env.ROLEMATCH_REAL_MODEL !== "1",
+    "requires installed offline encoder",
+  );
+  await page.goto("http://127.0.0.1:5173/#resumes");
+  await page
+    .getByLabel("Resume file")
+    .setInputFiles({
+      name: "fixture.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(
+        "Experience\nMaintained Linux servers with Python. I require sponsorship.",
+      ),
+    });
+  await page.getByRole("button", { name: "Upload resume" }).click();
+  await page.getByRole("button", { name: "Confirm all evidence" }).click();
+  await expect(page.getByLabel("Version history")).toContainText("Version 2");
+  await page.locator("nav").getByText("Job Inbox").click();
+  await page.getByLabel("Job title").fill("Test reliability");
+  await page
+    .getByLabel("Description")
+    .fill(
+      "Required: Linux\nPreferred: Terraform\nYou will operate servers.\nEligibility: No sponsorship available",
+    );
+  await page.getByRole("button", { name: "Import job", exact: true }).click();
+  await expect(page.getByText(/1 · created/)).toBeVisible();
+  await page.locator("nav").getByText("Match Details").click();
+  await page.getByLabel("Test reliability").check();
+  await page.getByRole("button", { name: "Run matching" }).click();
+  await expect(page.getByText("Eligibility · conflict")).toBeVisible({
+    timeout: 25000,
+  });
+  await expect(page.getByText("missing", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Maintained Linux/).first()).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByText("Test reliability", { exact: false }).last(),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: /Open saved/ })
+    .first()
+    .click();
+  await expect(page.getByText("Eligibility · conflict")).toBeVisible();
 });

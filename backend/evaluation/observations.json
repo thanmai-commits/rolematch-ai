@@ -1,0 +1,27 @@
+{
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "lock": "819a685b8788a34556f355323b795c9778d79dfd6b33336e55c9a378ec3abcfe",
+  "threads": 2,
+  "rss_before_mib": 100.8,
+  "cold_ms": 2112.81,
+  "encode16": {
+    "n": 20,
+    "median_ms": 6.774
+  },
+  "retrieve16": {
+    "n": 100,
+    "median_ms": 0.004
+  },
+  "uncached": {
+    "n": 10,
+    "median_ms": 12.683
+  },
+  "cached": {
+    "n": 30,
+    "median_ms": 0.797
+  },
+  "batch10_ms": 37.41,
+  "peak_mib": 565.7
+}

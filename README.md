@@ -1,10 +1,20 @@
 # RoleMatch AI
 
-A local workspace for comparing technical jobs with evidence from a resume. Phase 2 supports resume versions, job imports, review, JSON export and deletion. Matching, generation and tracking remain future work.
+A local workspace for comparing technical jobs with evidence from a resume. Phase 3 compares versioned resumes with job descriptions offline. Inspect supporting evidence, related passages, missing requirements, coverage and eligibility. Generation and application tracking remain future work.
 
 ## Local setup
 
-Use Python 3.15, uv, Node 26.15 and npm 11. Tested on Apple Silicon. Start from the repository root in each terminal. Installation needs internet access. Running the installed application needs no cloud credentials, Docker, model downloads or paid services.
+Use Python 3.15, uv, Node 26.15 and npm 11. Tested on Apple Silicon. Start from the repository root in each terminal. Installation needs internet access. Ordinary startup needs no model download, Docker, account or paid service. New semantic matches require the explicit one-time setup below.
+
+### One-time model setup
+
+From the project root, in a separate terminal or subshell, run
+
+```sh
+(cd backend && uv sync --locked --no-build && .venv/bin/python -m rolematch.model_setup)
+```
+
+Downloads the pinned MiniLM snapshot including approximately 91 MB of safetensors weights into ~/.cache/rolematch. Existing files are verified locally. Set ROLEMATCH_MODEL_HOME to a private absolute cache directory outside the checkout in both setup and server terminals to override. A failed checksum stops loading. Preserve the failed directory for investigation and use a fresh cache location to retry. No automatic downloads during startup, tests or scoring.
 
 ### Terminal 1 · API
 
@@ -46,6 +56,20 @@ Platform Engineer,Preferred: SQL,Fictional Labs,job-2
 
 The app discards original uploads after extraction. Text, evidence, facts and metadata are private but unencrypted. The session protects browser requests on a trusted machine. Keep other local software trusted and never expose either server. Use the Chrome tests for verification with no personal data.
 
+## Try a match
+
+Upload a TXT with an Experience heading and a second line reading “2021-01 to 2024-12 Maintained Linux servers with Python.” Check the extraction and click Confirm all evidence. In Job Inbox paste the following lines under a fictional SRE title.
+
+```text
+Required: Linux
+Preferred: Terraform
+You will maintain production servers.
+Required: 5 years of experience with Python
+Eligibility: No sponsorship available
+```
+
+Review the listing. In Match Details choose the reviewed version and a job, then Run matching. Inspect coverage, citations and the experience shortfall. Eligibility should remain unknown. Repeat for the cached report. Review a new revision and reopen the old match to see Historical. Use Settings export to inspect reports without raw vectors. The [evaluation report](docs/EVALUATION_REPORT.md) describes the provisional evidence and limits.
+
 ## Verify from the repository root
 
 Stop development services before the browser suite. The tests use temporary databases. Chrome must already be installed for Playwright.
@@ -55,6 +79,13 @@ Stop development services before the browser suite. The tests use temporary data
 (cd backend && ROLEMATCH_DATA_DIR=$(mktemp -d) && export ROLEMATCH_DATA_DIR && .venv/bin/alembic upgrade head && .venv/bin/alembic current && .venv/bin/alembic check)
 (cd frontend && npm test && npm run lint && npm run typecheck && npm run build)
 (cd frontend && npm run test:e2e)
+```
+
+Ordinary unit tests skip the real-model check. With the approved snapshot already installed, run the opt-in suites below. Native CPU execution requires a host that allows Torch's native libraries.
+
+```sh
+(cd backend && ROLEMATCH_REAL_MODEL=1 .venv/bin/python -m pytest -q)
+(cd frontend && ROLEMATCH_REAL_MODEL=1 npm run test:e2e)
 ```
 
 The local production build in frontend/dist expects a same-origin /api/v1 proxy. The separate frontend/dist-demo build uses a static adapter and has no live API or examples yet. Build it with npm run build:demo in frontend. Neither build publishes anything.

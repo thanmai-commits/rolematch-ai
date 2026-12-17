@@ -30,3 +30,9 @@ Local foundation verified on macOS ARM64. See BUILD_LOG.md for evidence. Linux C
 Session checks preceded ingestion. Completed local resume versions, job imports, review, scoped deletion, export and isolated browser workflows. Synthetic generation remains entirely in memory. The owner approved discarding original uploads. Recheck boundary tests before any changes to the parser or deployment profile.
 
 Phase 3 awaits separate approval. Start with synthetic labels, keyword baseline and evidence checks before comparing pinned local embeddings and the proposed hybrid score. Test offline caching, invalidation on edits and deletions, coverage and eligibility. No model download in Phase 2.
+
+## Phase 3 gate · 2026-12-17
+
+Passed local execution and provisional synthetic evaluation. Baseline and holdout results, failure cases and reproduction steps are in EVALUATION_REPORT.md. Human review is outstanding. Keep v1 immutable. Linux execution, resource limits under sustained concurrency and real document quality require future work.
+
+Phase 4 requires explicit authorization. Start with approved evidence only, deterministic draft operations, rejection of unsupported facts and privacy tests. Optional providers remain disabled. No deployment or paid requests authorized.

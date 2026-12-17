@@ -34,8 +34,8 @@ def error(request, status, message=None):
         409: "Stale revision or identity conflict",
         413: "Size or resource limit exceeded",
         415: "Unsupported file or media type",
-        429: "Parser busy. Retry shortly.",
-        504: "Parsing time limit reached",
+        429: "Local processing busy. Retry shortly.",
+        504: "Processing deadline reached. Retry shortly.",
         404: "Not found",
         405: "Method not allowed",
         422: "Invalid request",
@@ -58,7 +58,8 @@ def bounded_review(request):
         and length.isascii()
         and length.isdigit()
         and len(length) <= 6
-        and int(length) <= 262144
+        and int(length)
+        <= (2048 if request.scope["path"].endswith("/matches") else 262144)
     )
 
 
@@ -75,13 +76,15 @@ async def guard(request, call_next):
         response = error(request, 403)
     elif (
         request.method == "POST"
-        and request.scope["path"].endswith(("/review", "/revisions"))
+        and request.scope["path"].endswith(("/review", "/revisions", "/matches"))
         and not bounded_review(request)
     ):
         response = error(request, 413)
     else:
         try:
             response = await call_next(request)
+        except TimeoutError:
+            response = error(request, 504)
         except Exception:  # noqa: BLE001 - final HTTP boundary must suppress sensitive details
             response = error(request, 500)
     if getattr(request.state, "checkpoint_pending", False):
@@ -90,7 +93,16 @@ async def guard(request, call_next):
     response.headers["X-Request-ID"] = request.state.request_id
     log.info(
         json.dumps(
-            {"request_id": request.state.request_id, "status": response.status_code}
+            {
+                "request_id": request.state.request_id,
+                "status": response.status_code,
+                "category": {
+                    500: "unexpected_error",
+                    504: "deadline",
+                    503: "unavailable",
+                    429: "capacity",
+                }.get(response.status_code, "request"),
+            }
         )
     )
     return response

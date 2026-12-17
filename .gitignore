@@ -44,3 +44,9 @@ rolematch-private*.json
 *jobs*.json
 *job-import*.json
 *.jsonl
+*.safetensors
+*.onnx
+*.pt
+*.npy
+*.npz
+*.bin

@@ -26,3 +26,20 @@ Compare normalized keyword coverage, semantic alone and hybrid on identical pool
 Record commit, locks, model SHA, OS, chip, RAM, power mode, threads, seed, input sizes and cache state. Separate cold start, parsing by format, embedding by chunk count, uncached pair, cached pair, end-to-end API, optional generation by provider and batch jobs/second. Use synthetic 1/3/10-page documents and 10/100/1,000 jobs. Clear only isolated test caches. Report cold runs separately. For warm tests use 10 warmups then three 60-second samples per level, recording counts, p50/p95/p99, failures, timeouts, CPU and peak memory. Avoid tail claims with sparse samples.
 
 Increase local concurrency 1, 5, 10, 25 then double only with headroom. Stop on memory pressure, sustained errors above 1% or runaway queues. Distinguish active evaluations from queued requests. Sub-500 ms and 1,000+ concurrent evaluations remain unverified targets. No benchmark has run.
+
+## Phase 3 execution
+
+See the [reproducible evaluation report](EVALUATION_REPORT.md). This supersedes the planning statement that no preliminary measurements exist. Full Phase 6 load tests remain outstanding.
+
+Frozen relevance rubric, assessed for technical fit independently of eligibility
+
+|Grade|Guidance|
+|---|---|
+|0|Unrelated duties and no material supporting evidence.|
+|1|Adjacent responsibilities or isolated overlap with major gaps.|
+|2|Credible adjacent fit with material supporting evidence and some gaps.|
+|3|Directly aligned work and strong support for the main technical needs.|
+
+Aliases and skill boundaries are versioned in backend/rolematch/aliases.json. Distinct skill groups within each kind count once. Explicit OR alternatives share a group. Negations, objectives and ambiguous wording can cause abstention. A known unsupported criterion contributes zero in its applicable dimension. Unknown classifications remain visible. Coverage describes available dimensions, not certainty. Scores below 50% coverage are partial. A zero denominator produces no score.
+
+v1 recognizes limited English formats. A responsibility must have recognizable duty wording. Experience uses only reviewed experience text containing an explicit YYYY-MM to YYYY-MM or present interval and the target skill on the same line. Count inclusive calendar months once across overlaps, with present frozen to December 2026. Generic tenure and explicit seniority criteria have conservative rules. Unknown duration means zero support and an unknown diagnostic. Education is literal degree-level evidence. Eligibility recognizes reviewed explicit sponsorship statements for no-sponsorship clauses. Other conditions such as clearances stay unknown. Do not use these heuristics as credential verification, hiring probabilities or ATS scores.

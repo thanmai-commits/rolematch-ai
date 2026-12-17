@@ -1,3 +1,4 @@
+import { Matches } from "./Matches";
 import { useState, useEffect, type FormEvent } from "react";
 import {
   read,
@@ -126,6 +127,20 @@ function Review({
             Save review
           </button>
         )}
+        {current && entries.length > 0 && (
+          <button
+            onClick={() =>
+              save(path + (resume ? "/review" : "/revisions"), {
+                changes: Object.fromEntries(
+                  entries.map((x) => [x.id, changes[x.id] ?? x.category]),
+                ),
+                [resume ? "base_version_id" : "base_revision_id"]: id,
+              })
+            }
+          >
+            {resume ? "Confirm all evidence" : "Confirm all classifications"}
+          </button>
+        )}
         {resume && (
           <button className="danger" onClick={() => erase("versions/" + id)}>
             Delete version
@@ -140,6 +155,9 @@ function Review({
 }
 
 export function Workspace({ view }: { view: string }) {
+  return view === "matches" ? <Matches /> : <Library view={view} />;
+}
+function Library({ view }: { view: string }) {
   const [page, setPage] = useState<Page>();
   const [offset, setOffset] = useState(0);
   const [item, setItem] = useState<Detail>();

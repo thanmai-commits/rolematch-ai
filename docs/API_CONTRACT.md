@@ -54,4 +54,20 @@ Both review bodies require a fixed Content-Length up to 256 KiB, one to 2,000 ch
 
 Batch rows require nonblank title (300 characters maximum) and description (50,000). Optional company, location and external_id allow 300 characters each. Optional source_url is HTTP(S) only, maximum 2,048 characters, no embedded credentials. Extra fields yield invalid. Malformed containers fail before any writes. Valid rows commit independently. A conflict points to a saved listing for review and never merges it automatically. An old replay may identify a historical revision without changing the current one. New source-free content cannot be linked reliably across edits.
 
-The earlier matching, drafting, application, gap and settings endpoints remain proposals. Settings in Phase 2 uses export and deletion directly.
+At Phase 2 the matching, drafting, application, gap and settings endpoints remained proposals. Settings in Phase 2 uses export and deletion directly.
+
+## Phase 3 · Private matching
+
+All matching paths use the same cookie, session header and origin checks as Phase 2. One pair per POST. The UI submits up to five sequential requests. Never put resume text or tokens in a URL.
+
+|Route|Behavior|
+|---|---|
+|POST /matches|Fixed JSON body up to 2,048 bytes with version_id and revision_id UUIDs plus optional scoring_profile hybrid-v1. Returns 201 on creation, 200 on reuse or joining identical work.|
+|GET /matches/{id}|Saved match with current historical status. No model needed. Deleted IDs yield 404.|
+|GET /matches|Optional version_id, cursor offset and limit 1–100 (default 25). Returns items and next_cursor. Score descending then UUID ascending. Separate partial and historical entries in the client before presenting a ranking.|
+
+Each summary has id, title, version_id, revision_id, scoring_profile, historical, score (nullable 0–100), coverage (0–1), partial and eligibility. Detail adds components, model and revision, reference date, policy, configuration hash, warnings, role_citations and assessments. Each assessment identifies the exact job text, requirement UUID, span, reviewed flag, group, state, citations and up to three related candidates. Evidence citations use the enclosing version_id, evidence_id, exact text, locator and zero-based exclusive-end offsets. Only candidates carry cosine similarity. Job review now records explicit per-line confirmation.
+
+An unavailable model or malformed vector yields 503. Oversized bodies, over 512 chunks or oversized reports yield 413. Busy returns 429. Deadline returns 504. Retry an identical pair to check whether work finished. A concurrent owner deletion yields 404. A new version preserves prior matches as historical.
+
+GET /export now emits schema_version 3. Includes match_run and match_report with evidence text and configuration identities. Never includes embedding, model files, secrets or sessions. Deletion of a version or revision removes linked results and that owner's cached chunks by foreign key.

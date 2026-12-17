@@ -3,12 +3,15 @@
 from uuid import uuid4
 
 from sqlalchemy import (
+    JSON,
+    Boolean,
     CheckConstraint,
     Column,
     DateTime,
     Float,
     ForeignKey,
     Integer,
+    LargeBinary,
     MetaData,
     String,
     Table,
@@ -85,6 +88,7 @@ requirement = entity(
     required("kind"),
     required("concept"),
     required("source_span"),
+    Column("reviewed", Boolean, nullable=False, server_default="0"),
     CheckConstraint("kind IN ('required','preferred','eligibility','unknown')"),
 )
 match_run = entity(
@@ -144,4 +148,33 @@ source = Table(
     Column("external_id", String),
     Column("content_hash", String, index=True, nullable=False),
     UniqueConstraint("job_id", "sequence"),
+)
+
+
+embedding = entity(
+    "embedding",
+    Column("evidence_id", Uuid, ForeignKey("evidence.id", ondelete="CASCADE")),
+    Column("requirement_id", Uuid, ForeignKey("requirement.id", ondelete="CASCADE")),
+    required("chunk_index", Integer),
+    required("start", Integer),
+    required("end", Integer),
+    required("text_hash"),
+    required("model"),
+    required("revision"),
+    required("policy"),
+    required("config_hash"),
+    required("dimension", Integer),
+    required("vector", LargeBinary),
+    CheckConstraint("(evidence_id IS NULL) != (requirement_id IS NULL)"),
+    CheckConstraint("dimension=384 AND length(vector)=1536"),
+    UniqueConstraint("evidence_id", "config_hash", "chunk_index"),
+    UniqueConstraint("requirement_id", "config_hash", "chunk_index"),
+)
+report = Table(
+    "match_report",
+    metadata,
+    Column(
+        "run_id", Uuid, ForeignKey("match_run.id", ondelete="CASCADE"), primary_key=True
+    ),
+    required("payload", JSON),
 )

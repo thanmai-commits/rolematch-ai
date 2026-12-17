@@ -39,3 +39,27 @@ Frontend commands from frontend/
 - npm ci --ignore-scripts installed 179 packages and reported zero known vulnerabilities. npm test passed 4 cases. npm run lint, npm run typecheck and npm run build passed. npm run test:e2e built the static demo and passed 3 Chrome checks in 3.8 s. Two earlier locator issues were fixed by targeting visible annotations and navigation specifically. Tests cover real proxy, mobile navigation, upload, review, CSV, paste, duplicate, export, confirmed clear and static requests. Vite still warns about Lucide client directives.
 - Linux execution, large real-world document fidelity, adversarial penetration testing and formal load benchmarks were not performed. Automated verification used synthetic inputs and temporary storage.
 - git diff --check, local documentation links, common credential pattern scan and Git ignore spot checks passed. No changes to the foundation migration. React's own form runtime contains FormData in both bundles. The targeted check found private API, upload and session markers in local JS only. No listeners remained on 5173, 8000 or 4173.
+
+## 2026-12-17 · Phase 3
+
+Initial clean main at 93f6bd0. Reviewed prior decisions, implementation and security controls. All database work used isolated temporary directories. No hosted inference, private documents, AWS resources, deployments, commits or pushes.
+
+Backend commands from backend/
+- Verified release and license metadata and pinned Hugging Face snapshot metadata before installation. uv add --no-build sentence-transformers==6.3.0 torch==2.16.0 transformers==5.27.1 numpy==2.5.5 scikit-learn==1.10.0 safetensors==0.8.0 installed 34 new packages. uv sync --locked --no-build and uv pip check passed for 66 installed packages. uv audit --locked reported no known vulnerabilities or adverse statuses in 85 packages (informational, uv labels audit experimental). Actual imports and CPU tensor operation succeeded. Linux filenames inspected, runtime untested.
+- .venv/bin/python -m rolematch.model_setup verified 11 files. Restricted native execution failed with Xbyak error 11. Native host execution succeeded with offline mode. Output shape (1,384), two special tokens. No change to system Python.
+- Deadline regression already returned 504. Unexpected-error category test failed initially. Added safe categories and timeout fallback, replaced private multipart buffer access with public callbacks. Negative tests preceded scoring, matching routes and frontend reporting. A test caught unrelated dated work counting toward unknown technology tenure. Restricted generic dates to explicit generic tenure and verified unchanged evaluation output.
+- .venv/bin/python -m evaluation.freeze > evaluation/corpus-v1.json followed by shasum -a 256 evaluation/corpus-v1.json > evaluation/v1.sha256 before predictions. SHA-256 3f4566f595fbf882ab3b17af2c4cae2abd31beef9078029064840df171ba8195. .venv/bin/python -m evaluation.run --keyword > evaluation/keyword-v1.json before hybrid execution. .venv/bin/python -m evaluation.run twice yielded identical results. .venv/bin/python -m evaluation.observe measured sequential synthetic samples. See EVALUATION_REPORT.md. .venv/bin/python -m evaluation.review emitted 360 blind rows with empty judgment fields. No independent reviewer.
+- With ROLEMATCH_DATA_DIR=$(mktemp -d) exported, .venv/bin/alembic upgrade 27ff7287846e then upgrade head, current and check reached 17173c4e34f6. Downgrade 27ff7287846e and re-upgrade head followed by check passed. Existing revisions unchanged.
+- .venv/bin/python -m pytest -q passed 57 with one opt-in skip. ROLEMATCH_REAL_MODEL=1 .venv/bin/python -m pytest -q passed 58 with no skips in 5.96 seconds. Three native binding deprecation warnings for duplicate Py_tp_repr slots. Includes network-denied real inference, overlapping dates, stale results, invalid vectors, cache identity, deletion during work, cancellation and capacity. .venv/bin/ruff check . and .venv/bin/ruff format --check . passed.
+
+Frontend commands from frontend/
+- npm ci --ignore-scripts installed 179 packages and reported zero known vulnerabilities. npm test passed five cases. npm run lint, npm run typecheck and npm run build passed. ROLEMATCH_REAL_MODEL=1 npm run test:e2e built the static demo and passed four Chrome tests in 6.6 seconds including a real CPU match, conflict, persisted report and private-network interception on demo pages. Existing Lucide client-directive warnings remain. No frontend dependency changes.
+
+### 2026-12-17 · Phase 3 owner verification
+
+The project owner reported completing the manual acceptance walkthrough and reproducing the evaluation locally.
+
+- In `backend/`, `ROLEMATCH_REAL_MODEL=1 .venv/bin/python -m pytest -q` passed 58 tests in 5.73 seconds with three warnings.
+- In `frontend/`, `ROLEMATCH_REAL_MODEL=1 npm run test:e2e` passed four tests.
+
+The local corpus passed `shasum -a 256 -c evaluation/v1.sha256` from `backend/`. The results file matched the original run’s SHA-256 digest `5f4142370f3f6d3a01a82b8ad76c54c85b8826686c87f9abe44d42200b83873a`. Independent human review of the relevance labels remains outstanding.

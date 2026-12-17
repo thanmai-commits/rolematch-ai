@@ -68,3 +68,49 @@ it("keeps session tokens out of URLs and does not replay failed writes", async (
     "/api/v1/jobs",
   ]);
 });
+
+it("separates partial reports and renders historical evidence as text", async () => {
+  const { Report } = await import("./Matches");
+  const root = createRoot(el);
+  await act(async () =>
+    root.render(
+      <Report
+        value={{
+          id: "test",
+          title: "SRE",
+          historical: true,
+          partial: true,
+          score: null,
+          coverage: 0,
+          eligibility: "unknown",
+          role_citations: [],
+          warnings: [],
+          components: { role: null },
+          assessments: [
+            {
+              requirement: "Linux",
+              state: "missing",
+              kind: "required",
+              source_span: "0:5",
+              citations: [],
+              candidates: [
+                {
+                  text: "<img>",
+                  locator: "line 1",
+                  start: 0,
+                  end: 5,
+                  similarity: 0.2,
+                },
+              ],
+            },
+          ],
+        }}
+      />,
+    ),
+  );
+  expect(el.textContent).toContain("Historical");
+  expect(el.textContent).toContain("Partial");
+  expect(el.textContent).toContain("<img>");
+  expect(el.querySelector("img")).toBeNull();
+  await act(() => root.unmount());
+});

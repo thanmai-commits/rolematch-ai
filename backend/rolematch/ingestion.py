@@ -81,14 +81,21 @@ class MemoryForm(MultiPartParser):
     def on_end(self):
         self.complete = True
 
-    def on_header_end(self):
-        self.header_bytes += (
-            len(self._current_partial_header_name)
-            + len(self._current_partial_header_value)
-            + 4
-        )
+    def count(self, size):
+        self.header_bytes += size
         if self.header_bytes > 8192:
             raise MultiPartException("Excessive headers")
+
+    def on_header_field(self, data, start, end):
+        self.count(end - start)
+        super().on_header_field(data, start, end)
+
+    def on_header_value(self, data, start, end):
+        self.count(end - start)
+        super().on_header_value(data, start, end)
+
+    def on_header_end(self):
+        self.count(4)
         super().on_header_end()
 
 
@@ -233,7 +240,7 @@ def revise(request: Request, parent: UUID, body: JobReview) -> JobDetail:
 
 def records(engine):
     with engine.connect() as c:
-        yield '{"schema_version":2'
+        yield '{"schema_version":3'
         for name in (
             "resume",
             "resume_version",
@@ -245,6 +252,7 @@ def records(engine):
             "listing_source",
             "requirement",
             "match_run",
+            "match_report",
             "application",
             "status_event",
         ):

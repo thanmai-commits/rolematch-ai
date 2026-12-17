@@ -263,6 +263,7 @@ def review(engine, parent, body):
         items = [
             dict(
                 kind=body.changes.get(r.id, r.kind),
+                reviewed=r.reviewed or r.id in body.changes,
                 concept=r.concept,
                 source_span=r.source_span,
             )

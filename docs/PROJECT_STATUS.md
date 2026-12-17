@@ -1,10 +1,16 @@
-# Phase 2 · local ingestion complete
+# Phase 3 · offline matching complete
 
-Start with the [local setup](../README.md). Phase 3 requires new authorization. No personal database was migrated during verification. No hosted deployment or performance evidence yet.
+Start with the [local setup](../README.md). Phase 4 requires separate authorization. No personal database was migrated. No hosted deployment.
+
+On 2026-12-17 the project owner completed the manual walkthrough and reproduced the evaluation. The owner’s real-model runs passed all 58 backend tests and all four browser tests. See the [acceptance record](BUILD_LOG.md). Independent review of the synthetic relevance labels remains open.
+
+Head 17173c4e34f6 adds the local cache and reports. The optional setup command is required for new matches. The local-only Match Details view handles reviewed snapshots, comparisons and saved results. Read the [synthetic evaluation](EVALUATION_REPORT.md) before citing results. No human labels or load guarantees. The static demo remains isolated.
+
+## Historical Phase 2 gate
 
 Verified with temporary databases on macOS ARM64. Head 27ff7287846e extends the foundation. Resume Library and Job Inbox now import, review and delete local records. Settings exports JSON and clears local data with confirmation. No changes to AWS or AI provider state. Public demo is still static and has no private client. See [execution evidence](BUILD_LOG.md) and [remaining risks](THREAT_MODEL.md).
 
-Next proposed scope is Phase 3 evaluation and local matching. Preserve the unreviewed and unknown states and never treat a category prediction as proof. No Phase 3 work is authorized.
+The Phase 2 gate required preserving unknowns and distinguishing related passages from evidence.
 
 ## Design index
 

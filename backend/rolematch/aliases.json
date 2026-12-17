@@ -1,0 +1,17 @@
+{
+ "version":1,
+ "skills":{
+ "aws":["amazon web services"],"azure":["microsoft azure"],"gcp":["google cloud platform"],
+ "go":["golang"],"javascript":["js"],"java":[],"typescript":["ts"],"python":[],"rust":[],
+ "kubernetes":["k8s"],"cka":["certified kubernetes administrator"],"docker":[],"helm":[],
+ "terraform":[],"linux":[],"redis":[],"sql":["postgresql","postgres","mysql"],"ansible":[],
+ "dns":[],"prometheus":[],"grafana":[],"actions":["github actions"],"jenkins":[],
+ "bash":[],"git":[],"c++":[],"c#":[],"react":[],"fastapi":[],"ci/cd":["continuous integration and delivery"]
+ },
+ "roles":{
+ "cloud":["cloud","cloud infrastructure"],"backend":["backend","back-end"],
+ "devops":["devops","delivery engineer","release engineer","build engineer"],
+ "reliability":["sre","site reliability","reliability engineer"],
+ "platform":["platform","developer portal"],"infrastructure":["infrastructure","systems engineer","network operations","network engineer"]
+ }
+}

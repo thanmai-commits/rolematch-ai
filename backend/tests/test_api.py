@@ -73,3 +73,4 @@ async def test_unexpected_error(tmp_path, caplog):
         assert r.status_code == 500
         assert r.json()["request_id"] in caplog.text
         assert "PRIVATE" not in caplog.text + r.text
+        assert "unexpected_error" in caplog.text

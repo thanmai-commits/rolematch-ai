@@ -1,0 +1,1345 @@
+{
+  "version": 1,
+  "provenance": "AI-authored provisional labels, zero independent reviewers",
+  "profiles": [
+    {
+      "role": "cloud",
+      "split": "dev",
+      "lines": [
+        "Senior Cloud Engineer 2020-01 to 2025-12. Built private networks on Amazon Web Services.",
+        "Provisioned subnets using Terraform and Python."
+      ],
+      "support": [
+        [
+          "aws"
+        ],
+        [
+          "terraform",
+          "python"
+        ]
+      ]
+    },
+    {
+      "role": "backend",
+      "split": "dev",
+      "lines": [
+        "Backend Engineer. Implemented checkout services in Java and SQL.",
+        "Reduced request latency with Redis. No JavaScript experience."
+      ],
+      "support": [
+        [
+          "java",
+          "sql"
+        ],
+        [
+          "redis"
+        ]
+      ]
+    },
+    {
+      "role": "devops",
+      "split": "dev",
+      "lines": [
+        "Junior DevOps Engineer 2025-01 to 2025-08. Built Docker images.",
+        "Automated releases with GitHub Actions and Bash."
+      ],
+      "support": [
+        [
+          "docker"
+        ],
+        [
+          "actions",
+          "bash"
+        ]
+      ]
+    },
+    {
+      "role": "sre",
+      "split": "dev",
+      "lines": [
+        "Site Reliability Engineer. Investigated Linux production incidents.",
+        "Established alerts and error budgets in Prometheus using Python."
+      ],
+      "support": [
+        [
+          "linux"
+        ],
+        [
+          "prometheus",
+          "python"
+        ]
+      ]
+    },
+    {
+      "role": "platform",
+      "split": "dev",
+      "lines": [
+        "Platform Engineer. Shipped a Kubernetes developer portal in Go.",
+        "Standardized container deployment with Helm and Docker. No CKA certification."
+      ],
+      "support": [
+        [
+          "kubernetes",
+          "go"
+        ],
+        [
+          "helm",
+          "docker"
+        ]
+      ]
+    },
+    {
+      "role": "infra",
+      "split": "dev",
+      "lines": [
+        "Infrastructure Engineer. Operated Linux routers with Ansible.",
+        "Automated DNS changes using Bash. I require sponsorship."
+      ],
+      "support": [
+        [
+          "linux",
+          "ansible"
+        ],
+        [
+          "dns",
+          "bash"
+        ]
+      ]
+    },
+    {
+      "role": "cloud",
+      "split": "holdout",
+      "lines": [
+        "2021-02 to 2026-06 | Cloud infrastructure: migrated workloads to Azure using IaC with Terraform.",
+        "Managed Linux virtual networks. Objective: learn AWS."
+      ],
+      "support": [
+        [
+          "azure",
+          "terraform"
+        ],
+        [
+          "linux"
+        ]
+      ]
+    },
+    {
+      "role": "backend",
+      "split": "holdout",
+      "lines": [
+        "Junior Backend Developer | Wrote Python APIs with PostgreSQL.",
+        "Containerized services in Docker. I do not need sponsorship."
+      ],
+      "support": [
+        [
+          "python",
+          "sql"
+        ],
+        [
+          "docker"
+        ]
+      ]
+    },
+    {
+      "role": "devops",
+      "split": "holdout",
+      "lines": [
+        "Release engineer | Designed continuous delivery pipelines on Jenkins and K8s.",
+        "Used Terraform to deploy to AWS. No professional Java experience."
+      ],
+      "support": [
+        [
+          "jenkins",
+          "kubernetes"
+        ],
+        [
+          "terraform",
+          "aws"
+        ]
+      ]
+    },
+    {
+      "role": "sre",
+      "split": "holdout",
+      "lines": [
+        "Senior SRE 2018-05 to 2025-05 | Built on-call tooling in Golang on Linux.",
+        "Instrumented availability with Prometheus and Grafana."
+      ],
+      "support": [
+        [
+          "go",
+          "linux"
+        ],
+        [
+          "prometheus",
+          "grafana"
+        ]
+      ]
+    },
+    {
+      "role": "platform",
+      "split": "holdout",
+      "lines": [
+        "Developer platform | Authored Python operators for Kubernetes.",
+        "Created self-service environments using Helm and GitHub Actions."
+      ],
+      "support": [
+        [
+          "python",
+          "kubernetes"
+        ],
+        [
+          "helm",
+          "actions"
+        ]
+      ]
+    },
+    {
+      "role": "infra",
+      "split": "holdout",
+      "lines": [
+        "Network operations | Automated DNS and Linux host maintenance with Ansible.",
+        "Authored Python tools. Keywords only: Java, Redis, AWS."
+      ],
+      "support": [
+        [
+          "dns",
+          "linux",
+          "ansible"
+        ],
+        [
+          "python"
+        ]
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "role": "cloud",
+      "split": "dev",
+      "title": "Cloud Engineer",
+      "lines": [
+        "Responsibilities: Provision virtual networks",
+        "Required: AWS",
+        "Preferred: Terraform",
+        "Required: 5 years of experience with AWS"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred",
+        "experience"
+      ],
+      "groups": [
+        [
+          "aws"
+        ],
+        [
+          "terraform"
+        ]
+      ],
+      "grades": [
+        3,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "role": "backend",
+      "split": "dev",
+      "title": "Backend Engineer",
+      "lines": [
+        "Responsibilities: Optimize checkout transactions",
+        "Required: Java",
+        "Preferred: SQL"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "java"
+        ],
+        [
+          "sql"
+        ]
+      ],
+      "grades": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "role": "devops",
+      "split": "dev",
+      "title": "DevOps Engineer",
+      "lines": [
+        "Responsibilities: Publish images through a release pipeline",
+        "Required: Docker",
+        "Preferred: Bash",
+        "Maybe Java would be useful"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred",
+        "unknown"
+      ],
+      "groups": [
+        [
+          "docker"
+        ],
+        [
+          "bash"
+        ]
+      ],
+      "grades": [
+        0,
+        0,
+        3,
+        1,
+        2,
+        1,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "role": "sre",
+      "split": "dev",
+      "title": "SRE",
+      "lines": [
+        "Responsibilities: Reduce outage response time",
+        "Required: Linux",
+        "Preferred: Prometheus"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "linux"
+        ],
+        [
+          "prometheus"
+        ]
+      ],
+      "grades": [
+        1,
+        1,
+        0,
+        3,
+        0,
+        2,
+        1,
+        0,
+        1,
+        3,
+        0,
+        2
+      ]
+    },
+    {
+      "role": "platform",
+      "split": "dev",
+      "title": "Platform Engineer",
+      "lines": [
+        "Responsibilities: Build tools for internal developers",
+        "Required: Kubernetes",
+        "Preferred: Helm"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "kubernetes"
+        ],
+        [
+          "helm"
+        ]
+      ],
+      "grades": [
+        0,
+        0,
+        1,
+        1,
+        3,
+        0,
+        0,
+        1,
+        2,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "role": "infra",
+      "split": "dev",
+      "title": "Infrastructure Engineer",
+      "lines": [
+        "Responsibilities: Configure network hosts",
+        "Required: Ansible",
+        "Preferred: DNS",
+        "Eligibility: No sponsorship available"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred",
+        "eligibility"
+      ],
+      "groups": [
+        [
+          "ansible"
+        ],
+        [
+          "dns"
+        ]
+      ],
+      "grades": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "role": "cloud",
+      "split": "dev",
+      "title": "Senior Cloud Engineer",
+      "lines": [
+        "Responsibilities: Automate subnet provisioning",
+        "Required: Terraform or AWS",
+        "Preferred: Python"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "terraform",
+          "aws"
+        ],
+        [
+          "python"
+        ]
+      ],
+      "grades": [
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3,
+        0,
+        2,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "role": "backend",
+      "split": "dev",
+      "title": "Backend Developer",
+      "lines": [
+        "Responsibilities: Deliver transactional services",
+        "Required: SQL",
+        "Preferred: Redis"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "sql"
+        ],
+        [
+          "redis"
+        ]
+      ],
+      "grades": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "role": "devops",
+      "split": "dev",
+      "title": "Release Engineer",
+      "lines": [
+        "Responsibilities: Automate continuous delivery",
+        "Required: GitHub Actions",
+        "Preferred: Docker"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "actions"
+        ],
+        [
+          "docker"
+        ]
+      ],
+      "grades": [
+        0,
+        0,
+        3,
+        0,
+        2,
+        0,
+        0,
+        1,
+        2,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "role": "sre",
+      "split": "dev",
+      "title": "Reliability Engineer",
+      "lines": [
+        "Responsibilities: Maintain alert policies",
+        "Required: Prometheus",
+        "Preferred: Python"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "prometheus"
+        ],
+        [
+          "python"
+        ]
+      ],
+      "grades": [
+        1,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        0,
+        2
+      ]
+    },
+    {
+      "role": "platform",
+      "split": "dev",
+      "title": "Platform Engineer",
+      "lines": [
+        "Responsibilities: Manage cluster packaging",
+        "Required: Helm",
+        "Preferred: Docker"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "helm"
+        ],
+        [
+          "docker"
+        ]
+      ],
+      "grades": [
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "role": "infra",
+      "split": "dev",
+      "title": "Infrastructure Engineer",
+      "lines": [
+        "Responsibilities: Maintain DNS services",
+        "Required: Linux",
+        "Preferred: Bash"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "linux"
+        ],
+        [
+          "bash"
+        ]
+      ],
+      "grades": [
+        1,
+        0,
+        1,
+        2,
+        0,
+        3,
+        1,
+        0,
+        0,
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "role": "cloud",
+      "split": "dev",
+      "title": "Cloud Operations",
+      "lines": [
+        "Responsibilities: Build cloud deployment automation",
+        "Required: Azure or AWS",
+        "Preferred: Linux"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "azure",
+          "aws"
+        ],
+        [
+          "linux"
+        ]
+      ],
+      "grades": [
+        3,
+        0,
+        0,
+        1,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "role": "backend",
+      "split": "dev",
+      "title": "Software Engineer",
+      "lines": [
+        "Responsibilities: Build a browser user interface",
+        "Required: JavaScript",
+        "Preferred: SQL"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "javascript"
+        ],
+        [
+          "sql"
+        ]
+      ],
+      "grades": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "role": "devops",
+      "split": "dev",
+      "title": "DevOps Engineer",
+      "lines": [
+        "Responsibilities: Ship cluster releases",
+        "Required: Kubernetes",
+        "Preferred: Jenkins"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "kubernetes"
+        ],
+        [
+          "jenkins"
+        ]
+      ],
+      "grades": [
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        3,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "role": "sre",
+      "split": "holdout",
+      "title": "Senior SRE",
+      "lines": [
+        "You will Own on-call escalation and service health",
+        "Must have Prometheus",
+        "Preferred skill: Grafana"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "prometheus"
+        ],
+        [
+          "grafana"
+        ]
+      ],
+      "grades": [
+        1,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "role": "backend",
+      "split": "holdout",
+      "title": "Backend SWE",
+      "lines": [
+        "You will Serve customer requests with relational data",
+        "Must have Python",
+        "Preferred skill: SQL",
+        "Eligibility: No sponsorship available"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred",
+        "eligibility"
+      ],
+      "groups": [
+        [
+          "python"
+        ],
+        [
+          "sql"
+        ]
+      ],
+      "grades": [
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "role": "infra",
+      "split": "holdout",
+      "title": "Network Operations",
+      "lines": [
+        "You will Maintain name resolution across sites",
+        "Must have DNS",
+        "Preferred skill: Ansible",
+        "Maybe Java would be useful"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred",
+        "unknown"
+      ],
+      "groups": [
+        [
+          "dns"
+        ],
+        [
+          "ansible"
+        ]
+      ],
+      "grades": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "role": "platform",
+      "split": "holdout",
+      "title": "Developer Platform",
+      "lines": [
+        "You will Create reusable application environments",
+        "Must have K8s",
+        "Preferred skill: Python"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "kubernetes"
+        ],
+        [
+          "python"
+        ]
+      ],
+      "grades": [
+        1,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1,
+        2,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "role": "cloud",
+      "split": "holdout",
+      "title": "Cloud Infrastructure SWE",
+      "lines": [
+        "You will Transition enterprise infrastructure into hosted networks",
+        "Must have Azure",
+        "Preferred skill: Terraform",
+        "Required: 5 years of experience with AWS"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred",
+        "experience"
+      ],
+      "groups": [
+        [
+          "azure"
+        ],
+        [
+          "terraform"
+        ]
+      ],
+      "grades": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "role": "devops",
+      "split": "holdout",
+      "title": "Build Engineer",
+      "lines": [
+        "You will Orchestrate build and deploy tasks",
+        "Must have Jenkins",
+        "Preferred skill: Terraform"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "jenkins"
+        ],
+        [
+          "terraform"
+        ]
+      ],
+      "grades": [
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "role": "backend",
+      "split": "holdout",
+      "title": "Backend Developer",
+      "lines": [
+        "You will Develop a cache for payment requests",
+        "Must have Redis",
+        "Preferred skill: Java"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "redis"
+        ],
+        [
+          "java"
+        ]
+      ],
+      "grades": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "role": "sre",
+      "split": "holdout",
+      "title": "Reliability Engineer",
+      "lines": [
+        "You will Implement observability dashboards",
+        "Must have Grafana or Prometheus",
+        "Preferred skill: Linux"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "grafana",
+          "prometheus"
+        ],
+        [
+          "linux"
+        ]
+      ],
+      "grades": [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "role": "platform",
+      "split": "holdout",
+      "title": "Cluster Platform",
+      "lines": [
+        "You will Run a certified container operations team",
+        "Must have CKA",
+        "Preferred skill: Helm"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "cka"
+        ],
+        [
+          "helm"
+        ]
+      ],
+      "grades": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "role": "infra",
+      "split": "holdout",
+      "title": "Systems Engineer",
+      "lines": [
+        "You will Manage a fleet of Unix machines",
+        "Must have Ansible",
+        "Preferred skill: Python"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "ansible"
+        ],
+        [
+          "python"
+        ]
+      ],
+      "grades": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        3,
+        1,
+        0,
+        0,
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "role": "cloud",
+      "split": "holdout",
+      "title": "Cloud Engineer",
+      "lines": [
+        "You will Construct managed compute environments",
+        "Must have AWS or Azure",
+        "Preferred skill: Terraform"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "aws",
+          "azure"
+        ],
+        [
+          "terraform"
+        ]
+      ],
+      "grades": [
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3,
+        0,
+        3,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "role": "devops",
+      "split": "holdout",
+      "title": "Delivery Engineer",
+      "lines": [
+        "You will Provide automated checks for code changes",
+        "Must have GitHub Actions",
+        "Preferred skill: Kubernetes"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "actions"
+        ],
+        [
+          "kubernetes"
+        ]
+      ],
+      "grades": [
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "role": "sre",
+      "split": "holdout",
+      "title": "Site Reliability Engineer",
+      "lines": [
+        "You will Program incident response utilities",
+        "Must have Golang",
+        "Preferred skill: Linux"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "go"
+        ],
+        [
+          "linux"
+        ]
+      ],
+      "grades": [
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "role": "platform",
+      "split": "holdout",
+      "title": "Platform SWE",
+      "lines": [
+        "You will Develop an orchestration control plane",
+        "Must have Go or Python",
+        "Preferred skill: Kubernetes"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "go",
+          "python"
+        ],
+        [
+          "kubernetes"
+        ]
+      ],
+      "grades": [
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0,
+        1,
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "role": "infra",
+      "split": "holdout",
+      "title": "Network Engineer",
+      "lines": [
+        "You will Administer routing and server estates",
+        "Must have Linux",
+        "Preferred skill: DNS"
+      ],
+      "labels": [
+        "duty",
+        "required",
+        "preferred"
+      ],
+      "groups": [
+        [
+          "linux"
+        ],
+        [
+          "dns"
+        ]
+      ],
+      "grades": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        3,
+        2,
+        0,
+        0,
+        2,
+        0,
+        3
+      ]
+    }
+  ]
+}

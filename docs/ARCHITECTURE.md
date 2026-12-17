@@ -92,3 +92,29 @@ Job identity uses host and normalized external ID (company fallback without host
 Each write transaction first asks SQLite for the writer lock using an update matching zero rows. This works with the existing non-legacy transaction mode and serializes the check-and-insert sequence before any stale read. Database uniqueness remains the last line of defense. Keep this SQLite-specific step inside storage.write. Use appropriate locking for a future different database. Parsing and input validation precede writes. An individual row failure rolls back its own job and children. Histories use UUID references and per-parent sequences, never timestamps to break ties.
 
 Deletion removes dependent records through foreign keys. Removing the final version removes the empty resume. Job and application history remain independent of the resume and submitted-version references become null. Deleting a job also deletes its application history. Export streams an allowlisted read snapshot. No source file is retained or reconstituted. Logical deletion and export retention are covered in THREAT_MODEL.md.
+
+## Phase 3 · Offline matching
+
+```mermaid
+flowchart LR
+    UI[Private Match Details] --> Gate[Session and bounded request]
+    Gate --> Run[One active pair]
+    Run --> Read[Read immutable snapshots or saved report]
+    Read --> Token[Role and sentence chunks]
+    Token --> Cache[Read owner vector cache]
+    Cache --> CPU[Encode missing passages offline]
+    CPU --> Exact[NumPy cosine top three]
+    Exact --> Score[Evidence checks and weighted score]
+    Score --> Check[Recheck owners and commit]
+    Check --> SQLite[(SQLite)]
+```
+
+One matcher per FastAPI lifespan, single local process. Lazy CPU initialization is shared by requests. The event loop handles admission and waits for a worker thread. Up to four callers can await one identical pair. Other work gets 429 with no queue. The 25-second waiting deadline and caller cancellation release the waiter. Native inference can continue, retaining its slot until completion. Shutdown drains outstanding work. This is bounded admission with cooperative lifetime management. There is no hard kill for a wedged native thread.
+
+Immutable snapshots keep race handling simple. Read and close before tokenizing, read cache separately and close before inference. Acquire the SQLite writer lock only to recheck prior runs and ownership and insert cache misses and the report atomically. Concurrent deletion prevents stale inserts. Read-time comparison of latest source sequences and configuration marks outdated results historical.
+
+Migration 17173c4e34f6 extends 27ff7287846e. Existing requirements default to unreviewed. Each embedding belongs to exactly one evidence or requirement row. The owner links to its version or revision. Unique owner/config/index, SHA-256 of context and text, span, model ID, revision, policy, dimension and 1,536-byte little-endian float32 payload support reuse. Validate shape, finite values and unit norm within 0.0001. Exact NumPy dot products use stable source-order ties. The match_run key adds version and revision to the configuration digest (weights, alias table, model, revision, token limit, policy, dimension, numerical mode, frozen date and scoring profile). Bump profile or policy when changing behavior.
+
+match_report stores the typed result as one JSON snapshot referenced by the match_run primary key. This keeps citations and assessments immutable together and avoids additional joins for detail reads. There are no cross-report edits or analytics queries yet. A later analytics phase should reassess normalization. Reports over 4 MiB are rejected. The UI shows up to 100 saved summaries per selected version. The API supports pagination.
+
+Chunks use original evidence sections, page/paragraph/line locators and source offsets, with a short preceding role context when recognized. Split bullets and sentences before tokenizer-offset subdivision. Account for context and special tokens in the 224-token budget. Preserve original evidence independently of chunk text. Retrieval uses experience/project chunks for responsibilities. Qualification decisions use explicit source checks. The UI can show close neighbors even when no qualification is supported.

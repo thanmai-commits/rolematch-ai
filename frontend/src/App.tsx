@@ -36,7 +36,7 @@ const pages = [
     "matches",
     "Match Details",
     ScanSearch,
-    "Compare qualifications with resume evidence in Phase 3.",
+    "Live matching is available in the local app only.",
   ],
   [
     "studio",
@@ -171,7 +171,7 @@ export function App({ profile }: { profile: Profile }) {
             <>
               <section className="hero">
                 <div>
-                  <span className="tag">PHASE 02</span>
+                  <span className="tag">PHASE 03</span>
                   <h2>{local ? "Your local workspace" : "Synthetic demo"}</h2>
                   <p>
                     {local
@@ -227,7 +227,7 @@ export function App({ profile }: { profile: Profile }) {
               </div>
             </>
           ) : profile.mode === "local" &&
-            ["resumes", "jobs", "settings"].includes(id) ? (
+            ["resumes", "jobs", "settings", "matches"].includes(id) ? (
             <profile.Workspace key={id} view={id} />
           ) : id !== "settings" ? (
             <section className="panel p-8">

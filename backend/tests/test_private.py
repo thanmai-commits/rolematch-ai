@@ -155,7 +155,7 @@ async def test_facts_and_deletion(api):
     assert (await api.delete(target, headers={"x-confirm": target})).status_code == 204
     assert (await api.get("resumes")).json()["items"] == []
     exported = (await api.get("export")).json()
-    assert exported["schema_version"] == 2 and not exported["fact"]
+    assert exported["schema_version"] == 3 and not exported["fact"]
 
 
 async def test_limits(api):
@@ -323,3 +323,163 @@ async def test_chunked_body_and_auth(api, caplog):
     )
     api.cookies.clear()
     assert (await api.get("export")).status_code == 403
+
+
+async def test_private_deadline(api, monkeypatch, caplog):
+    from rolematch import ingestion
+
+    async def timeout(*args):
+        raise TimeoutError("PRIVATE")
+
+    monkeypatch.setattr(ingestion, "file_input", timeout)
+    res = await api.post("resumes", files={"file": ("x.txt", b"fixture", "text/plain")})
+    assert res.status_code == 504 and "PRIVATE" not in res.text + caplog.text
+
+
+async def test_multipart_budget(api):
+    res = await api.post(
+        "resumes", files={"file": ("x" * 8200 + ".txt", b"ok", "text/plain")}
+    )
+    assert res.status_code == 400
+
+
+async def test_protected_matches(client):
+    assert (await client.get("matches")).status_code == 403
+    assert (await client.post("matches", json={})).status_code == 403
+
+
+async def matching_pair(api):
+    r = (
+        await api.post(
+            "resumes",
+            files={
+                "file": (
+                    "sample.txt",
+                    b"Experience\nUsed Linux and Python",
+                    "text/plain",
+                )
+            },
+        )
+    ).json()
+    j = (
+        await api.post(
+            "jobs/import",
+            json=[
+                {
+                    "title": "DevOps",
+                    "description": "Required: Linux\nYou will maintain systems",
+                }
+            ],
+        )
+    ).json()["results"][0]
+    return dict(version_id=r["version_id"], revision_id=j["revision_id"]), r, j
+
+
+async def test_match_lifecycle(api, monkeypatch):
+    import asyncio
+
+    import numpy as np
+
+    from rolematch import vectors
+
+    class Fake:
+        calls = 0
+
+        def tokenizer(self, text, **kwargs):
+            return {"input_ids": [1]}
+
+        def encode(self, texts):
+            Fake.calls += 1
+            return np.eye(1, 384).repeat(len(texts), axis=0)
+
+    monkeypatch.setattr(vectors, "Encoder", Fake)
+    pair, r, j = await matching_pair(api)
+    a, b = await asyncio.gather(*(api.post("matches", json=pair) for _ in range(2)))
+    assert a.status_code in (200, 201), a.text
+    assert a.json()["id"] == b.json()["id"] and Fake.calls == 1
+    assert (await api.post("matches", json=pair)).status_code == 200
+    result = a.json()
+    assert result["components"]["required"] == 1 and not result["historical"]
+    assert (await api.get("matches")).json()["items"][0]["id"] == result["id"]
+    url = "matches/" + result["id"]
+    export = (await api.get("export")).json()
+    assert "embedding" not in export and export["match_report"]
+    await api.post(
+        "resumes/" + r["resume_id"] + "/versions",
+        files={"file": ("v.txt", b"Experience\nDraft", "text/plain")},
+    )
+    assert (await api.get(url)).json()["historical"]
+    path = "jobs/" + j["job_id"]
+    await api.delete(path, headers={"x-confirm": path})
+    assert (await api.get(url)).status_code == 404
+    assert not (await api.get("export")).json()["match_report"]
+
+
+async def test_unavailable(api, tmp_path, monkeypatch):
+    monkeypatch.setenv("ROLEMATCH_MODEL_HOME", str(tmp_path / "empty"))
+    pair, _, _ = await matching_pair(api)
+    assert (await api.post("matches", json=pair)).status_code == 503
+
+
+async def test_vector_reuse_and_delete_during_work(api, monkeypatch):
+    import asyncio
+    import threading
+
+    import numpy as np
+    from sqlalchemy import func, select
+
+    from rolematch import vectors
+    from rolematch.matches import Matcher
+    from rolematch.schema import embedding
+
+    instances = []
+    original = Matcher.compute
+
+    def capture(m, pair):
+        instances.append(m)
+        return original(m, pair)
+
+    monkeypatch.setattr(Matcher, "compute", capture)
+    ready = threading.Event()
+    resume = threading.Event()
+
+    class Fake:
+        calls = []
+
+        def tokenizer(self, text, **kw):
+            return {"input_ids": [0]}
+
+        def encode(self, texts):
+            Fake.calls.append(texts)
+            if len(Fake.calls) == 2:
+                ready.set()
+                resume.wait(3)
+            return np.eye(1, 384).repeat(len(texts), axis=0)
+
+    monkeypatch.setattr(vectors, "Encoder", Fake)
+    pair, record, j = await matching_pair(api)
+    assert (await api.post("matches", json=pair)).status_code == 201
+    job = (
+        await api.post(
+            "jobs/import", json=[{"title": "Example", "description": "Required: Go"}]
+        )
+    ).json()["results"][0]
+    pending = asyncio.create_task(
+        api.post("matches", json={**pair, "revision_id": job["revision_id"]})
+    )
+    assert await asyncio.to_thread(ready.wait, 2)
+    assert Fake.calls[1] == ["Required: Go"]
+    path = "resumes/" + record["resume_id"]
+    assert (await api.delete(path, headers={"X-Confirm": path})).status_code == 204
+    resume.set()
+    assert (await pending).status_code == 404
+    with instances[0].engine.connect() as c:
+        assert (
+            c.scalar(
+                select(func.count())
+                .select_from(embedding)
+                .where(embedding.c.evidence_id.is_not(None))
+            )
+            == 0
+        )
+    assert not (await api.get("matches")).json()["items"]

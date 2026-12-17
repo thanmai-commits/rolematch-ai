@@ -58,3 +58,20 @@ Remain on Python 3.15.3. The frontend lock is unchanged and TypeScript stays at 
 |[psutil 7.2.2](https://pypi.org/project/psutil/7.2.2/)|Parent monitors worker memory. CPython stable ABI wheels for macOS ARM64 and manylinux x86_64.|
 
 PyPI JSON metadata reported no known vulnerabilities for these releases. Verified native imports and parser execution on Apple Silicon. Linux wheel metadata verified, Linux runtime still untested. No fallback interpreter needed. Check Starlette multipart callbacks when upgrading. TXT, CSV, hashing and isolated subprocess plumbing use the Python standard library.
+
+## Phase 3 · Resolved local inference stack · 2026-12-17
+
+Retained CPython 3.15.3 with uv 0.13.17, macOS 27.3 ARM64. Official [PyPI JSON](https://pypi.org/pypi/sentence-transformers/json) release metadata, wheel filenames and installed distributions were checked. backend/uv.lock contains exact artifacts and hashes.
+
+|Package|Version|Use and licensing notes|
+|---|---|---|
+|sentence-transformers|6.3.0|Sentence encoder, Apache-2.0|
+|torch|2.16.0|CPU tensor runtime, mixed permissive and bundled notices including BSD, Apache and LLVM exception|
+|transformers|5.27.1|MiniLM loading, Apache-2.0|
+|numpy|2.5.5|Exact normalized dot products, BSD and bundled notices|
+|scikit-learn|1.10.0|Evaluation stack compatibility and import check, BSD-3-Clause. Ranking metrics use explicit gain and tie rules in evaluation/run.py.|
+|safetensors|0.8.0|Weight loading without pickle, Apache-2.0|
+
+Transitive versions include SciPy 1.18.1, tokenizers 0.23.3, kernels 0.19.3, huggingface-hub 2.8.0 and hf-xet 1.8.2. Reviewed license metadata includes SciPy's redistribution terms and Apache classifiers for Hub and tokenizer tooling. Preserve upstream license files and bundled notices in any future distribution. No redistribution here. Native wheels exist for Apple Silicon and Linux x86_64 including CPython 3.15, stable ABI and universal2 builds. Torch's standard Linux resolution also includes Linux-specific accelerator libraries despite CPU execution. Linux install size and runtime require CI validation. No interpreter fallback needed on this Mac.
+
+[Official model snapshot](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) is Apache-2.0. The verified snapshot includes the model card, tokenizer, pooling and configuration files and 90,868,376-byte safetensors weights. Weight SHA-256 is 53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db. Small file checks use official Git blob IDs. Store the Apache license alongside the original model card. No repository scripts or pickle weights are downloaded. Cache lives under ~/.cache/rolematch outside tracked paths.

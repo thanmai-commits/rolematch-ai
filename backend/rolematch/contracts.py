@@ -110,6 +110,7 @@ class ResumeDetail(BaseModel):
 
 
 class Requirement(BaseModel):
+    reviewed: bool = False
     id: UUID
     kind: Kind
     concept: str
