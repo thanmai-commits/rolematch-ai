@@ -32,5 +32,60 @@ test("demo only requests static assets", async ({ page }) => {
   await page.goto("http://127.0.0.1:4173");
   await expect(page.locator("header")).toContainText("Synthetic demo");
   await expect(page.getByText("Check again")).toHaveCount(0);
+  for (const name of ["Resume Library", "Job Inbox", "Settings"]) {
+    await page.locator("nav").getByRole("link", { name }).click();
+    await expect(page.locator("input[type=file]")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Export data" })).toHaveCount(
+      0,
+    );
+  }
   expect(unexpected).toEqual([]);
+});
+
+test("private ingestion and review", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 780 });
+  await page.goto("http://127.0.0.1:5173/#resumes");
+  await page.getByLabel("Resume file").setInputFiles({
+    name: "fake.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("Skills\nLinux\nProjects\nSynthetic project"),
+  });
+  await page.getByRole("button", { name: "Upload resume" }).click();
+  await expect(page.getByText("Linux", { exact: true })).toBeVisible();
+  await page.getByLabel("Section 1").selectOption("experience");
+  await page.getByRole("button", { name: "Save review" }).click();
+  await expect(page.getByLabel("Version history")).toContainText("Version 2");
+  await page.getByRole("link", { name: "Job Inbox" }).click();
+  await page.getByLabel("Job title").fill("Example SRE");
+  await page
+    .getByLabel("Description")
+    .fill("Required: Linux\nPreferred: <script>alert(1)</script>");
+  await page.getByRole("button", { name: "Import job", exact: true }).click();
+  await expect(page.getByText(/1 · created/)).toBeVisible();
+  await page.getByRole("button", { name: "Import job", exact: true }).click();
+  await expect(page.getByText(/1 · duplicate/)).toBeVisible();
+  await page.getByRole("button", { name: /Example SRE/ }).click();
+  await expect(
+    page.locator(".annotation").getByText(/Preferred: <script>/),
+  ).toBeVisible();
+  await page.getByLabel("Classification 1").selectOption("preferred");
+  await page.getByRole("button", { name: "Save review" }).click();
+  await expect(page.getByLabel("Revision history")).toContainText("Revision 2");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(375);
+  await page.getByLabel("Batch file").setInputFiles({
+    name: "sample.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from("title,description\nInfra,Cloud"),
+  });
+  await page.getByRole("button", { name: "Import batch" }).click();
+  await expect(page.getByText(/1 · created/)).toBeVisible();
+  await page.getByRole("link", { name: "Settings" }).click();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export data" }).click();
+  expect((await download).suggestedFilename()).toContain("private");
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByRole("button", { name: "Delete all data" }).click();
+  await expect(page.getByText("All data deleted.")).toBeVisible();
 });

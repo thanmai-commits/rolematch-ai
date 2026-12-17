@@ -24,3 +24,9 @@ Each phase needs authorization. Begin with failing acceptance cases. Close with 
 ## Phase 1 gate · 2026-12-17
 
 Local foundation verified on macOS ARM64. See BUILD_LOG.md for evidence. Linux CI remains future work. Before Phase 2 data endpoints add session and origin tests, then synthetic parser failure cases, import validation, duplicate and version review, export and deletion tests. No Phase 2 implementation authorized.
+
+## Phase 2 gate · 2026-12-17
+
+Session checks preceded ingestion. Completed local resume versions, job imports, review, scoped deletion, export and isolated browser workflows. Synthetic generation remains entirely in memory. The owner approved discarding original uploads. Recheck boundary tests before any changes to the parser or deployment profile.
+
+Phase 3 awaits separate approval. Start with synthetic labels, keyword baseline and evidence checks before comparing pinned local embeddings and the proposed hybrid score. Test offline caching, invalidation on edits and deletions, coverage and eligibility. No model download in Phase 2.

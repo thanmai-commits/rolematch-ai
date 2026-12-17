@@ -220,3 +220,115 @@ small {
     font-size: 22px;
   }
 }
+.workspace {
+  overflow-wrap: anywhere;
+}
+.workspace fieldset,
+.workspace form,
+.workspace label {
+  min-width: 0;
+}
+.workspace .panel {
+  padding: clamp(16px, 3vw, 28px);
+  margin-bottom: 20px;
+}
+.workspace h2 {
+  margin-top: 0;
+}
+.workspace h3 {
+  margin: 20px 0 10px;
+  font-weight: 650;
+}
+.workspace label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 14px;
+}
+.workspace input,
+.workspace textarea,
+.workspace select {
+  display: block;
+  background: #fcfdfd;
+  border: 1px solid #c5d4d9;
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 6px;
+  font-weight: 400;
+}
+.workspace input::file-selector-button {
+  color: #14695c;
+  font-weight: 600;
+  margin-right: 10px;
+  cursor: pointer;
+}
+.workspace summary {
+  cursor: pointer;
+  color: #116e65;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+.workspace button {
+  font-size: 14px;
+  padding: 9px 0;
+}
+.workspace .primary {
+  background: #116e65;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 8px;
+  width: fit-content;
+}
+.workspace button:hover {
+  text-decoration: underline;
+}
+.workspace .entry,
+.annotation,
+.batch {
+  border-top: 1px solid #dae4e7;
+  padding-top: 16px;
+  margin-top: 12px;
+}
+.workspace .entry {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+}
+.workspace .entry span {
+  white-space: nowrap;
+  color: #526875;
+}
+.annotation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 175px;
+  gap: 16px;
+  align-items: center;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.workspace .danger,
+.workspace [role="alert"] {
+  color: #a33121;
+}
+.workspace [role="status"]:not(:empty),
+.workspace [role="alert"] {
+  margin: 0 0 18px;
+  padding: 15px;
+  border-radius: 8px;
+  background: #e2f4ee;
+}
+.workspace [role="alert"] {
+  background: #fff1e8;
+}
+@media (max-width: 600px) {
+  .annotation {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+}

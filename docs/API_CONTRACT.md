@@ -1,4 +1,4 @@
-# Proposed /api/v1 contract
+# /api/v1 contract
 
 JSON except multipart upload. UUID identifiers, ISO 8601 UTC, null for unknowns. Collections return items and next_cursor, default 25, maximum 100. Local session and origin rules in THREAT_MODEL.md. No arbitrary paths or outbound URL parameters.
 
@@ -29,4 +29,29 @@ Errors return code, safe message, request_id and optional field or row. Use 400 
 
 ## Implemented in Phase 1
 
-GET /api/v1/health returns status ok and version. GET /api/v1/ready returns status ready and version or a structured 503. Both reject unexpected query fields with 422. Use X-Request-ID to correlate responses with server events. Error codes are http_ followed by status. GET /openapi.json provides the schema without remote documentation assets. Other routes above are planned.
+GET /api/v1/health returns status ok and version. GET /api/v1/ready returns status ready and version or a structured 503. Both reject unexpected query fields with 422. Use X-Request-ID to correlate responses with server events. Error codes are http_ followed by status. GET /openapi.json provides the schema without remote documentation assets. At the Phase 1 gate other routes were planned.
+
+## Phase 2 implemented contract
+
+Paths below are relative to /api/v1. Use the same-origin local UI. Health, readiness and /openapi.json remain public. Other data routes require both the rm_session HttpOnly cookie and X-Session header. Every mutation including session creation requires Origin http://127.0.0.1:5173 or http://127.0.0.1:8000. Responses are no-store. Errors carry code, message and request_id. Never pass tokens in URLs.
+
+|Request|Body and response|
+|---|---|
+|POST /session|X-RoleMatch header value local, empty body. Returns token and Strict cookie for /api/v1. Keep token in memory.|
+|DELETE /session|Invalidates session and clears cookie, 204. Re-establish on expiration. Never automatically replay failed writes.|
+|POST /resumes|Multipart file plus optional label up to 120 characters. 201 version detail.|
+|POST /resumes/{resume_id}/versions|Multipart file. Retains parent label. 201 version detail.|
+|GET /resumes or /jobs|cursor is a zero-based offset, limit 1–100, default 25. Items contain id, label, optional company, current_id and sequence. Refresh from zero after changes.|
+|GET /versions/{version_id}|Version detail with extracted_text, SHA-256 content_hash, kind, byte_count, parser_version, history newest first, evidence and normalized facts. Unknown values and dates are null.|
+|POST /resumes/{resume_id}/review|JSON base_version_id and changes mapping evidence UUIDs to skills, education, experience, projects, certifications or unknown. 201 new version.|
+|POST /jobs/import|JSON array or multipart file (.csv or .json). Paste is a one-element array. 200 results with zero-based index, status, nullable job_id, revision_id and error.|
+|GET /jobs/{job_id}|Latest details, requirements and history. Optional revision_id selects a historical snapshot belonging to this job.|
+|POST /jobs/{job_id}/revisions|JSON base_revision_id and changes mapping requirement UUIDs to required, preferred, eligibility or unknown. 201 new revision.|
+|GET /export|JSON attachment rolematch-private.json, schema_version 2, arrays keyed by the twelve application table names documented in ARCHITECTURE.md. IDs link facts to evidence. Excludes session data, upload bytes, filesystem paths and Alembic internals. No restore API.|
+|DELETE /resumes/{id}, /versions/{id}, /jobs/{id}, /data|Send X-Confirm equal to the relative resource path without a leading slash, e.g. jobs/UUID or data. 204. Missing or wrong confirmation yields 403.|
+
+Both review bodies require a fixed Content-Length up to 256 KiB, one to 2,000 changes and current base IDs. Stale edits yield 409. Unknown child IDs yield 422. Relabeling preserves exact text. Correct underlying source text by uploading a new version or importing changed content with a stable identity. Offsets and start:end spans are zero-based Unicode character ranges with exclusive ends.
+
+Batch rows require nonblank title (300 characters maximum) and description (50,000). Optional company, location and external_id allow 300 characters each. Optional source_url is HTTP(S) only, maximum 2,048 characters, no embedded credentials. Extra fields yield invalid. Malformed containers fail before any writes. Valid rows commit independently. A conflict points to a saved listing for review and never merges it automatically. An old replay may identify a historical revision without changing the current one. New source-free content cannot be linked reliably across edits.
+
+The earlier matching, drafting, application, gap and settings endpoints remain proposals. Settings in Phase 2 uses export and deletion directly.

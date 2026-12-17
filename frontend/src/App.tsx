@@ -24,13 +24,13 @@ const pages = [
     "resumes",
     "Resume Library",
     Files,
-    "Store resume versions and review extracted evidence in Phase 2.",
+    "This demo cannot upload or access private resumes.",
   ],
   [
     "jobs",
     "Job Inbox",
     Inbox,
-    "Paste job descriptions and import listings in Phase 2.",
+    "This demo cannot import or access private job listings.",
   ],
   [
     "matches",
@@ -171,11 +171,11 @@ export function App({ profile }: { profile: Profile }) {
             <>
               <section className="hero">
                 <div>
-                  <span className="tag">PHASE 01</span>
+                  <span className="tag">PHASE 02</span>
                   <h2>{local ? "Your local workspace" : "Synthetic demo"}</h2>
                   <p>
                     {local
-                      ? "Check your connection below. Resume uploads and job imports are coming in Phase 2."
+                      ? "Upload a resume or save a job description to review the extracted evidence."
                       : "This preview is isolated from the local app. Sample results are not available yet."}
                   </p>
                 </div>
@@ -226,10 +226,17 @@ export function App({ profile }: { profile: Profile }) {
                 ))}
               </div>
             </>
+          ) : profile.mode === "local" &&
+            ["resumes", "jobs", "settings"].includes(id) ? (
+            <profile.Workspace key={id} view={id} />
           ) : id !== "settings" ? (
             <section className="panel p-8">
               <Icon className="mb-4" />
-              <h2>Coming soon</h2>
+              <h2>
+                {!local && ["resumes", "jobs"].includes(id)
+                  ? "Available in the local app only"
+                  : "Coming soon"}
+              </h2>
               <p>{description}</p>
             </section>
           ) : (

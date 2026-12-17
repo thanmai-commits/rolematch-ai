@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -5,6 +6,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.exceptions import HTTPException
 
+from . import documents, ingestion, sessions
 from .api import router
 from .config import Settings
 from .db import database
@@ -14,6 +16,9 @@ from .security import ORIGINS, error, guard
 def create_app(settings: Settings | None = None):
     @asynccontextmanager
     async def lifespan(app):
+        app.state.imports = asyncio.Semaphore(2)
+        app.state.parsers = asyncio.Semaphore(2)
+        app.state.sessions = {}
         app.state.engine = database(settings or Settings.load())
         try:
             yield
@@ -27,7 +32,13 @@ def create_app(settings: Settings | None = None):
         docs_url=None,
         redoc_url=None,
     )
-    app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["GET"])
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=ORIGINS,
+        allow_methods=["GET", "POST", "DELETE"],
+        allow_headers=["X-Session", "X-RoleMatch", "X-Confirm"],
+        allow_credentials=True,
+    )
     app.middleware("http")(guard)
 
     @app.exception_handler(HTTPException)
@@ -38,5 +49,17 @@ def create_app(settings: Settings | None = None):
     async def validation_error(request, exc):
         return error(request, 422)
 
+    @app.exception_handler(TimeoutError)
+    async def timeout(request, exc):
+        return error(request, 504)
+
+    @app.exception_handler(documents.Rejected)
+    async def reject(request, exc):
+        if exc.status == 423:
+            return error(request, 422, "No readable text. Use a text PDF or UTF-8 TXT.")
+        return error(request, exc.status)
+
+    app.include_router(ingestion.router)
     app.include_router(router)
+    app.include_router(sessions.router)
     return app

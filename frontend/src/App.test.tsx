@@ -45,3 +45,26 @@ it("isolates demo", async () => {
   expect(el.textContent).toContain("Synthetic demo");
   await act(() => root.unmount());
 });
+
+it("keeps session tokens out of URLs and does not replay failed writes", async () => {
+  const { read } = await import("./private");
+  const fetcher = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ token: "mock-token" }))
+    .mockResolvedValueOnce(new Response(null, { status: 403 }))
+    .mockResolvedValueOnce(Response.json({ token: "new-token" }))
+    .mockResolvedValueOnce(Response.json({ items: [] }));
+  vi.stubGlobal("fetch", fetcher);
+  await expect(
+    read("jobs/import", [{ title: "Example", description: "Synthetic" }]),
+  ).rejects.toThrow(/expired/);
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  expect(fetcher.mock.calls[1][1].headers.get("X-Session")).toBe("mock-token");
+  expect(await read("jobs")).toEqual({ items: [] });
+  expect(fetcher.mock.calls.map(([url]) => url)).toEqual([
+    "/api/v1/session",
+    "/api/v1/jobs/import",
+    "/api/v1/session",
+    "/api/v1/jobs",
+  ]);
+});

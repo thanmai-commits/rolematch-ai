@@ -105,3 +105,43 @@ event = entity(
     required("status"),
     required("occurred_at", DateTime),
 )
+
+# Separate extension tables keep existing SQLite parents and their foreign keys intact.
+document = Table(
+    "document",
+    metadata,
+    Column(
+        "version_id",
+        Uuid,
+        ForeignKey("resume_version.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    required("kind"),
+    required("byte_count", Integer),
+    required("extracted_text", Text),
+)
+fact = entity(
+    "fact",
+    ref("evidence"),
+    required("start", Integer),
+    required("end", Integer),
+    required("review_state"),
+    Column("normalized_value", Text),
+    UniqueConstraint("evidence_id"),
+    CheckConstraint("start >= 0 AND end > start"),
+)
+source = Table(
+    "listing_source",
+    metadata,
+    Column(
+        "revision_id",
+        Uuid,
+        ForeignKey("job_revision.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    ref("job"),
+    required("sequence", Integer),
+    Column("external_id", String),
+    Column("content_hash", String, index=True, nullable=False),
+    UniqueConstraint("job_id", "sequence"),
+)

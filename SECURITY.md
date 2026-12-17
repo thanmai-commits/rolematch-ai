@@ -4,4 +4,4 @@ This is a local development build for a trusted OS account. Keep loopback bindin
 
 Report suspected vulnerabilities privately to the maintainer through repository security reporting when enabled. Until a private channel exists, request one without posting exploit details. Include affected revision and sanitized reproduction steps using synthetic data. Never publish private documents or sensitive logs.
 
-See [threat model](docs/THREAT_MODEL.md) for planned controls. Session protections must precede any private reads or writes.
+See [threat model](docs/THREAT_MODEL.md) for planned controls. Phase 2 protects private reads and writes with loopback sessions. This is a single-user development service.

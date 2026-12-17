@@ -38,3 +38,9 @@ resumes/
 *.env
 *.bak
 *.zip
+
+# Private exports, browser download copies and job imports
+rolematch-private*.json
+*jobs*.json
+*job-import*.json
+*.jsonl

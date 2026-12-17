@@ -1,3 +1,4 @@
+import { Workspace } from "./Workspace";
 import type { Profile } from "./profile";
 async function probe(path: "health" | "ready") {
   try {
@@ -22,6 +23,7 @@ async function probe(path: "health" | "ready") {
 }
 export const profile: Profile = {
   mode: "local",
+  Workspace,
   async check() {
     const [version, ready] = await Promise.all([
       probe("health"),

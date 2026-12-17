@@ -44,3 +44,17 @@ macOS 27.3 ARM64, Python 3.15.3, uv 0.13.17, Node 26.15.0, npm 11.21.3. See back
 - React and React DOM 19.3.1, Vite 8.4.4, TypeScript 6.0.3. npm rejected TypeScript 7.0.2 because typescript-eslint 8.76.0 requires TypeScript below 6.1. Keep the compatible 6.0 line until lint peers permit an upgrade. React 19.3.4, React DOM 19.3.0 and Node 26.6.12 type declarations support static checking.
 - Tailwind and its Vite plugin 4.3.5, Lucide React 1.94.0 for consistent navigation symbols. Use native controls for this shell. Defer shadcn component generation to Phase 5 as planned.
 - ESLint 10.17.0, Prettier 3.10.3 for deterministic source formatting, Vitest 5.1.2 with jsdom 31.3.0 for DOM tests. Playwright Test 1.66.0 uses installed Chrome for actual network and viewport checks.
+
+## Phase 2 parser compatibility · 2026-12-17
+
+Remain on Python 3.15.3. The frontend lock is unchanged and TypeScript stays at 6.0.3 for the documented lint peer constraint. Resolved Phase 1 versions supersede the original planning table. No ML or provider packages added.
+
+|Dependency|Purpose and compatibility evidence|
+|---|---|
+|[pypdf 7.4.1](https://pypi.org/project/pypdf/7.4.1/)|Strict PDF reader and synthetic test writer. Universal wheel.|
+|[python-docx 1.2.0](https://pypi.org/project/python-docx/1.2.0/)|DOCX paragraphs and in-memory synthetic documents. Universal wheel.|
+|[lxml 6.2.1](https://pypi.org/project/lxml/6.2.1/)|Native python-docx dependency used directly for preflight XML checks. CPython 3.15 macOS universal2 and Linux x86_64 manylinux 2.26/2.28 and musllinux wheels listed.|
+|[python-multipart 0.0.36](https://pypi.org/project/python-multipart/0.0.36/)|Starlette bounded form parsing. Universal wheel.|
+|[psutil 7.2.2](https://pypi.org/project/psutil/7.2.2/)|Parent monitors worker memory. CPython stable ABI wheels for macOS ARM64 and manylinux x86_64.|
+
+PyPI JSON metadata reported no known vulnerabilities for these releases. Verified native imports and parser execution on Apple Silicon. Linux wheel metadata verified, Linux runtime still untested. No fallback interpreter needed. Check Starlette multipart callbacks when upgrading. TXT, CSV, hashing and isolated subprocess plumbing use the Python standard library.

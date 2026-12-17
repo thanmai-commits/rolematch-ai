@@ -66,3 +66,29 @@ SQLite connections enable foreign keys, a five-second busy timeout and write-ahe
 Migration aba80706e3fe establishes resume, resume_version, evidence, job, job_revision, requirement, match_run, application and status_event. Evidence locator and requirement source_span are reserved for parser locations. Facts, vectors, component assessments, citations and drafts wait for their owning phases. SQLAlchemy Core keeps storage separate from domain types. A PostgreSQL port would still require dialect and migration review.
 
 Vite selects a local or demo module at build time. The local client uses a four-second timeout per concurrent probe. A successful API response alone cannot prove database readiness. Demo mode imports no live client. The only current endpoints are read-only diagnostics and OpenAPI JSON. Session protection for data access remains a Phase 2 prerequisite.
+
+## Phase 2 · Private ingestion and history
+
+A private request passes Host, Origin and session checks before it reaches ingestion.py. The local-only Workspace calls private.ts. Vite resolves the demo profile to demo.ts without importing the workspace or its client. The local data paths are independent of Amplify.
+
+```mermaid
+flowchart LR
+  UI[Local React] --> Guard[Session and origin checks]
+  Guard --> Upload[Bounded multipart reader]
+  Upload --> Child[Disposable document worker]
+  Child --> Evidence[Section and span extraction]
+  Guard --> Batch[JSON or CSV validation]
+  Batch --> Identity[Identity and digest check per row]
+  Evidence --> DB[(Private SQLite)]
+  Identity --> DB
+  DB --> Review[Review latest snapshot]
+  Review -->|Append version or revision| DB
+```
+
+Migration 27ff7287846e adds document (extracted text, type, byte count), fact (evidence ID, offsets, normalized value and review state) and listing_source (job, revision, sequence, external ID and normalized content hash). The foundation migration remains intact. Text uses newline joins between PDF pages and DOCX paragraphs. Evidence identifies page, paragraph or TXT line. Recognized sections supply candidate types. Explicit skill lists split on commas or semicolons. Section type is stored on evidence. A fact references it once. Uncategorized text remains visible with null normalized value. Dates, employment length and qualifications are never inferred. Reviews reissue evidence IDs in a new snapshot. No previous text changes.
+
+Job identity uses host and normalized external ID (company fallback without host), else normalized URL with sorted query and no fragment or common tracking parameters, else content digest. A separate content hash enables duplicate detection after a review changed the revision fingerprint. Unknown and ambiguous lines require review. Confirmed requirement edits append a revision. No lookup fetches a source URL.
+
+Each write transaction first asks SQLite for the writer lock using an update matching zero rows. This works with the existing non-legacy transaction mode and serializes the check-and-insert sequence before any stale read. Database uniqueness remains the last line of defense. Keep this SQLite-specific step inside storage.write. Use appropriate locking for a future different database. Parsing and input validation precede writes. An individual row failure rolls back its own job and children. Histories use UUID references and per-parent sequences, never timestamps to break ties.
+
+Deletion removes dependent records through foreign keys. Removing the final version removes the empty resume. Job and application history remain independent of the resume and submitted-version references become null. Deleting a job also deletes its application history. Export streams an allowlisted read snapshot. No source file is retained or reconstituted. Logical deletion and export retention are covered in THREAT_MODEL.md.

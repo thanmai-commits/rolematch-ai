@@ -1,6 +1,6 @@
 # RoleMatch AI
 
-A local workspace for comparing technical jobs with evidence from a resume. Phase 1 provides a working connection dashboard, seven navigable views, a versioned FastAPI service and a migrated SQLite schema. Uploads, scoring, generation and tracking are future work.
+A local workspace for comparing technical jobs with evidence from a resume. Phase 2 supports resume versions, job imports, review, JSON export and deletion. Matching, generation and tracking remain future work.
 
 ## Local setup
 
@@ -10,7 +10,9 @@ Use Python 3.15, uv, Node 26.15 and npm 11. Tested on Apple Silicon. Start from 
 
 ```sh
 cd backend
-uv sync --locked
+uv sync --locked --no-build
+ROLEMATCH_DATA_DIR=$(mktemp -d) && export ROLEMATCH_DATA_DIR
+: "${ROLEMATCH_DATA_DIR:?Temporary directory required}"
 .venv/bin/alembic upgrade head
 .venv/bin/uvicorn rolematch.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers
 ```
@@ -25,7 +27,24 @@ npm run dev
 
 Open [the dashboard](http://127.0.0.1:5173). Expect Connected and Ready. Try the [health endpoint](http://127.0.0.1:8000/api/v1/health), [readiness endpoint](http://127.0.0.1:8000/api/v1/ready) and [OpenAPI JSON](http://127.0.0.1:8000/openapi.json). Use 127.0.0.1 exactly. A 503 on readiness indicates an unavailable database or missing migration. Stop the API, check the data directory and rerun the upgrade before restarting. Press Control-C in each terminal to stop.
 
-SQLite lives in ~/Library/Application Support/RoleMatch on macOS and under XDG_DATA_HOME or ~/.local/share on Linux. To override, export ROLEMATCH_DATA_DIR as an absolute, private directory outside this repository before running both Alembic and the API. See [.env.example](.env.example). The backend reads the process environment only. The file is illustrative. Never expose these development servers to the internet.
+The commands above create an isolated verification directory. Reuse the same shell and directory for restarts. Temporary data may disappear on reboot or OS cleanup. For intentional persistent use, open a fresh terminal, back up any existing database with the app stopped, omit the temporary override and run the migration and server commands again. By default SQLite lives in ~/Library/Application Support/RoleMatch on macOS and under XDG_DATA_HOME or ~/.local/share on Linux. To override, export ROLEMATCH_DATA_DIR as an absolute, private directory outside this repository before running both Alembic and the API. See [.env.example](.env.example). The backend reads the process environment only. The file is illustrative. Never expose these development servers to the internet.
+
+## Try it with fictional data
+
+1. In another shell create a sample with `sample=$(mktemp -d) && printf 'Skills\nLinux, SQL\nProjects\nExample lab\n' > "$sample/example.txt" && echo "$sample"`. Open Resume Library, choose the TXT file, upload, change a category and save. Check both versions. To append a different document choose the existing resume under Save to.
+2. In Job Inbox paste title “Example SRE” and description “Required: Linux”. Import twice to see created then duplicate. Add an external ID and use changed text for a separate example. Reuse that ID with new content to create a revision. Check the original text before changing a classification.
+3. Batch files use UTF-8 CSV with header or a JSON array of objects. Required fields are title and description. Optional fields are company, location, source_url and external_id. See the [contract](docs/API_CONTRACT.md) for limits and conflict handling.
+4. In Settings export the test library. Review the JSON outside the checkout. Use confirmed deletion on the isolated sample only. Downloads survive deletion.
+
+Example CSV
+
+```csv
+title,description,company,external_id
+Example SRE,Required: Linux,Fictional Labs,job-1
+Platform Engineer,Preferred: SQL,Fictional Labs,job-2
+```
+
+The app discards original uploads after extraction. Text, evidence, facts and metadata are private but unencrypted. The session protects browser requests on a trusted machine. Keep other local software trusted and never expose either server. Use the Chrome tests for verification with no personal data.
 
 ## Verify from the repository root
 
@@ -33,7 +52,7 @@ Stop development services before the browser suite. The tests use temporary data
 
 ```sh
 (cd backend && .venv/bin/python -m pytest -q && .venv/bin/ruff check . && .venv/bin/ruff format --check .)
-(cd backend && .venv/bin/alembic current && .venv/bin/alembic check)
+(cd backend && ROLEMATCH_DATA_DIR=$(mktemp -d) && export ROLEMATCH_DATA_DIR && .venv/bin/alembic upgrade head && .venv/bin/alembic current && .venv/bin/alembic check)
 (cd frontend && npm test && npm run lint && npm run typecheck && npm run build)
 (cd frontend && npm run test:e2e)
 ```

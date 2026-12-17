@@ -5,3 +5,4 @@
 - Documented local operation and the optional synthetic portfolio profile.
 - Added health, readiness, correlation IDs, local database migration and the responsive navigation shell.
 - Added locked environments and isolated API, persistence, component and browser tests.
+- Added local sessions, bounded document extraction, immutable resume and job review, duplicate-aware imports, export and scoped deletion.
