@@ -178,3 +178,33 @@ report = Table(
     ),
     required("payload", JSON),
 )
+
+draft = entity(
+    "draft",
+    ref("match_run"),
+    ref("resume_version"),
+    ref("job_revision"),
+    required("provider"),
+    required("model"),
+    required("prompt_policy"),
+    required("template_policy"),
+    required("config_hash"),
+    required("approved_ids", JSON),
+    required("operations", JSON),
+    required("ordering", JSON),
+    required("edits", JSON),
+    required("status"),
+    required("version", Integer),
+    Column(
+        "updated_at", DateTime, nullable=False, server_default=func.current_timestamp()
+    ),
+    CheckConstraint("version >= 1 AND status IN ('grounded','edited')"),
+)
+
+# Counts only. Clearing source data cannot reset a provider budget.
+provider_usage = Table(
+    "provider_usage",
+    metadata,
+    Column("day", String, primary_key=True),
+    required("attempts", Integer),
+)

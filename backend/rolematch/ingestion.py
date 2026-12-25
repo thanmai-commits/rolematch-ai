@@ -240,7 +240,7 @@ def revise(request: Request, parent: UUID, body: JobReview) -> JobDetail:
 
 def records(engine):
     with engine.connect() as c:
-        yield '{"schema_version":3'
+        yield '{"schema_version":4'
         for name in (
             "resume",
             "resume_version",
@@ -253,6 +253,7 @@ def records(engine):
             "requirement",
             "match_run",
             "match_report",
+            "draft",
             "application",
             "status_event",
         ):

@@ -79,7 +79,9 @@ async function request(path: string, method: string, body?: FormData | object) {
   if (!response.ok) {
     if (response.status === 403) {
       session = undefined;
-      throw Error("Session expired. Retry to reconnect.");
+      throw Error(
+        "Session or approval expired or denied. Reconnect and preview again.",
+      );
     }
     const error = await response.json().catch(() => null);
     throw Error(error?.message ?? "Check the local API and retry.");
@@ -91,6 +93,9 @@ export async function read<T>(
   body?: FormData | object,
 ): Promise<T> {
   return (await request(path, body ? "POST" : "GET", body)).json();
+}
+export async function patch<T>(path: string, body: object): Promise<T> {
+  return (await request(path, "PATCH", body)).json();
 }
 export async function remove(path: string) {
   await request(path, "DELETE");

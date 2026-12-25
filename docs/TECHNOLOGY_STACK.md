@@ -75,3 +75,58 @@ Retained CPython 3.15.3 with uv 0.13.17, macOS 27.3 ARM64. Official [PyPI JSON](
 Transitive versions include SciPy 1.18.1, tokenizers 0.23.3, kernels 0.19.3, huggingface-hub 2.8.0 and hf-xet 1.8.2. Reviewed license metadata includes SciPy's redistribution terms and Apache classifiers for Hub and tokenizer tooling. Preserve upstream license files and bundled notices in any future distribution. No redistribution here. Native wheels exist for Apple Silicon and Linux x86_64 including CPython 3.15, stable ABI and universal2 builds. Torch's standard Linux resolution also includes Linux-specific accelerator libraries despite CPU execution. Linux install size and runtime require CI validation. No interpreter fallback needed on this Mac.
 
 [Official model snapshot](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) is Apache-2.0. The verified snapshot includes the model card, tokenizer, pooling and configuration files and 90,868,376-byte safetensors weights. Weight SHA-256 is 53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db. Small file checks use official Git blob IDs. Store the Apache license alongside the original model card. No repository scripts or pickle weights are downloaded. Cache lives under ~/.cache/rolematch outside tracked paths.
+
+## Phase 4 · Provider review · 2026-12-17
+
+Apple M6, macOS 27.3 ARM64, 16 GiB unified memory. CPython 3.15.3, uv 0.13.17, Node 26.15.0 and npm 11.21.3 remain in place. HTTPX 0.29.0 moved from dev to exact runtime dependency for bounded streaming and mock transports. No installed versions changed. No frontend dependency changes. The obsolete suggestion protocol was replaced by the typed selection service in [generation.py](../backend/rolematch/generation.py) and [providers.py](../backend/rolematch/providers.py).
+
+### Ollama · optional, setup pending separate approval
+
+No Ollama executable on PATH or app in /Applications. Checked [stable release v0.40.23](https://github.com/ollama/ollama/releases/tag/v0.40.23), [Mac requirements](https://docs.ollama.com/macos), [structured output](https://docs.ollama.com/capabilities/structured-outputs), [generate](https://docs.ollama.com/api/generate), [local tags](https://docs.ollama.com/api/tags), [cloud control](https://github.com/ollama/ollama/blob/v0.40.23/envconfig/config.go), [status endpoint](https://github.com/ollama/ollama/blob/v0.40.23/server/routes.go) and [status fields](https://github.com/ollama/ollama/blob/v0.40.23/api/types.go). The Mac meets published OS and processor requirements. No actual runtime, quality or speed validation.
+
+[Qwen3 4B](https://ollama.com/library/qwen3:4b) is an instruction-capable Q4_K_M candidate with [Apache-2.0 licensing](https://huggingface.co/Qwen/Qwen3-4B). The [registry manifest](https://registry.ollama.ai/v2/library/qwen3/manifests/4b) hashed to 359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7. Model layer 2,497,280,480 bytes, declared SHA-256 3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f. Only metadata was fetched. Allow at least 5 GB of spare disk for staging and the runtime. Plan for roughly 4–6 GiB available memory for weights, cache and runtime plus the existing app and encoder. These are planning allowances. One psutil reading showed only about 3.5 GiB available, which changes with other apps. Check memory pressure first. Actual combined use remains unmeasured. Phase 3's encoder process peaked at 564.9 MiB in a separate workload.
+
+Only after separate approval for installation and the download, install the reviewed official DMG in Applications. Quit any running Ollama GUI. Use its bundled CLI to avoid a system-wide PATH change. In a dedicated shell run
+
+```sh
+export OLLAMA_HOST=127.0.0.1:11434
+export OLLAMA_NO_CLOUD=1
+export OLLAMA_NUM_PARALLEL=1
+export OLLAMA_MAX_LOADED_MODELS=1
+/Applications/Ollama.app/Contents/Resources/ollama serve
+```
+
+In a second shell verify cloud.disabled is true before the explicit registry download. A pull requires network access. Verify the returned tag digest before testing disconnected inference. Stop if any check fails or the tag has moved.
+
+```sh
+export OLLAMA_HOST=127.0.0.1:11434
+export OLLAMA_NO_CLOUD=1
+curl --noproxy '*' -fsS http://127.0.0.1:11434/api/status
+/Applications/Ollama.app/Contents/Resources/ollama pull qwen3:4b
+curl --noproxy '*' -fsS http://127.0.0.1:11434/api/tags
+```
+
+After approval for a real local test, start the API with ROLEMATCH_OLLAMA=1 in the server shell. Use only fictional data for initial verification. Run matching to load MiniLM, preview a draft in Studio, then choose Local Ollama. While generating, sample the API, daemon and runner RSS and system memory pressure using Activity Monitor. Record the baseline and combined peak, time, draft outcome and whether memory falls after unload. Shared pages can make summed RSS overstate physical usage. The request uses a 4,096-token context, disables thinking and streaming and asks to unload immediately. No application startup, pull, or cloud fallback is performed for the user.
+
+### Gemini · mock transport only
+
+[google-genai 3.11.1](https://pypi.org/project/google-genai/3.11.1/) declares Python ≥3.11 and Pydantic ≥2.12.5 and <3, compatible with installed versions at the metadata level. The SDK adds authentication, retry and other dependencies. For one credential-free operation the direct [Interactions v1 REST contract](https://aistudio.google.com/api-reference/interactions-api/create-interaction?api-version=v1) lets the test compare the exact preview bytes with the outgoing body and bound the raw response before parsing. No SDK install or live behavior claim. The fixed [stable model](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) supports [structured output](https://aistudio.google.com/docs/structured-output). Request store=false and no tools. Recheck the API contract and account before any future authorized work. See [cost and privacy](COST_MODEL.md).
+
+### Resource settings
+
+ROLEMATCH_LIMITS accepts a JSON object with only the fields below. Omitted fields use defaults. Example for a shorter provider wait in the backend shell
+
+```sh
+export ROLEMATCH_LIMITS='{"timeout":10,"tokens":256}'
+```
+
+|Key|Default|Range or meaning|
+|---|---:|---|
+|input_bytes|16384|256–32768 each for approved text and serialized provider body|
+|output_bytes|4096|64–8192 for the template operation list and raw model proposal|
+|timeout|20|Greater than zero through 25 seconds for provider execution|
+|concurrency|1|1–2 active provider requests per process|
+|daily|0|0–10 attempted mock external requests per UTC day|
+|tokens|512|32–1024 requested output tokens|
+
+At most 24 approved blocks and 64 cited spans per selection. Only short numeric relevance metadata and enum values enter prompts. Provider HTTP responses are capped at 64 KiB. Studio write bodies are limited to 32 KiB. No retries. A token setting cannot guarantee the provider's actual accounting. A higher daily setting cannot activate a real Gemini client.

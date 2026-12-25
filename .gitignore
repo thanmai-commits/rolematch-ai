@@ -50,3 +50,4 @@ rolematch-private*.json
 *.npy
 *.npz
 *.bin
+*.gguf

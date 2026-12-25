@@ -118,3 +118,39 @@ Migration 17173c4e34f6 extends 27ff7287846e. Existing requirements default to un
 match_report stores the typed result as one JSON snapshot referenced by the match_run primary key. This keeps citations and assessments immutable together and avoids additional joins for detail reads. There are no cross-report edits or analytics queries yet. A later analytics phase should reassess normalization. Reports over 4 MiB are rejected. The UI shows up to 100 saved summaries per selected version. The API supports pagination.
 
 Chunks use original evidence sections, page/paragraph/line locators and source offsets, with a short preceding role context when recognized. Split bullets and sentences before tokenizer-offset subdivision. Account for context and special tokens in the 224-token budget. Preserve original evidence independently of chunk text. Retrieval uses experience/project chunks for responsibilities. Qualification decisions use explicit source checks. The UI can show close neighbors even when no qualification is supported.
+
+## Phase 4 · Grounded drafting
+
+The current application uses hybrid-v2. The [scoring notes](EVALUATION.md) explain the historical boundary. Resume Studio is reachable only through the local build profile.
+
+```mermaid
+flowchart LR
+  Report[Saved report and source snapshots] --> Review[Reviewed requirements and evidence]
+  Review --> UI[Explicit block approval]
+  UI --> Plan[Grounded template and request preview]
+  Plan --> Order[Ordered selection]
+  Plan --> Local[Optional verified local service]
+  Plan --> Gate[Fictional allowlist and single use consent]
+  Gate --> Mock[Gemini mock transport only]
+  Local --> Validate[Validate operations and ownership]
+  Mock --> Validate
+  Validate --> Order
+  Order --> Commit[Recheck source IDs and commit]
+  Commit --> Display[Render original text plus separate edits]
+```
+
+The retrieval step reads saved explicit citations and the top three related passages per assessment, with no additional encoder pass. The service reloads the report's exact version and revision, checks classifications and validates source slices. It joins evidence by ID. Each skill is individually selectable. Other contiguous sections form indivisible blocks anchored at the first evidence UUID. A block is available only when all members have been reviewed. Unknown sections stay out. A separate approval step selects specific blocks for each draft. Approval covers every visible span in that block. Review and approval are user decisions and cannot establish an independent credential check.
+
+Each block receives the best applicable priority in this order.
+
+1. Explicit required support.
+2. Duty similarity, marked as related only.
+3. Explicit preferred support.
+4. Other semantic neighbors.
+5. Remaining approved content.
+
+Resolve ties by source offset. The template orders sections by first priority, orders skills within their section and keeps contextual sections in original order internally. A provider may omit or reorder supplied blocks through an ordered, unique list of select operations. Preserve relative order within repeated contextual sections. The renderer supplies section headings and copies original text. An item selected for similarity remains a quotation, without a new claim of qualification. Gaps and conflicts stay in the review pane. A user can reorder selections and replace text manually. Edited values never become matching evidence.
+
+Migration fa964b0605cb follows 17173c4e34f6. Each draft links to match_run (the report key), resume_version and job_revision with cascading foreign keys. It stores the approved block anchors, immutable validated operations, current order, separate edit map, policy and configuration identities, provider, model, revision counter, status and UTC timestamps. Reconstruct citations from immutable evidence. A new generation creates a separate draft. Saving uses optimistic version checks and replaces the current edit map, without retaining a per-keystroke history. Historical drafts can be read and deleted. provider_usage holds a daily UTC count without content or user identifiers. Clearing source data preserves this operational budget counter.
+
+Read, close, execute, validate, then acquire the writer lock and recheck the report and latest sources. A missing source or a new revision prevents a late save. A short independent write counts external attempts before execution. No database transaction spans a provider await. The one-process event loop owns admissions and consumes in-memory approvals before yielding. Multiple API workers are outside this design.

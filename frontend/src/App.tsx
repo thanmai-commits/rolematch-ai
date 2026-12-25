@@ -42,7 +42,7 @@ const pages = [
     "studio",
     "Resume Studio",
     PenLine,
-    "Review evidence-backed suggestions in Phase 4.",
+    "Open the local app to select evidence and save drafts.",
   ],
   [
     "tracker",
@@ -171,7 +171,7 @@ export function App({ profile }: { profile: Profile }) {
             <>
               <section className="hero">
                 <div>
-                  <span className="tag">PHASE 03</span>
+                  <span className="tag">PHASE 04</span>
                   <h2>{local ? "Your local workspace" : "Synthetic demo"}</h2>
                   <p>
                     {local
@@ -227,13 +227,15 @@ export function App({ profile }: { profile: Profile }) {
               </div>
             </>
           ) : profile.mode === "local" &&
-            ["resumes", "jobs", "settings", "matches"].includes(id) ? (
+            ["resumes", "jobs", "settings", "matches", "studio"].includes(
+              id,
+            ) ? (
             <profile.Workspace key={id} view={id} />
           ) : id !== "settings" ? (
             <section className="panel p-8">
               <Icon className="mb-4" />
               <h2>
-                {!local && ["resumes", "jobs"].includes(id)
+                {!local && ["resumes", "jobs", "studio"].includes(id)
                   ? "Available in the local app only"
                   : "Coming soon"}
               </h2>

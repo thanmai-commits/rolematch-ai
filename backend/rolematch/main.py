@@ -1,4 +1,5 @@
 import asyncio
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -6,10 +7,11 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.exceptions import HTTPException
 
-from . import documents, ingestion, matches, sessions, vectors
+from . import documents, drafts, ingestion, matches, sessions, vectors
 from .api import router
 from .config import Settings
 from .db import database
+from .providers import Limits, Providers
 from .security import ORIGINS, error, guard
 
 
@@ -19,6 +21,8 @@ def create_app(settings: Settings | None = None):
         app.state.imports = asyncio.Semaphore(2)
         app.state.parsers = asyncio.Semaphore(2)
         app.state.sessions = {}
+        limits = Limits.model_validate_json(os.getenv("ROLEMATCH_LIMITS", "{}"))
+        app.state.providers = Providers(limits, os.getenv("ROLEMATCH_OLLAMA") == "1")
         app.state.engine = database(settings or Settings.load())
         app.state.matcher = matches.Matcher(app.state.engine)
         try:
@@ -37,7 +41,7 @@ def create_app(settings: Settings | None = None):
     app.add_middleware(
         CORSMiddleware,
         allow_origins=ORIGINS,
-        allow_methods=["GET", "POST", "DELETE"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE"],
         allow_headers=["X-Session", "X-RoleMatch", "X-Confirm"],
         allow_credentials=True,
     )
@@ -77,6 +81,7 @@ def create_app(settings: Settings | None = None):
             "Local encoder unavailable. Run the model setup command and retry.",
         )
 
+    app.include_router(drafts.router)
     app.include_router(matches.router)
     app.include_router(ingestion.router)
     app.include_router(router)

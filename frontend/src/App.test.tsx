@@ -114,3 +114,17 @@ it("separates partial reports and renders historical evidence as text", async ()
   expect(el.querySelector("img")).toBeNull();
   await act(() => root.unmount());
 });
+
+it("renders source wording and keeps unvalidated edits out of the original", async () => {
+  const { plainText } = await import("./Studio");
+  const blocks = [
+    {
+      id: "a",
+      section: "skills",
+      spans: [{ id: "a", text: "Linux", locator: "line 1", start: 0, end: 5 }],
+    },
+  ];
+  expect(plainText(blocks, {})).toBe("Skills\nLinux");
+  expect(plainText(blocks, { a: "Own text" })).toBe("Skills\nOwn text");
+  expect(blocks[0].spans[0].text).toBe("Linux");
+});

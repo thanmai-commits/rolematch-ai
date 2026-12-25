@@ -15,7 +15,7 @@ WEIGHTS = {
     "role": 5,
 }
 REFERENCE = "2026-12"
-PROFILE = "hybrid-v1"
+PROFILE = "hybrid-v2"
 
 
 def norm(text):
@@ -81,7 +81,7 @@ def groups(line):
     return result
 
 
-def interval_months(lines):
+def interval_months(lines, reference=REFERENCE):
     months = set()
 
     def month(s):
@@ -93,8 +93,8 @@ def interval_months(lines):
             r"\b((?:19|20)\d\d-(?:0[1-9]|1[0-2]))\s*(?:to|[-–—])\s*((?:19|20)\d\d-(?:0[1-9]|1[0-2])|present)\b",
             norm(text),
         ):
-            end = month(REFERENCE if b == "present" else b)
-            if end <= month(REFERENCE):
+            end = month(reference if b == "present" else b)
+            if end <= month(reference):
                 months.update(range(month(a), end + 1))
     return len(months) or None
 
@@ -105,12 +105,71 @@ def weighted(components):
     return (100 * total / denominator if denominator else None, denominator / 100)
 
 
-def lexical(evidence, requirements):
+# v1 callers omit the reference and retain the frozen rules. Online matches use v2.
+DOUBT = re.compile(
+    r"n['’]t\b|\?|\b(?:unable|lack(?:ing|ed)?|none|except|limited|incomplete|in progress|pending|ongoing|candidate|coursework|expected|pursuing|preparing|studying|exam|training|expired|revoked|scheduled|planned|seeking|goal|failed|unclear|maybe|might|currently enrolled|will|would|could)\b"
+)
+
+
+def uncertain(text):
+    return bool(UNCERTAIN.search(text) or DOUBT.search(text))
+
+
+def unclear_group(line):
+    # Admit only flat OR alternatives or parenthesized OR clauses joined by AND.
+    text = norm(line)
+    if re.search(r"\band/or\b|[|&]", text):
+        return True
+    if re.search(r"\band\b|,|;", text) and any(
+        not SKILLS[1].search(p) for p in re.split(r"\band\b|,|;", text)
+    ):
+        return True
+    if not re.search(r"\bor\b|[()]", text):
+        return False
+    for part in re.split(r",|;|\band\b", text):
+        if re.search(r"\bor\b", part):
+            if part != text and not re.search(r"\([^()]*\bor\b[^()]*\)", part):
+                return True
+            if any(
+                len(list(SKILLS[1].finditer(alt))) != 1
+                for alt in re.split(r"\bor\b", part)
+            ):
+                return True
+        if part.count("(") != part.count(")") or part.count("(") > 1:
+            return True
+    return False
+
+
+def ambiguous_requirement(text):
+    years = re.findall(r"\byears?\b", text)
+    if years and (len(years) != 1 or re.search(r"\bor\b|\d\s*[-–.]\s*\d", text)):
+        return True
+    if re.search(r"\b(?:certified|certifications?|certificates?)\b", text) and skills(
+        text
+    ) != {"cka"}:
+        return True
+    return uncertain(text) or unclear_group(text)
+
+
+def lexical(evidence, requirements, *, strict=False):
     found = {}
     for item in evidence:
+        if strict and (
+            item["review_state"] != "reviewed" or uncertain(norm(item["text"]))
+        ):
+            continue
         if item["section"] not in {"unknown", "education"}:
             for term in skills(item["text"]):
                 if term == "cka" and item["section"] != "certifications":
+                    continue
+                if (
+                    strict
+                    and term == "cka"
+                    and not re.fullmatch(
+                        r"(?:earned |obtained |active )?(?:cka|certified kubernetes administrator)[.]?",
+                        norm(item["text"]),
+                    )
+                ):
                     continue
                 found.setdefault(term, item)
     result = []
@@ -122,7 +181,9 @@ def lexical(evidence, requirements):
             r"\byears?\b|bachelor|master|degree", norm(line)
         ):
             continue
-        if UNCERTAIN.search(norm(line)):
+        if UNCERTAIN.search(norm(line)) or (
+            strict and ambiguous_requirement(norm(line))
+        ):
             continue
         for group in groups(line):
             if (kind, group) in seen:
@@ -140,10 +201,17 @@ def citation(item):
     )
 
 
-def assess(title, evidence, requirements, candidates):
+def assess(title, evidence, requirements, candidates, *, reference=None):
     from .vectors import is_duty
 
-    hits = lexical(evidence, requirements)
+    strict = reference is not None
+    hits = lexical(evidence, requirements, strict=strict)
+    if strict:
+        rejected = {str(e["id"]) for e in evidence if e["review_state"] != "reviewed"}
+        candidates = {
+            k: [dict(p, reviewed=str(p["evidence_id"]) not in rejected) for p in rows]
+            for k, rows in candidates.items()
+        }
     values = {k: [] for k in WEIGHTS}
     assessments = []
     warnings = []
@@ -157,6 +225,7 @@ def assess(title, evidence, requirements, candidates):
                 e
                 for e in evidence
                 if e["section"] in ("experience", "projects")
+                and (not strict or (e in reviewed and not uncertain(norm(e["text"]))))
                 and role in mentions(e["text"], ROLES)
             ),
             None,
@@ -214,6 +283,8 @@ def assess(title, evidence, requirements, candidates):
                 record("candidate" if nearest else "missing")
             else:
                 record("ambiguous")
+        elif strict and ambiguous_requirement(text):
+            record("ambiguous")
         elif years := re.search(r"\b([1-9]\d?)\+? years?\b", text):
             needed = 12 * int(years[1])
             terms = skills(line)
@@ -227,10 +298,15 @@ def assess(title, evidence, requirements, candidates):
                 for e in reviewed
                 if e["section"] == "experience"
                 and ((not terms and generic) or (terms and terms <= skills(e["text"])))
-                and interval_months([e["text"]])
+                and (not strict or not uncertain(norm(e["text"])))
+                and interval_months([e["text"]], reference or REFERENCE)
             ]
-            months = interval_months([e["text"] for e in relevant])
-            values["experience"].append(min(1, (months or 0) / needed))
+            months = interval_months(
+                [e["text"] for e in relevant], reference or REFERENCE
+            )
+            values[
+                "preferred" if strict and kind == "preferred" else "experience"
+            ].append(min(1, (months or 0) / needed))
             record(
                 "unknown"
                 if months is None
@@ -240,6 +316,30 @@ def assess(title, evidence, requirements, candidates):
                 relevant,
                 f"{months if months else 'unknown'} / {needed} months",
             )
+        elif strict and re.search(r"\b(?:bachelor|master|phd|degree)", text):
+            degrees = set(re.findall(r"\b(bachelor|master|phd)\b", text))
+            proof = []
+            if len(degrees) == 1 and re.fullmatch(
+                r"(?:(?:required|preferred):\s*)?(?:a )?(?:bachelor|master|phd)(?:['’]s)?(?: degree)?[.]?",
+                text,
+            ):
+                degree = next(iter(degrees))
+                for e in reviewed:
+                    value = norm(e["text"])
+                    if (
+                        e["section"] == "education"
+                        and not uncertain(value)
+                        and re.fullmatch(
+                            rf"(?:earned|completed|awarded) (?:a )?{degree}(?:['’]s)?(?: degree)?(?: in [\w -]+)?[.]?",
+                            value,
+                        )
+                    ):
+                        proof = [e]
+                        break
+            values["preferred" if kind == "preferred" else "education"].append(
+                int(bool(proof))
+            )
+            record("supported" if proof else "unknown", proof)
         elif re.search(r"bachelor|master|degree", text):
             degrees = {d for d in ["bachelor", "master", "phd"] if d in text}
             proof = [
@@ -257,10 +357,13 @@ def assess(title, evidence, requirements, candidates):
                 e
                 for e in reviewed
                 if e["section"] == "experience"
+                and (not strict or not uncertain(norm(e["text"])))
                 and re.search(r"\b" + level + r"\b", norm(e["text"]))
                 and not UNCERTAIN.search(norm(e["text"]))
             ]
-            values["experience"].append(int(bool(proof)))
+            values[
+                "preferred" if strict and kind == "preferred" else "experience"
+            ].append(int(bool(proof)))
             record("supported" if proof else "unknown", proof[:1])
         else:
             selected = [(g, p) for r, g, p in hits if r is req]
@@ -281,6 +384,15 @@ def assess(title, evidence, requirements, candidates):
     score, coverage = weighted(components)
     if any(e["review_state"] != "reviewed" for e in evidence):
         warnings.append("Contains unreviewed resume evidence.")
+    if strict:
+        for item in role_proofs:
+            item["reviewed"] = True
+        for a in assessments:
+            for item in a["citations"]:
+                item["reviewed"] = True
+        warnings.append(
+            "Reviewed categories are user classifications, not independent credential verification."
+        )
     if any(a["state"] in {"ambiguous", "unknown", "unverified"} for a in assessments):
         warnings.append("Review unresolved requirements.")
     state = next(

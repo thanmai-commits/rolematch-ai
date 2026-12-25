@@ -3,12 +3,13 @@
 import asyncio
 import hashlib
 import json
+from datetime import UTC, datetime
 from typing import Literal
 from uuid import UUID
 
 import numpy as np
 from fastapi import APIRouter, HTTPException, Query, Request, Response
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import func, select
 from sqlalchemy.dialects.sqlite import insert
 
@@ -24,7 +25,11 @@ class Pair(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     version_id: UUID
     revision_id: UUID
-    scoring_profile: Literal["hybrid-v1"] = "hybrid-v1"
+    scoring_profile: Literal["hybrid-v2"] = scoring.PROFILE
+    reference_date: str = Field(
+        default_factory=lambda: datetime.now(UTC).strftime("%Y-%m"),
+        pattern=r"^(19|20)\d{2}-(0[1-9]|1[0-2])$",
+    )
 
 
 class Citation(BaseModel):
@@ -33,6 +38,7 @@ class Citation(BaseModel):
     locator: str
     start: int
     end: int
+    reviewed: bool | None = None
     similarity: float | None = None
 
 
@@ -49,6 +55,7 @@ class Assessment(BaseModel):
 
 
 class Summary(Pair):
+    scoring_profile: Literal["hybrid-v1", "hybrid-v2"]
     id: UUID
     title: str
     historical: bool
@@ -67,7 +74,6 @@ class Match(Summary):
     model_revision: str
     chunk_policy: str
     config_hash: str
-    reference_date: str
 
 
 class Page(BaseModel):
@@ -85,7 +91,7 @@ def identity(pair):
         "cpu-f32-v1",
         scoring.ALIASES,
         scoring.WEIGHTS,
-        scoring.REFERENCE,
+        pair.reference_date,
         pair.scoring_profile,
     ]
     return hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
@@ -110,12 +116,13 @@ def historical(c, pair):
 
 def load(c, key):
     payload = one(c, select(report).where(report.c.run_id == key)).payload
-    pair = Pair(**{field: payload[field] for field in Pair.model_fields})
-    return Match(
-        **payload,
-        id=key,
-        historical=historical(c, pair) or payload["config_hash"] != identity(pair),
+    pair = Match(**payload, id=key, historical=False)
+    stale = (
+        pair.scoring_profile != scoring.PROFILE
+        or historical(c, pair)
+        or payload["config_hash"] != identity(pair)
     )
+    return pair.model_copy(update={"historical": stale})
 
 
 def existing(c, pair, config):
@@ -213,7 +220,9 @@ class Matcher:
             for k, vec in zip(missing, encoded, strict=True):
                 values[k] = vectors.checked(vec)
         candidates = vectors.retrieve(left, right, values)
-        result = scoring.assess(job.title, ev, req, candidates)
+        result = scoring.assess(
+            job.title, ev, req, candidates, reference=pair.reference_date
+        )
         result["warnings"].append(
             "Check extracted requirement categories. Similarity is not proof."
         )
@@ -225,7 +234,6 @@ class Matcher:
             model_revision=REVISION,
             chunk_policy=vectors.POLICY,
             config_hash=config,
-            reference_date=scoring.REFERENCE,
         )
         if len(json.dumps(payload).encode()) > 4 * 1024**2:
             raise OverflowError
@@ -270,6 +278,8 @@ class Matcher:
 
 @router.post("/matches", responses={201: {"model": Match}})
 async def create(request: Request, response: Response, pair: Pair) -> Match:
+    if pair.reference_date > datetime.now(UTC).strftime("%Y-%m"):
+        raise HTTPException(422)
     result, created = await request.app.state.matcher.run(pair)
     response.status_code = 201 if created else 200
     return result

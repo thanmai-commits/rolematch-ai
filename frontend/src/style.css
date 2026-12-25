@@ -377,3 +377,42 @@ blockquote small {
   display: block;
   margin: 6px 0;
 }
+.studio .comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 18px;
+}
+.studio .source-list {
+  max-height: 440px;
+  padding-right: 10px;
+}
+.studio .source-list span,
+.studio pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.studio a {
+  color: #116e65;
+  text-decoration: underline;
+}
+.studio .primary,
+.studio p {
+  margin-top: 12px;
+}
+.studio .choices label {
+  padding-left: 0;
+  align-items: start;
+}
+.studio button:disabled {
+  opacity: 0.55;
+}
+.studio pre {
+  max-height: 260px;
+  overflow: auto;
+  font-size: 13px;
+  padding: 12px;
+  background: #f3f7f8;
+}
+.studio textarea {
+  resize: vertical;
+}

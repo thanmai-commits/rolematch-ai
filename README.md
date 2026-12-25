@@ -1,6 +1,12 @@
 # RoleMatch AI
 
-A local workspace for comparing technical jobs with evidence from a resume. Phase 3 compares versioned resumes with job descriptions offline. Inspect supporting evidence, related passages, missing requirements, coverage and eligibility. Generation and application tracking remain future work.
+A local workspace for comparing technical jobs with evidence from a resume. Phase 4 adds offline Resume Studio to local matching. Select reviewed passages, inspect citations, save drafts and keep personal edits separate. No generative model or paid account is needed. Application tracking remains future work.
+
+## Public demo and private use
+
+**No public demo URL has been verified yet.** The [Phase 8 release checklist](docs/RELEASE_ACCEPTANCE.md) requires a public HTTPS showcase anyone can explore without installing software. Recruiters and students will be able to compare fictional examples and trace scores and draft choices back to their sources. The current demo build is an isolated shell.
+
+To work with your own resume, run the private application on your own computer. Keep the servers on loopback. Share the source and setup instructions with friends, and keep documents, exports and databases private.
 
 ## Local setup
 
@@ -68,7 +74,18 @@ Required: 5 years of experience with Python
 Eligibility: No sponsorship available
 ```
 
-Review the listing. In Match Details choose the reviewed version and a job, then Run matching. Inspect coverage, citations and the experience shortfall. Eligibility should remain unknown. Repeat for the cached report. Review a new revision and reopen the old match to see Historical. Use Settings export to inspect reports without raw vectors. The [evaluation report](docs/EVALUATION_REPORT.md) describes the provisional evidence and limits.
+Review the listing and choose Confirm all classifications. In Match Details choose the reviewed version and a job, then Run matching. Inspect coverage, citations and the experience shortfall. Eligibility should remain unknown. Repeat for the cached report. Review a new revision and reopen the old match to see Historical. Use Settings export to inspect reports without raw vectors. The [evaluation report](docs/EVALUATION_REPORT.md) describes the provisional evidence and limits.
+
+## Try Resume Studio
+
+For an existing installation, stop the API and back up persistent data before migrating. Use the temporary database instructions above for verification. With working dependencies and verified MiniLM already present, skip installation commands. Existing v1 reports stay readable. Run matching again to create a current hybrid-v2 report. The reference month defaults to UTC now. Reviewed categories do not establish independent credential verification.
+
+1. Use a fictional resume with a Skills heading and Linux, Python on the following line. Include an Experience heading followed by an invented employer and a work bullet. Review every line and confirm the evidence. Confirm all job classifications and run a new match.
+2. In Resume Studio choose the saved match. Inspect gaps, eligibility and related passages. For a line requiring Linux and Terraform, a Linux citation supports only the Linux criterion. Check the specific blocks you approve. Skills are individual. Work experience stays together in source order.
+3. Choose Offline template and Preview selection. To reject an item, uncheck it and preview again. Previewing saves nothing. Choose Create draft to accept the remaining selection. Inspect the original citations beside each selection. Move an item, edit its text, save changes and reopen the draft. Edits stay unvalidated. Copy text copies the displayed draft including any edits.
+4. Append a source revision to see historical status. Removing a source also removes its drafts. Test deletion only with disposable data.
+
+See [generation evaluation](docs/GENERATION_EVALUATION.md), [optional setup](docs/TECHNOLOGY_STACK.md) and [privacy boundaries](docs/THREAT_MODEL.md). Ollama is disabled unless explicitly configured. Gemini uses mocks only. Do not add keys.
 
 ## Verify from the repository root
 

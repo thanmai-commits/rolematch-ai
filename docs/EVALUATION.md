@@ -43,3 +43,28 @@ Frozen relevance rubric, assessed for technical fit independently of eligibility
 Aliases and skill boundaries are versioned in backend/rolematch/aliases.json. Distinct skill groups within each kind count once. Explicit OR alternatives share a group. Negations, objectives and ambiguous wording can cause abstention. A known unsupported criterion contributes zero in its applicable dimension. Unknown classifications remain visible. Coverage describes available dimensions, not certainty. Scores below 50% coverage are partial. A zero denominator produces no score.
 
 v1 recognizes limited English formats. A responsibility must have recognizable duty wording. Experience uses only reviewed experience text containing an explicit YYYY-MM to YYYY-MM or present interval and the target skill on the same line. Count inclusive calendar months once across overlaps, with present frozen to December 2026. Generic tenure and explicit seniority criteria have conservative rules. Unknown duration means zero support and an unknown diagnostic. Education is literal degree-level evidence. Eligibility recognizes reviewed explicit sponsorship statements for no-sponsorship clauses. Other conditions such as clearances stay unknown. Do not use these heuristics as credential verification, hiring probabilities or ATS scores.
+
+## Phase 4 · hybrid-v2
+
+Production matching now defaults to the current UTC month and accepts an earlier reference_date. It is part of the report and cache hash. New reports are hybrid-v2. Compare like dates and profiles. The old v1 evaluation calls the frozen rules without a reference override, including December 2026 for present. Existing v1 snapshots remain historical and read-only. Do not rerun the original writer against the tracked output. For a safe replay from backend, after the one-time encoder setup, run
+
+```sh
+.venv/bin/python - <<'PY'
+from pathlib import Path
+from shutil import copy
+from tempfile import TemporaryDirectory
+from evaluation import report
+with TemporaryDirectory() as scratch:
+    original = report.ROOT
+    report.ROOT = Path(scratch)
+    copy(original / "keyword-v1.json", scratch)
+    report.run()
+    assert (report.ROOT / "results-v1.json").read_bytes() == (original / "results-v1.json").read_bytes()
+PY
+```
+
+- Automatic extraction can surface semantic neighbors and contribute to semantic relevance. Explicit support and role proof require reviewed evidence. Display review state separately on candidates. Eligibility remains a separate reviewed-statement check. Category review cannot verify a qualification.
+- Generic degree levels require affirmative completion wording such as “Earned bachelor degree”. Incomplete, bare, ongoing or field-specific ambiguous claims remain unresolved. Certification proof is limited to affirmative CKA entries under certifications. Ambiguous certification requirements abstain.
+- Required duration and seniority use the experience component. Preferred duration, seniority and education contribute only to preferred. Overlapping months are still counted once.
+- Simple alternatives and explicit groups like (AWS or Azure) and Python work. Defer mixed precedence, unknown alternatives, multi-duration clauses, ambiguous negation and more complex expressions to review. These heuristics can miss valid wording. No changes to v1 labels, weights or predictions and no holdout tuning. Evaluate v2 on fresh hidden cases in Phase 6.
+- See [generation evaluation](GENERATION_EVALUATION.md) for separate drafting tests. The v1 ranking figures cannot be attributed to v2.

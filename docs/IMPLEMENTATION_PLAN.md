@@ -9,10 +9,10 @@ Each phase needs authorization. Begin with failing acceptance cases. Close with 
 |2|Versioned ingestion, review, export and deletion.|Synthetic PDF/DOCX/TXT, paste/CSV/JSON round trips, corrupt and oversized rejection, duplicate replay and cascade tests.|
 |3|Pinned encoder, evidence cache, scoring and labeled baseline.|Offline replay, invalidation, deterministic score tests and comparative report per EVALUATION.md.|
 |4|Local templates and optional retrieval-based providers.|Disabled mode makes zero calls. Mock consent, injection, invalid claims, timeouts and 429. Live external tests separately approved.|
-|5|Seven responsive views and tracker.|Playwright covers offline journey, keyboard navigation, narrow viewport and failure recovery.|
+|5|Dashboard, application tracking and career analytics across seven responsive views.|Verify status history, comparable rankings and distinct-job gap counts. Playwright covers offline journey, keyboard navigation, narrow viewport and failure recovery.|
 |6|Security review, held-out evaluation, usability and load tests.|Reproduce results, record failures and fix critical findings. Review score interpretation with users.|
 |7|Docker packaging and least-privilege Linux CI configuration.|Rebuild from pins, test loopback and persistent volumes, scan artifacts. Hosted runs and cloud provisioning separate.|
-|8|Release candidate and synthetic demo.|Fresh-machine walkthrough, license and privacy review, verify public claims against evidence, remove personal artifacts. Publication requires approval.|
+|8|Public release and synthetic AWS Amplify showcase.|Pass the [release checklist](RELEASE_ACCEPTANCE.md), including a fresh-machine walkthrough, license and privacy review, explicit publication approval, public HTTPS URL and independent checks with the owner's Mac offline.|
 
 ## Phase 0.5 amendment · Release separation
 
@@ -36,3 +36,13 @@ Phase 3 awaits separate approval. Start with synthetic labels, keyword baseline 
 Passed local execution and provisional synthetic evaluation. Baseline and holdout results, failure cases and reproduction steps are in EVALUATION_REPORT.md. Human review is outstanding. Keep v1 immutable. Linux execution, resource limits under sustained concurrency and real document quality require future work.
 
 Phase 4 requires explicit authorization. Start with approved evidence only, deterministic draft operations, rejection of unsupported facts and privacy tests. Optional providers remain disabled. No deployment or paid requests authorized.
+
+## Phase 4 gate · 2026-12-17
+
+Implemented offline selection, conservative hybrid-v2 support, private draft storage, consent, mock provider evaluation and local Resume Studio. See [generation evidence](GENERATION_EVALUATION.md). Ollama installation, model download, coexistence measurement and actual provider testing remain unapproved. Gemini has no live transport. Keep v1 frozen.
+
+Phase 5 needs separate approval. Proposed work includes the application tracker, status history, dashboard and responsive accessibility checks across all seven views. Broader ranking changes and sustained load testing remain Phase 6.
+
+## Release objective · 2026-12-24
+
+Phase 8 has two checkpoints. First, verify the private installation, static candidate, cost and privacy checks and obtain explicit owner approval before provisioning or publishing. Second, verify the deployed HTTPS site and record the URL, test evidence and limitations. A passing CI run, source repository or local preview alone leaves the release gate open. No later phase is authorized by this planning update.

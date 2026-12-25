@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { read, type Page, type Detail } from "./private";
 
 type Citation = {
+  reviewed?: boolean | null;
   text: string;
   locator: string;
   start: number;
@@ -14,6 +15,8 @@ type Summary = {
   score: number | null;
   partial: boolean;
   historical: boolean;
+  scoring_profile?: string;
+  reference_date?: string;
   coverage: number;
   eligibility: string;
 };
@@ -41,6 +44,11 @@ function Quotes({ items }: { items: Citation[] }) {
         <blockquote key={i}>
           <small>
             {c.locator} · {c.start}–{c.end}
+            {c.reviewed === false
+              ? " · automatically extracted"
+              : c.reviewed
+                ? " · reviewed"
+                : ""}
             {c.similarity != null && " · cosine " + c.similarity.toFixed(3)}
           </small>
           {c.text}
@@ -57,6 +65,9 @@ export function Report({ value: m }: { value: Result }) {
         {m.partial ? "Partial · excluded from ranking" : "Comparable"}
       </small>
       <h2>{m.title}</h2>
+      <small>
+        {m.scoring_profile} · Experience through {m.reference_date}
+      </small>
       <div className="flex flex-wrap gap-4 items-center">
         <strong>Relevance · {score(m.score)}</strong>
         <span>Coverage · {Math.round(m.coverage * 100)}%</span>
@@ -120,6 +131,7 @@ async function library(path: string) {
   return rows;
 }
 export function Matches() {
+  const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
   const [profiles, setProfiles] = useState<Page["items"]>([]);
   const [jobs, setJobs] = useState<Page["items"]>([]);
   const [version, setVersion] = useState("");
@@ -173,7 +185,8 @@ export function Matches() {
         const item = await read<Result>("matches", {
           version_id: version,
           revision_id: job,
-          scoring_profile: "hybrid-v1",
+          scoring_profile: "hybrid-v2",
+          reference_date: month,
         });
         setReports((previous) => [...previous, item]);
       }
@@ -242,6 +255,16 @@ export function Matches() {
                   of {resume.evidence.length} evidence spans reviewed
                 </small>
               )}
+              <label>
+                Experience through
+                <input
+                  type="month"
+                  min="1900-01"
+                  max={new Date().toISOString().slice(0, 7)}
+                  value={month}
+                  onChange={(e) => setMonth(e.target.value)}
+                />
+              </label>
               <h3>Jobs · select up to 5</h3>
               {!jobs.length && <p>Import a listing in Job Inbox first.</p>}
               <div className="choices">
@@ -267,7 +290,7 @@ export function Matches() {
               </div>
               <button
                 className="primary"
-                disabled={!version || !selected.length}
+                disabled={!version || !selected.length || !month}
                 onClick={match}
               >
                 Run matching
@@ -299,7 +322,8 @@ export function Matches() {
                           )
                         }
                       >
-                        Open saved · {m.title} · {score(m.score)} · Eligibility{" "}
+                        Open saved · {m.title} · {m.scoring_profile} ·{" "}
+                        {m.reference_date} · {score(m.score)} · Eligibility{" "}
                         {m.eligibility}
                       </button>
                     ))}

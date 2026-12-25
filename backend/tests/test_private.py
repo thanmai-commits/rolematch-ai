@@ -155,7 +155,7 @@ async def test_facts_and_deletion(api):
     assert (await api.delete(target, headers={"x-confirm": target})).status_code == 204
     assert (await api.get("resumes")).json()["items"] == []
     exported = (await api.get("export")).json()
-    assert exported["schema_version"] == 3 and not exported["fact"]
+    assert exported["schema_version"] == 4 and not exported["fact"]
 
 
 async def test_limits(api):
@@ -399,7 +399,8 @@ async def test_match_lifecycle(api, monkeypatch):
     assert a.json()["id"] == b.json()["id"] and Fake.calls == 1
     assert (await api.post("matches", json=pair)).status_code == 200
     result = a.json()
-    assert result["components"]["required"] == 1 and not result["historical"]
+    assert result["components"]["required"] == 0 and not result["historical"]
+    assert result["assessments"][0]["candidates"][0]["reviewed"] is False
     assert (await api.get("matches")).json()["items"][0]["id"] == result["id"]
     url = "matches/" + result["id"]
     export = (await api.get("export")).json()

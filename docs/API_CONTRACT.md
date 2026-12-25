@@ -71,3 +71,21 @@ Each summary has id, title, version_id, revision_id, scoring_profile, historical
 An unavailable model or malformed vector yields 503. Oversized bodies, over 512 chunks or oversized reports yield 413. Busy returns 429. Deadline returns 504. Retry an identical pair to check whether work finished. A concurrent owner deletion yields 404. A new version preserves prior matches as historical.
 
 GET /export now emits schema_version 3. Includes match_run and match_report with evidence text and configuration identities. Never includes embedding, model files, secrets or sessions. Deletion of a version or revision removes linked results and that owner's cached chunks by foreign key.
+
+## Phase 4 · Private Resume Studio
+
+These routes use the existing session cookie, header, exact Host and Origin rules. All new writes except DELETE require fixed-length JSON up to 32 KiB. Errors use the existing envelope. Invalid provider output returns 502, unavailable 503, deadline 504, budget or capacity 429, denied consent or ineligible data 403. There is no retry or automatic switch.
+
+|Route|Behavior|
+|---|---|
+|POST /matches|New runs default to hybrid-v2 with reference_date YYYY-MM (UTC month by default). Previous v1 reports remain readable as historical.|
+|GET /matches/{id}/studio|Reviewed source blocks, locators, offsets, gaps, related candidates and eligibility. For a compound skill line, each supports label names the specific supported group. The gaps list retains the original line and unresolved group. Historical reports are read-only.|
+|POST /matches/{id}/preview|Explicit approved_ids (block anchors), provider template, ollama or gemini. Returns proposed template operations, exact provider body and SHA-256 if applicable. No inference.|
+|POST /matches/{id}/consent|Repeat the Gemini preview inputs with payload_hash and confirm true. Returns a single-use approval valid for 120 seconds for the same session, model, match, version, revision and bytes.|
+|POST /matches/{id}/drafts|Preview inputs with approval for Gemini. Recheck eligibility, generate and persist a new draft. Returns 201.|
+|GET /drafts?match_id=…|Summaries for this match, newest first. Offset cursor and limit up to 100.|
+|GET /drafts/{id}|Saved draft with original citations, selected order, separate edits and current historical status.|
+|PATCH /drafts/{id}|base_version, order of selected anchors and edits keyed by anchor. Full replacement of the editable fields. Reject stale versions and historical sources with 409.|
+|DELETE /drafts/{id}|X-Confirm drafts/{id}, 204.|
+|GET /settings, PATCH /settings|Sanitized provider status and limits. PATCH accepts only provider for this session, cannot enable a transport or authorize sending.|
+|GET /export|Schema 4 includes draft records. Excludes provider bodies, credentials, approvals, sessions, counters and vectors.|

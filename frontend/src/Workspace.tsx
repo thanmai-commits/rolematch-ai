@@ -1,3 +1,4 @@
+import { Studio } from "./Studio";
 import { Matches } from "./Matches";
 import { useState, useEffect, type FormEvent } from "react";
 import {
@@ -155,6 +156,7 @@ function Review({
 }
 
 export function Workspace({ view }: { view: string }) {
+  if (view === "studio") return <Studio />;
   return view === "matches" ? <Matches /> : <Library view={view} />;
 }
 function Library({ view }: { view: string }) {

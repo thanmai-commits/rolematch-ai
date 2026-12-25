@@ -22,3 +22,13 @@ Acceptance journey after initial model download: disconnect network, import synt
 |Settings|Privacy and provider controls|Explain local setup and limitations|
 
 Display “Synthetic demo · Precomputed results” on every route, including deep links. Explain unavailable controls inline, for example “Open the local app to analyze your own resume.” No visitor input collection, sign-in or hidden local dependency. If examples fail to load, show a retry message without switching to live mode.
+
+## Public experience required for Phase 8
+
+A first-time recruiter should be able to explain the problem, compare fictional jobs, inspect one supported and one missing qualification and see a tailored draft in about a minute. Friends and students should be able to follow the same tour for free and find the private installation guide, source code and safe feedback instructions. Use the [release acceptance checklist](RELEASE_ACCEPTANCE.md) to test the complete journey.
+
+## Post-release proposal
+
+Explore a separate browser-native workflow for people who want to analyze a real resume on their own device without uploading it. This proposal has no implementation authorization. Keep the current public build fictional-only and retain the Python engine as the reference.
+
+Possible experiments include ONNX Runtime Web or Transformers.js with WebAssembly for CPU execution and optional WebGPU acceleration. Start with in-memory processing. Consider IndexedDB only for explicit opt-in storage with visible deletion controls. Evaluate model licensing, download size, low-memory phones, browser compatibility, document parsing, network isolation and parity with the Python engine on synthetic fixtures. Require a new privacy and architecture review before accepting any real documents in a browser-only workflow.

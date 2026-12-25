@@ -39,8 +39,8 @@ async def establish(request: Request, response: Response) -> Session:
         if len(sessions) >= 32:
             del sessions[next(iter(sessions))]
         key = token_urlsafe(32)
-        sessions[key] = (now + TTL, token_urlsafe(32))
-    expires, token = sessions[key]
+        sessions[key] = (now + TTL, token_urlsafe(32), "template")
+    expires, token, _ = sessions[key]
     response.set_cookie(
         COOKIE,
         key,
