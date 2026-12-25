@@ -1,0 +1,45 @@
+name: rolematch
+x-container: &container
+  image: ${COMPOSE_PROJECT_NAME}-private:local
+  pull_policy: never
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777
+  pids_limit: 128
+  mem_limit: 3g
+  cpus: 3
+  restart: "no"
+  stop_grace_period: 25s
+  init: true
+
+services:
+  app:
+    <<: *container
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    networks: [private]
+    volumes:
+      - library:/state/data
+      - model:/state/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/ready', timeout=3).close()"]
+      interval: 20s
+      start_interval: 2s
+      start_period: 30s
+      timeout: 5s
+      retries: 3
+  model:
+    <<: *container
+    profiles: [setup]
+    command: ["model"]
+    volumes: [model:/state/models]
+
+volumes:
+  library:
+  model:
+networks:
+  private:
+    driver: bridge

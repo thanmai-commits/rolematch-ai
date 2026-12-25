@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testMatch: "foundation.spec.ts",
-  use: { channel: "chrome" },
+  use: { channel: process.env.GITHUB_ACTIONS ? "chromium" : "chrome" },
   webServer: [
     {
       command:

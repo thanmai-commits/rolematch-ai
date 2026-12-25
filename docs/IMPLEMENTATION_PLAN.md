@@ -11,7 +11,7 @@ Each phase needs authorization. Begin with failing acceptance cases. Close with 
 |4|Local templates and optional retrieval-based providers.|Disabled mode makes zero calls. Mock consent, injection, invalid claims, timeouts and 429. Live external tests separately approved.|
 |5|Dashboard, application tracking and career analytics across seven responsive views.|Verify status history, comparable rankings and distinct-job gap counts. Playwright covers offline journey, keyboard navigation, narrow viewport and failure recovery.|
 |6|Security review, held-out evaluation, usability and load tests.|Reproduce results, record failures and fix critical findings. Review score interpretation with users.|
-|7|Docker packaging and least-privilege Linux CI configuration.|Rebuild from pins, test loopback and persistent volumes, scan artifacts. Hosted runs and cloud provisioning separate.|
+|7|Docker packaging and least-privilege Linux CI configuration.|Rebuild from pins, test loopback and persistent volumes, scan artifacts. Require hosted AMD64 checks on the approved push.|
 |8|Public release and synthetic AWS Amplify showcase.|Pass the [release checklist](RELEASE_ACCEPTANCE.md), including a fresh-machine walkthrough, license and privacy review, explicit publication approval, public HTTPS URL and independent checks with the owner's Mac offline.|
 
 ## Phase 0.5 amendment · Release separation
@@ -55,4 +55,8 @@ Phase 8 has two checkpoints. First, verify the private installation, static cand
 
 Owner authorization covers only the [frozen plan](PHASE_6_PLAN.md), local checks and targeted fixes. See [handover](PHASE_6.md) and [findings](FINDINGS_REGISTER.md). Independent judgments and volunteer observations are pending. Require completion or an explicit owner decision to defer them before Phase 7. Packaging, CI, cloud resources and release work remain outside this gate.
 
-**2026-12-25 · CONDITIONAL PASS.** Local security, evaluation, performance, recovery, usability and isolation checks completed. The high-severity historical source mismatch is fixed. See [measured results](PHASE_6.md#results-and-release-decision). The owner approved the Phase 6 Git checkpoint and explicitly deferred both independent human studies. Phase 7 awaits its master prompt.
+**2026-12-25 · CONDITIONAL PASS.** Local security, evaluation, performance, recovery, usability and isolation checks completed. The high-severity historical source mismatch is fixed. See [measured results](PHASE_6.md#results-and-release-decision). The owner approved the Phase 6 Git checkpoint and explicitly deferred both independent human studies. The Phase 6 checkpoint is 2af1d1a.
+
+## Phase 7 · 2026-12-25
+
+[Gate A](PHASE_7.md) passed locally. Keep the production engine, migrations and evaluation records intact. Stop for explicit Git approval. Gate B requires both hosted jobs on the exact approved commit, logs showing CPU inference and browser execution, review of all scanner warnings and verification of the downloaded synthetic manifest. If a job fails, correct the specific failure and obtain approval for a new checkpoint. Only a separately authorized Phase 8 may review hosting and request publication.

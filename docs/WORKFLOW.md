@@ -4,7 +4,11 @@ Use fictional data first. The private app runs on your computer. You decide whic
 
 ## First installation
 
-Use a trusted computer with Git, uv, Python 3.15, Node 26.15 and npm 11. The verified development machine uses Apple Silicon. Keep an internet connection for setup. Work from a checkout containing the Phase 6 files. In a fresh terminal, open the project folder and run these commands once. Substitute your own folder in the first line.
+For the packaged app, follow [Docker setup](INSTALL.md). Run `./local start` in the repository, open [the app](http://127.0.0.1:8000) and jump to the [checklist](#owner-acceptance-checklist). Stop with `./local stop`. The following native instructions are a separate developer path with a different library.
+
+## Native installation
+
+Use a trusted computer with Git, uv, Python 3.15, Node 26.15 and npm 11. The verified development machine uses Apple Silicon. Keep an internet connection for setup. Work from a checkout containing the current locks. In a fresh terminal, open the project folder and run these commands once. Substitute your own folder in the first line.
 
 ```sh
 cd ~/Developer/OpenSource/rolematch-ai
@@ -12,9 +16,9 @@ cd ~/Developer/OpenSource/rolematch-ai
 (cd frontend && npm ci --ignore-scripts)
 ```
 
-The model command verifies or downloads the pinned MiniLM files. Once the packages and weights are ready, you can disconnect. If you have the verified Phase 5 environment, skip installation. Keep the database, uploaded files and exports outside the project.
+The model command verifies or downloads the pinned MiniLM files. Once the packages and weights are ready, you can disconnect. Repeat dependency installation when the locks change. Keep the database, uploaded files and exports outside the project.
 
-## Two terminals for daily use
+## Two terminals for native development
 
 In **Terminal 1**, pick one private folder. The following macOS example chooses a separate persistent student library. Reuse the same path after a restart. To practice with an empty temporary library instead, replace the export line with `export ROLEMATCH_DATA_DIR="$(mktemp -d)"`. Keep that terminal open to reuse its location. Never test bulk deletion on an existing library. Stop the API and back up the entire directory before migrating any existing data.
 
@@ -86,7 +90,7 @@ Use the same invented inputs for every participant. Ask for consent before takin
 |What survived the restart and deletion?|Expected and observed behavior|
 |Could you finish with the keyboard or a small screen?|Lost focus, clipped text or inaccessible actions|
 
-This is a test plan. Independent participant testing remains outstanding. Phase 7 should simplify startup, package the locked environments and verify private persistent storage on Linux.
+This is a test plan. Independent participant testing remains outstanding. The packaged walkthrough still needs independent student observations.
 
 ## Blank Phase 6 observation worksheet
 

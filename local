@@ -1,0 +1,39 @@
+#!/bin/sh
+# Docker-only daily workflow. Never reads the native application's library.
+set -eu
+cd "$(dirname "$0")"
+umask 077
+command -v docker >/dev/null || { echo "Install Docker with Compose first." >&2; exit 1; }
+docker compose version >/dev/null || exit 1
+version=$(docker version --format '{{.Server.Version}}' 2>/dev/null) || {
+    echo "Start Docker Desktop or your local Docker engine and retry." >&2; exit 1;
+}
+test "${version%%.*}" -ge 28 || { echo "Docker Engine 28 or newer required." >&2; exit 1; }
+docker compose config -q
+case "${1:-help}" in
+    setup)
+        docker compose build app
+        docker compose run --rm -T model
+        docker compose run --rm -T app init
+        echo 'Setup complete. Run ./local start.'
+        ;;
+    start)
+        docker compose up -d --wait --wait-timeout 75 app || {
+            echo "Check Docker, port 8000 and ./local logs. See docs/INSTALL.md." >&2
+            exit 1
+        }
+        echo 'Open http://127.0.0.1:8000'
+        ;;
+    stop) docker compose stop app ;;
+    status) docker compose ps --all app ;;
+    logs) docker compose logs --tail=60 app ;;
+    verify) docker compose run --rm -T app verify ;;
+    backup)
+        directory=$(mktemp -d "$HOME/RoleMatch-backup.XXXXXXXX")
+        docker compose run --rm -T app backup > "$directory/partial"
+        test -s "$directory/partial"
+        mv "$directory/partial" "$directory/rolematch.sqlite3"
+        echo "Verified plaintext backup in $directory. Keep this folder private."
+        ;;
+    *) echo "Usage: ./local setup|start|stop|status|logs|verify|backup" >&2; exit 2 ;;
+esac

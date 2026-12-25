@@ -2,6 +2,9 @@
 
 ## Unreleased · 0.1.0
 
+- Added a loopback-only Docker package, CPU Torch selection on Linux, explicit setup, private volumes, offline inference tests and SQLite backup.
+- Added read-only continuous integration, image inspection, a CycloneDX inventory and checksum-verified static staging. Hosted execution and publication remain pending.
+
 - Added the Phase 6 validation harness, blind review materials, bounded local performance checks and scoped security and usability review.
 - Rejected ambiguous JSON changes, improved storage failure messages and corrected historical job links while preserving explicit rematching.
 - Reduced historical query time at 1,000 seeded jobs by materializing the SQLite history projection.

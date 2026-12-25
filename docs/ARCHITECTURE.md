@@ -170,3 +170,27 @@ Kept the process model, dependencies, migration head and scoring configuration. 
 The [validation harness](../backend/study6/) separates a frozen corpus and rubric, offline model evaluation, bounded loopback reads and short diagnostic probes. Benchmark-only database seeding copies synthetic JSON projections. These rows are for query costs only. They do not stand in for ML work. Compare real inference separately. Database and benchmark servers run under temporary data roots. There is no production benchmark endpoint.
 
 The historical view materializes its selected run projection in SQLite so that the query planner can join the latest-source window on job ID and position. It retains only scalar report fields in this temporary relation. Current rankings keep their original query. See [before and after plans](PERFORMANCE_REPORT.md#storage-and-contention).
+
+## Private Docker runtime · Phase 7
+
+```text
+BuildKit
+  Node + npm lock -> private Vite assets ──┐
+  Python + uv lock -> CPU environment ─────┴─> private runtime image
+                                                     │
+browser -> host 127.0.0.1:8000 -> app:8000 on a Docker bridge
+                                    │
+                     one Uvicorn process + FastAPI
+                     ├─ /api/v1 + bounded parser children and local matching
+                     ├─ / -> private built assets
+                     ├─ /state/data    -> library volume (SQLite + WAL, writable)
+                     └─ /state/models  -> model volume (read-only)
+                                              ↑
+                          one-shot model installer (no library mount)
+
+Separate demo build -> candidate/site + adjacent manifest -> local or CI review
+```
+
+One origin avoids a separate proxy, two exposed ports and a second server to patch. One worker preserves in-process admission limits, session ownership and SQLite coordination. Changing the private UI requires rebuilding the image. Container listening on all internal interfaces is needed for port forwarding. Only the host loopback is published. An internal-only bridge failed host reachability in testing even when the container was healthy. Validate host access independently.
+
+[Compose](../compose.yaml) supplies init and a 25-second stop window around Uvicorn's 15-second graceful shutdown. Readiness checks database compatibility. Liveness, model verification and optional providers are independent. Startup checks the existing library under an exclusive directory lock. Only explicit initialization or upgrade runs Alembic. See [installation and backup](INSTALL.md) and [Phase 7 evidence](PHASE_7.md).

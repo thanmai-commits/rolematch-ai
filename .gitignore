@@ -51,3 +51,6 @@ rolematch-private*.json
 *.npz
 *.bin
 *.gguf
+
+# Local Phase 7 verification and release staging
+/.artifacts/

@@ -31,3 +31,12 @@ pythonpath = ["."]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "UP", "BLE"]
+
+# Keep the macOS wheel from PyPI. Linux needs the CPU-only PyTorch distribution.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

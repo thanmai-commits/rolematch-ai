@@ -1,0 +1,119 @@
+name: RoleMatch verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ROLEMATCH_REAL_MODEL: "1"
+      UV_PYTHON_DOWNLOADS: never
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.3"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.17"
+          enable-cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.15.0"
+          package-manager-cache: false
+      - name: Locked backend, security and migration checks
+        working-directory: backend
+        run: |
+          test "$(uname -m)" = x86_64
+          uv sync --locked --no-build
+          uv pip check
+          uv audit --locked
+          (cd .. && backend/.venv/bin/ruff check backend scripts)
+          (cd .. && backend/.venv/bin/ruff format --check backend scripts)
+          ROLEMATCH_DATA_DIR="$(mktemp -d)"
+          export ROLEMATCH_DATA_DIR
+          .venv/bin/alembic upgrade head
+          .venv/bin/alembic check
+          sha256sum -c evaluation/v1.sha256
+      - name: Verify public model then run offline CPU and application regressions
+        working-directory: backend
+        run: |
+          .venv/bin/python -m rolematch.model_setup
+          .venv/bin/python -c "import torch; assert torch.version.cuda is None"
+          .venv/bin/python -m pytest -q -rP --junitxml="$RUNNER_TEMP/tests.xml"
+          .venv/bin/python - "$RUNNER_TEMP/tests.xml" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          root = ET.parse(sys.argv[1])
+          assert not root.findall(".//skipped")
+          assert {"test_real_offline", "test_showcase_parity", "test_process_restart"} <= {case.get("name") for case in root.iter("testcase")}
+          PY
+      - name: Locked UI checks and independent builds
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts
+          npm ls --depth=0
+          npm audit --ignore-scripts --audit-level=high
+          npm run lint
+          npm run typecheck
+          node_modules/.bin/prettier --check src/*.ts src/*.tsx src/style.css ./*.ts index.html
+          npm test
+          npm run build
+          npm run build:demo
+      - name: Static isolation before starting any private server
+        working-directory: frontend
+        run: |
+          node_modules/.bin/playwright install --with-deps chromium
+          node_modules/.bin/playwright test --config static.config.ts
+      - name: Private real-model browser workflow
+        working-directory: frontend
+        run: node_modules/.bin/playwright test
+      - name: Frozen evidence and candidate integrity
+        run: |
+          sha256sum -c scripts/frozen.sha256
+          backend/.venv/bin/python -m unittest discover -s scripts -p test_artifact.py
+          backend/.venv/bin/python scripts/artifact.py stage
+          backend/.venv/bin/python scripts/artifact.py verify
+          git diff --exit-code
+      - name: Retain verified synthetic files and separate manifest for review
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: synthetic-${{ github.sha }}
+          path: .artifacts/candidate/
+          if-no-files-found: error
+          retention-days: 3
+
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.3"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.15.0"
+          package-manager-cache: false
+      - name: Browser for packaged tests
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts
+          node_modules/.bin/playwright install --with-deps chromium
+      - name: AMD64 package, isolation, persistence, offline inference, SBOM and scan
+        run: |
+          test "$(docker info --format '{{.Architecture}}')" = x86_64
+          docker compose config -q
+          sh scripts/smoke.sh

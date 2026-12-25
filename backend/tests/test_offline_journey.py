@@ -16,6 +16,7 @@ import showcase
 from rolematch.config import Settings
 from rolematch.db import migrate
 from rolematch.main import create_app
+from snapshot_check import compare
 
 pytestmark = pytest.mark.skipif(
     os.getenv("ROLEMATCH_REAL_MODEL") != "1", reason="opt-in installed encoder"
@@ -29,7 +30,8 @@ def deny(*args):
 def test_showcase_parity(monkeypatch):
     monkeypatch.setattr(socket.socket, "connect", deny)
     path = Path(__file__).resolve().parents[2] / "frontend/src/showcase.json"
-    assert showcase.build() == json.loads(path.read_text())
+    actual, expected = showcase.build(), json.loads(path.read_text())
+    compare(actual, expected)
 
 
 async def populate(c):

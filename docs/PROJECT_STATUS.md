@@ -1,6 +1,12 @@
-# Phase 6 · conditional pass
+# Phase 7 · conditional pass
 
-**2026-12-25.** Local engineering validation passed on top of the approved [Phase 5 checkpoint](https://github.com/thanmai-commits/rolematch-ai/commit/5828f2b8792cf22ead280e6703bf353b7f054df1). The owner approved the Phase 6 Git checkpoint and explicitly deferred independent relevance review and student usability testing. Neither study has taken place. The deferral satisfies the decision required at this gate. Await the Phase 7 master prompt. No release is authorized.
+**2026-12-25 · Gate A complete locally.** Started clean at [2af1d1a](https://github.com/thanmai-commits/rolematch-ai/commit/2af1d1aaed34589aff9fbb717e7b562616ae2903), verified against GitHub main. The [private package](INSTALL.md) passed real offline and persistence checks on Docker Desktop Linux ARM64 and emulated AMD64. The opt-in backend suite passed 166 tests. See the [handover](PHASE_7.md) for browser evidence, the synthetic artifact, security findings and approval steps.
+
+**Awaiting approval to commit and push.** Gate B requires the exact pushed revision on hosted Linux AMD64. No hosted result, release or public URL yet. The image has 16 open Debian HIGH advisories with no reported fixes. Review before release. Independent human studies remain explicitly deferred. No Phase 8 work authorized.
+
+## Historical Phase 6 · conditional pass
+
+**2026-12-25.** Local engineering validation passed on top of the approved [Phase 5 checkpoint](https://github.com/thanmai-commits/rolematch-ai/commit/5828f2b8792cf22ead280e6703bf353b7f054df1). The owner approved the Phase 6 Git checkpoint and explicitly deferred independent relevance review and student usability testing. Neither study has taken place. The deferral satisfies the decision required at this gate. The approved checkpoint was pushed as 2af1d1a. No release is authorized.
 
 Start with the [handover and commands](PHASE_6.md), [findings](FINDINGS_REGISTER.md) and [build evidence](BUILD_LOG.md). The real-model suite passed 161 backend tests. All seven unit tests, nine Chrome workflow tests and three isolated static checks passed. The historical report now opens the correct revision. On 1,000 seeded jobs, historical p50 fell from 1,406.793 to 14.789 ms. The [synthetic study](EVALUATION_V2_REPORT.md) found equal held ranking metrics for both hybrids. Keep the keyword comparator. No scoring, schema, weight, dependency or approved snapshot change.
 

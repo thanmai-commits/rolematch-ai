@@ -7,7 +7,7 @@ Phase 1 established the local runtime. Phase 2 added validated document and job 
 |Phase|Outcome|
 |---|---|
 |6|[Conditional engineering gate](docs/PHASE_6.md). The owner approved the checkpoint and deferred blind review and student observations.|
-|7|Package with Docker, add a beginner startup command, verify persistent volumes, Linux execution and GitHub Actions.|
+|7|[Local package verified](docs/PHASE_7.md). Hosted verification of the approved commit is pending.|
 |8|Release the project and verify a public, installation-free HTTPS showcase using fictional examples on AWS Amplify Gen 3 Basic. Test with the owner’s Mac offline and record the resume-ready URL and evidence against the [release checklist](docs/RELEASE_ACCEPTANCE.md).|
 
 The target is $0 in mandatory recurring external service costs. No hosting action is authorized. [Browser-native matching](docs/PRODUCT_SPEC.md#post-release-proposal) is a separate proposal after release.

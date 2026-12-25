@@ -10,6 +10,21 @@ To work with your own resume, run the private application on your own computer. 
 
 ## Local setup
 
+### Docker quick start
+
+Use Git and a local Docker Engine 28+ with modern Compose. The [installation and recovery guide](docs/INSTALL.md) covers tested platforms, storage, backups and troubleshooting. Use a checkout containing Phase 7. Existing contributors can skip cloning.
+
+```sh
+git clone https://github.com/thanmai-commits/rolematch-ai.git
+cd rolematch-ai
+./local setup
+./local start
+```
+
+Visit [the private app](http://127.0.0.1:8000). Setup explicitly downloads and verifies the pinned public model if missing. Daily use needs only `./local start` and `./local stop`. Stopping keeps both Docker volumes. Do not run the native servers at the same time. See [Phase 7 validation](docs/PHASE_7.md) for outstanding Debian advisories and the hosted CI gate.
+
+### Native development
+
 Use Python 3.15, uv, Node 26.15 and npm 11. Tested on Apple Silicon. Start from the repository root in each terminal. Installation needs internet access. Ordinary startup needs no model download, Docker, account or paid service. New semantic matches require the explicit one-time setup below.
 
 ### One-time model setup
