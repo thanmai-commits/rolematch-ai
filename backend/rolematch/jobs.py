@@ -12,6 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from .contracts import Batch, JobDetail, Listing, Outcome
+from .json_input import parse
 from .schema import job, requirement, revision, source
 from .storage import add, history, one, write
 
@@ -192,7 +193,7 @@ def decode(raw, kind):
                     else None
                 )
         else:
-            rows = json.loads(text)
+            rows = parse(text)
         if not isinstance(rows, list) or not rows:
             raise ValueError
         if len(rows) > 100:

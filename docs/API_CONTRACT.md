@@ -108,7 +108,7 @@ Opportunity and gap queries require version_id UUID. Optional scope is current (
 
 ```text
 Opportunity = {job_id:UUID, title:string, company:string?, location:string?,
-  imported_at:timestamp, revision_id:UUID, status:Status?, match_id:UUID?,
+  imported_at:timestamp, revision_id:UUID, latest_revision_id:UUID, status:Status?, match_id:UUID?,
   score:number?, coverage:number?, partial:boolean?, eligibility:string?,
   reference_date:string?, scoring_profile:string?, missing:int}
 Status = saved | applied | interviewing | offer | rejected | withdrawn
@@ -118,6 +118,12 @@ Record = {job_id:UUID, title:string, company:string?, status:Status?,
   draft_match_id:UUID?, history:Event[], history_cursor:int?}
 ```
 
-Opportunity revision_id always identifies the latest job revision for explicit rematching. Historical title, company and location come from the matched revision. Imported time means first import of the job. Score uses 0–100 and coverage 0–1. Missing counts required or preferred assessment groups marked missing. Unmatched reports have null score, eligibility and coverage, with zero missing observations. Record links select the newest match and most recently updated draft independently, restricted to the submitted version when linked. Draft opening uses draft_match_id. History is newest first, up to 20 events. Pass history_cursor back to read earlier entries.
+Opportunity revision_id identifies the displayed revision. Use latest_revision_id only for explicit rematching. Historical title, company and location come from the matched revision. Imported time means first import of the job. Score uses 0–100 and coverage 0–1. Missing counts required or preferred assessment groups marked missing. Unmatched reports have null score, eligibility and coverage, with zero missing observations. Record links select the newest match and most recently updated draft independently, restricted to the submitted version when linked. Draft opening uses draft_match_id. History is newest first, up to 20 events. Pass history_cursor back to read earlier entries.
 
 POST /applications/{job_id}/events requires a JSON object with request_id (fresh UUID), previous_event_id (UUID of the latest event or explicit null for the first), and status (Status). Optional version_id (UUID or null) is allowed only with applied. Omission preserves the link, null clears it. Extra fields are rejected. The server requires a bounded Content-Length up to 32768 bytes and supplies the UTC timestamp. A successful append returns 201 Event with id equal to request_id. Repeating the current request with the same predecessor and effective state returns 200 without another row. Older replays, stale predecessors, ID collisions, and unchanged status without a version correction return 409. Missing job or submitted version returns 404. No event editing or sending endpoint exists. Export stays at schema 4 and already includes application and status_event.
+
+## Phase 6 contract corrections
+
+Clients following a historical result should request GET /jobs/{job_id}?revision_id={revision_id}. The parent and revision must match. For a new POST /matches use latest_revision_id and the selected resume’s latest_id after the user requests rematching. Old clients assuming revision_id is always current must update that action. No stored report is rewritten.
+
+Typed JSON mutations for reviews, revisions, matches, drafts, consent, preview, tracker events and settings require one application/json media type, an allowed Content-Length and completion within 15 seconds. Bad media returns 415, invalid JSON, duplicate keys or nonstandard constants return 400, and schema errors return 422. Listing JSON, including multipart JSON files, uses the same strict decoder within the existing import envelope. Invalid individual rows in a valid batch remain per-row errors. Database operational failures during request handling return a sanitized 503. Refresh to inspect the current state before repeating a write. An interrupted streaming download must be discarded.

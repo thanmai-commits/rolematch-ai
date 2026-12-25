@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.exc import OperationalError
 from starlette.exceptions import HTTPException
 
 from . import (
@@ -63,6 +64,14 @@ def create_app(settings: Settings | None = None):
     @app.exception_handler(RequestValidationError)
     async def validation_error(request, exc):
         return error(request, 422)
+
+    @app.exception_handler(OperationalError)
+    async def storage_failure(request, exc):
+        return error(
+            request,
+            503,
+            "Storage unavailable. Check the local database and refresh before retrying.",
+        )
 
     @app.exception_handler(TimeoutError)
     async def timeout(request, exc):

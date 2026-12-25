@@ -7,6 +7,7 @@ export default defineConfig(({ mode }) => {
   if (!["development", "production", "test", "demo"].includes(mode))
     throw Error("Unknown profile");
   return {
+    publicDir: demo ? false : "public",
     plugins: [tailwind()],
     resolve: {
       alias: { "@profile": resolve("src", demo ? "demo.ts" : "local.ts") },
@@ -26,8 +27,10 @@ export default defineConfig(({ mode }) => {
     preview: {
       proxy: {},
       headers: {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
         "Content-Security-Policy":
-          "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+          "default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
       },
     },
     build: { outDir: demo ? "dist-demo" : "dist" },

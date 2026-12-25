@@ -25,7 +25,7 @@ Compare normalized keyword coverage, semantic alone and hybrid on identical pool
 
 Record commit, locks, model SHA, OS, chip, RAM, power mode, threads, seed, input sizes and cache state. Separate cold start, parsing by format, embedding by chunk count, uncached pair, cached pair, end-to-end API, optional generation by provider and batch jobs/second. Use synthetic 1/3/10-page documents and 10/100/1,000 jobs. Clear only isolated test caches. Report cold runs separately. For warm tests use 10 warmups then three 60-second samples per level, recording counts, p50/p95/p99, failures, timeouts, CPU and peak memory. Avoid tail claims with sparse samples.
 
-Increase local concurrency 1, 5, 10, 25 then double only with headroom. Stop on memory pressure, sustained errors above 1% or runaway queues. Distinguish active evaluations from queued requests. Sub-500 ms and 1,000+ concurrent evaluations remain unverified targets. No benchmark has run.
+Increase local concurrency 1, 5, 10, 25 then double only with headroom. Stop on memory pressure, sustained errors above 1% or runaway queues. Distinguish active evaluations from queued requests. Sub-500 ms and 1,000+ concurrent evaluations remain unverified targets. See the Phase 6 report below for the measured subset.
 
 ## Phase 3 execution
 
@@ -66,5 +66,9 @@ PY
 - Automatic extraction can surface semantic neighbors and contribute to semantic relevance. Explicit support and role proof require reviewed evidence. Display review state separately on candidates. Eligibility remains a separate reviewed-statement check. Category review cannot verify a qualification.
 - Generic degree levels require affirmative completion wording such as “Earned bachelor degree”. Incomplete, bare, ongoing or field-specific ambiguous claims remain unresolved. Certification proof is limited to affirmative CKA entries under certifications. Ambiguous certification requirements abstain.
 - Required duration and seniority use the experience component. Preferred duration, seniority and education contribute only to preferred. Overlapping months are still counted once.
-- Simple alternatives and explicit groups like (AWS or Azure) and Python work. Defer mixed precedence, unknown alternatives, multi-duration clauses, ambiguous negation and more complex expressions to review. These heuristics can miss valid wording. No changes to v1 labels, weights or predictions and no holdout tuning. Evaluate v2 on fresh hidden cases in Phase 6.
+- Simple alternatives and explicit groups like (AWS or Azure) and Python work. Defer mixed precedence, unknown alternatives, multi-duration clauses, ambiguous negation and more complex expressions to review. These heuristics can miss valid wording. No changes to v1 labels, weights or predictions and no holdout tuning. The Phase 6 internal split still needs independent review.
 - See [generation evaluation](GENERATION_EVALUATION.md) for separate drafting tests. The v1 ranking figures cannot be attributed to v2.
+
+## Phase 6 · current study
+
+The [v1 report](EVALUATION_REPORT.md) remains historical. Use the temporary replay above or the combined read-only v1 replay and [hybrid-v2 study](EVALUATION_V2_REPORT.md). Avoid the old tracked-output commands in the v1 report. The new [protocol](PHASE_6_PLAN.md), [input hashes](../backend/study6/freeze.json), [blind worksheet](../backend/study6/blind.md) and [performance report](PERFORMANCE_REPORT.md) supersede earlier planning statements. Preserve the frozen files and record changes in a new study. No held-pool tuning. Relevance and eligibility remain different judgments.

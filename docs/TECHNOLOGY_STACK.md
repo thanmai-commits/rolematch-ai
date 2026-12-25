@@ -130,3 +130,11 @@ export ROLEMATCH_LIMITS='{"timeout":10,"tokens":256}'
 |tokens|512|32–1024 requested output tokens|
 
 At most 24 approved blocks and 64 cited spans per selection. Only short numeric relevance metadata and enum values enter prompts. Provider HTTP responses are capped at 64 KiB. Studio write bodies are limited to 32 KiB. No retries. A token setting cannot guarantee the provider's actual accounting. A higher daily setting cannot activate a real Gemini client.
+
+## Phase 6 lock review
+
+2026-12-24 on native macOS ARM64. Retained Python 3.15.3, uv 0.13.17, Node 26.15.0 and npm 11.21.3. No project dependency changes. Offline uv lock verification resolved 86 entries and uv pip check confirmed 66 compatible installed packages. Experimental uv audit --locked reported no known vulnerabilities or adverse statuses across 85 packages. npm ls --depth=0 passed. npm audit against the [official registry](https://registry.npmjs.org/) reported zero known advisories at all severities. Registry checks include indirect packages in their respective scope. Platform-specific packages may be absent locally. No guarantee of complete advisory coverage. Recheck before release.
+
+All registry wheel entries inspected had hashes. Of 221 non-root npm lock entries, six lack standalone integrity fields and are declared inBundle under the optional Tailwind WASI package. Preserve the integrity-checked parent archive. Inspected installed Python distribution metadata and npm lock license declarations. Common licenses include MIT, Apache-2.0, ISC and BSD variants. Keep upstream notices and review bundled native libraries, SciPy, NumPy, Torch, MPL-2.0 components including certifi and tqdm, and any modified covered files before redistribution. Package metadata alone does not establish legal clearance. [MiniLM model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) declares Apache-2.0. The local installer pins 1110a243fdf4706b3f48f1d95db1a4f5529b4d41. Maintain attribution and notices if distributing weights. No weights are in the static build.
+
+The load client uses existing HTTPX and psutil to avoid a new toolchain. The client and API share a machine. Linux wheel execution, clean packaging and CI remain Phase 7.

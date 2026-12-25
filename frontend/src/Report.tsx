@@ -10,6 +10,7 @@ export type Summary = {
   id: string;
   job_id?: string;
   version_id?: string;
+  revision_id?: string;
   title: string;
   score: number | null;
   partial: boolean;

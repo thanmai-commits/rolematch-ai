@@ -50,3 +50,9 @@ Local acceptance passed for seven connected sections, comparable ranking, filter
 ## Release objective · 2026-12-24
 
 Phase 8 has two checkpoints. First, verify the private installation, static candidate, cost and privacy checks and obtain explicit owner approval before provisioning or publishing. Second, verify the deployed HTTPS site and record the URL, test evidence and limitations. A passing CI run, source repository or local preview alone leaves the release gate open. No later phase is authorized by this planning update.
+
+## Phase 6 validation · 2026-12-24
+
+Owner authorization covers only the [frozen plan](PHASE_6_PLAN.md), local checks and targeted fixes. See [handover](PHASE_6.md) and [findings](FINDINGS_REGISTER.md). Independent judgments and volunteer observations are pending. Require completion or an explicit owner decision to defer them before Phase 7. Packaging, CI, cloud resources and release work remain outside this gate.
+
+**2026-12-25 · CONDITIONAL PASS.** Local security, evaluation, performance, recovery, usability and isolation checks completed. The high-severity historical source mismatch is fixed. See [measured results](PHASE_6.md#results-and-release-decision). The owner approved the Phase 6 Git checkpoint and explicitly deferred both independent human studies. Phase 7 awaits its master prompt.

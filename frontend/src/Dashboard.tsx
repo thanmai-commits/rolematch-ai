@@ -20,6 +20,7 @@ type Role = {
   job_id: string;
   match_id: string | null;
   revision_id: string;
+  latest_revision_id: string;
   title: string;
   location: string | null;
   company: string | null;
@@ -399,7 +400,9 @@ export function Dashboard() {
                   >
                     <div className="split">
                       <div>
-                        <a href={"#jobs/" + r.job_id}>{r.title}</a>
+                        <a href={"#jobs/" + r.job_id + "/" + r.revision_id}>
+                          {r.title}
+                        </a>
                         <p>
                           {[
                             r.company,
@@ -470,7 +473,7 @@ export function Dashboard() {
                             run(async () => {
                               const m = await read<{ id: string }>("matches", {
                                 version_id: roles.latest_id,
-                                revision_id: r.revision_id,
+                                revision_id: r.latest_revision_id,
                               });
                               selection.version = roles.latest_id;
                               selection.filters = "";

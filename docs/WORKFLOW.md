@@ -4,7 +4,7 @@ Use fictional data first. The private app runs on your computer. You decide whic
 
 ## First installation
 
-Use a trusted computer with Git, uv, Python 3.15, Node 26.15 and npm 11. The verified development machine uses Apple Silicon. Keep an internet connection for setup. Work from a checkout containing the Phase 5 files. In a fresh terminal, open the project folder and run these commands once. Substitute your own folder in the first line.
+Use a trusted computer with Git, uv, Python 3.15, Node 26.15 and npm 11. The verified development machine uses Apple Silicon. Keep an internet connection for setup. Work from a checkout containing the Phase 6 files. In a fresh terminal, open the project folder and run these commands once. Substitute your own folder in the first line.
 
 ```sh
 cd ~/Developer/OpenSource/rolematch-ai
@@ -12,7 +12,7 @@ cd ~/Developer/OpenSource/rolematch-ai
 (cd frontend && npm ci --ignore-scripts)
 ```
 
-The model command verifies or downloads the pinned MiniLM files. Once the packages and weights are ready, you can disconnect. If you have an existing Phase 4 environment, skip installation. Keep the database, uploaded files and exports outside the project.
+The model command verifies or downloads the pinned MiniLM files. Once the packages and weights are ready, you can disconnect. If you have the verified Phase 5 environment, skip installation. Keep the database, uploaded files and exports outside the project.
 
 ## Two terminals for daily use
 
@@ -87,3 +87,33 @@ Use the same invented inputs for every participant. Ask for consent before takin
 |Could you finish with the keyboard or a small screen?|Lost focus, clipped text or inaccessible actions|
 
 This is a test plan. Independent participant testing remains outstanding. Phase 7 should simplify startup, package the locked environments and verify private persistent storage on Linux.
+
+## Blank Phase 6 observation worksheet
+
+Invite three to five volunteers only after the owner decides to proceed. Use the fictional TXT and two jobs above. Add a third job “Practice intern” containing only “Required: Linux” to expose partial coverage. Use a fresh temporary library for each session. Before recording anything ask whether the volunteer agrees to anonymous notes on task outcomes, elapsed time, assistance and obstacles. Participation is optional. They can stop or decline any task. If they decline, take no notes. Do not collect names, contact information, personal documents, screenshots, recordings or real application details. Keep anonymous forms outside the checkout.
+
+Mark each outcome unaided, assisted, incomplete or skipped. Start each timer when the task is read and stop at completion or when the participant stops. Do not explain relevance or eligibility before asking for their interpretation. Record only a paraphrase stripped of identifying information. Severity is critical for private disclosure or data loss, high for blocked essential tasks or serious misinterpretation, medium for recoverable confusion and low for friction.
+
+|Task|Outcome|Seconds|Help or wrong turns|Terminology, score interpretation or access obstacle|Anonymous comment and severity|
+|---|---|---|---|---|---|
+|Start both services||||||
+|Import fictional TXT||||||
+|Review evidence||||||
+|Import and review jobs||||||
+|Match three listings||||||
+|Explain relevance and eligibility||||||
+|Find and interpret partial coverage||||||
+|Trace one citation||||||
+|Explain gap denominator before and after filtering||||||
+|Preview and save a draft||||||
+|Identify an unvalidated edit||||||
+|Record a simulated application||||||
+|Correct a tracker status||||||
+|Reopen after restart||||||
+|Export and delete disposable data||||||
+
+For a separate blind study, give each reviewer a fresh copy of the [unmarked worksheet](../backend/study6/blind.md). Avoid sharing predictions, AI grades or another reviewer’s responses before both originals are preserved. Compare exact 0–3 agreement and count disagreements first. Use weighted agreement only when sample and grade variation support it. Adjudicate by discussion with a written evidence reason. Never replace the frozen AI grades.
+
+### When the input looks incomplete
+
+Use a text PDF with selectable content, a simple DOCX or UTF-8 TXT. Multi-column reading order, floating text boxes, decoration, headers and footers can be unreliable. Body paragraphs and simple table text may be extracted without preserving their layout. A mixed scan can yield only the pages that contain embedded text. Review the extracted original against **every** page. If the parser rejects a file, use a copy without encryption or external links, or paste the intended wording into a plain TXT file with section headings. Never invent text for unreadable portions.

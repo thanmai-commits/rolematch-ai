@@ -1,6 +1,14 @@
-# Phase 5 · local workspace complete
+# Phase 6 · conditional pass
 
-**2026-12-24 · Phase 5 checkpoint approved.** Phase 4 passed and was committed and pushed with approval. Local HEAD and GitHub main were verified at [d0a8bdd](https://github.com/thanmai-commits/rolematch-ai/commit/d0a8bddb598fa5534c31aa23a80518b2e4b4b64d). The owner approved committing and pushing Phase 5 to main. Await the Phase 6 master prompt. No deployment is authorized.
+**2026-12-25.** Local engineering validation passed on top of the approved [Phase 5 checkpoint](https://github.com/thanmai-commits/rolematch-ai/commit/5828f2b8792cf22ead280e6703bf353b7f054df1). The owner approved the Phase 6 Git checkpoint and explicitly deferred independent relevance review and student usability testing. Neither study has taken place. The deferral satisfies the decision required at this gate. Await the Phase 7 master prompt. No release is authorized.
+
+Start with the [handover and commands](PHASE_6.md), [findings](FINDINGS_REGISTER.md) and [build evidence](BUILD_LOG.md). The real-model suite passed 161 backend tests. All seven unit tests, nine Chrome workflow tests and three isolated static checks passed. The historical report now opens the correct revision. On 1,000 seeded jobs, historical p50 fell from 1,406.793 to 14.789 ms. The [synthetic study](EVALUATION_V2_REPORT.md) found equal held ranking metrics for both hybrids. Keep the keyword comparator. No scoring, schema, weight, dependency or approved snapshot change.
+
+No public HTTPS URL has been verified. The [Phase 8 gate](RELEASE_ACCEPTANCE.md) still requires separate approval, cost and privacy verification and an independent check with the owner’s Mac offline. AWS Amplify Gen 3 Basic remains the only planned hosting option.
+
+## Historical Phase 5 · local workspace complete
+
+**2026-12-24 · Phase 5 checkpoint approved.** Phase 4 passed and was committed and pushed with approval. Local HEAD and GitHub main were verified at [d0a8bdd](https://github.com/thanmai-commits/rolematch-ai/commit/d0a8bddb598fa5534c31aa23a80518b2e4b4b64d). The owner approved committing and pushing Phase 5 to main. Phase 5 was subsequently pushed and verified at 5828f2b. No deployment is authorized.
 
 The seven sections now support a private workflow from evidence review through manual application tracking. Try the [student walkthrough](WORKFLOW.md), read the [handover](PHASE_5.md) and see [test evidence](BUILD_LOG.md). The opt-in suite passed 126 backend, six frontend and seven Chrome tests. No change to dependencies, migrations or frozen evaluation. Alembic head remains fa964b0605cb. No personal database migration or provider activation.
 

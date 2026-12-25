@@ -189,6 +189,7 @@ class Opportunity(BaseModel):
     location: str | None
     imported_at: datetime
     revision_id: UUID
+    latest_revision_id: UUID
     status: Status | None
     match_id: UUID | None
     score: float | None
@@ -243,14 +244,20 @@ def projection(c, f):
         .join(report)
         .join(revision)
         .where(match_run.c.resume_version_id == f.version_id)
-        .subquery()
+    )
+    past = f.scope == "historical"
+    # Keep the historical join key available for a temporary job index.
+    # Flattening this relation can pair every run with every latest source.
+    runs = (
+        runs.cte("historical_runs").prefix_with("MATERIALIZED", dialect="sqlite")
+        if past
+        else runs.subquery()
     )
     valid = and_(
         runs.c.job_revision_id == current.c.revision_id,
         runs.c.config_hash == identity(pair),
         selected.latest_id == f.version_id,
     )
-    past = f.scope == "historical"
     join = listings.outerjoin(runs, runs.c.job_id == job.c.id if past else valid)
     meta = runs.c if past else revision.c
     q = select(
@@ -259,7 +266,10 @@ def projection(c, f):
         meta.company,
         meta.location,
         job.c.created_at.label("imported_at"),
-        current.c.revision_id,
+        (runs.c.job_revision_id if past else current.c.revision_id).label(
+            "revision_id"
+        ),
+        current.c.revision_id.label("latest_revision_id"),
         tips.c.status,
         runs.c.id.label("match_id"),
         runs.c.score,

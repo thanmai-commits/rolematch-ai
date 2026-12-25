@@ -229,7 +229,7 @@ export function Matches({ target, job }: { target?: string; job?: string }) {
           <div key={m.id}>
             <div className="actions related">
               <a href="#dashboard">Compare roles</a>
-              <a href={"#jobs/" + m.job_id}>Review job</a>
+              <a href={"#jobs/" + m.job_id + "/" + m.revision_id}>Review job</a>
               <a href={"#tracker/" + m.job_id}>Shortlist or track</a>
               <a href={"#studio/" + m.id}>Open Studio</a>
             </div>

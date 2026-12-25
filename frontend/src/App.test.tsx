@@ -138,3 +138,15 @@ it("renders source wording and keeps unvalidated edits out of the original", asy
   expect(plainText(blocks, { a: "Own text" })).toBe("Skills\nOwn text");
   expect(blocks[0].spans[0].text).toBe("Linux");
 });
+
+it("rejects missing or invalid static examples before showing scores", async () => {
+  const { validSnapshot } = await import("./Showcase");
+  const { default: source } = await import("./showcase.json");
+  expect(validSnapshot(source)).toBe(true);
+  expect(validSnapshot({})).toBe(false);
+  const copy = structuredClone(source);
+  copy.scenarios[0].rows[0].score = 101;
+  expect(validSnapshot(copy)).toBe(false);
+  copy.scenarios[0].rows = [];
+  expect(validSnapshot(copy)).toBe(false);
+});

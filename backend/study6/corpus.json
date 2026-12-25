@@ -1,0 +1,666 @@
+{
+ "people": [
+  {
+   "family": "Cloud",
+   "lines": [
+    {
+     "section": "experience",
+     "text": "At Amber Loom I automated AWS cloud storage with Linux, Terraform and Bash.",
+     "reviewed": true
+    },
+    {
+     "section": "projects",
+     "text": "Replaced scripts in Python.",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "I require sponsorship.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Backend",
+   "lines": [
+    {
+     "section": "projects",
+     "text": "Built a library backend in Python and FastAPI with PostgreSQL.",
+     "reviewed": true
+    },
+    {
+     "section": "education",
+     "text": "Bachelor expected 2028",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "DevOps",
+   "lines": [
+    {
+     "section": "experience",
+     "text": "At Paper Vale I led DevOps releases with Jenkins, Docker and Git.",
+     "reviewed": true
+    },
+    {
+     "section": "projects",
+     "text": "Shipped CI/CD through GitHub Actions.",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "I do not need sponsorship.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Reliability",
+   "lines": [
+    {
+     "section": "experience",
+     "text": "SRE at Cedar Ink, monitored Linux with Grafana and Prometheus.",
+     "reviewed": true
+    },
+    {
+     "section": "projects",
+     "text": "Triaged Python alerts.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Platform",
+   "lines": [
+    {
+     "section": "projects",
+     "text": "Built a developer portal in Go with Kubernetes, Helm and Docker.",
+     "reviewed": true
+    },
+    {
+     "section": "certifications",
+     "text": "CKA exam scheduled",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Infrastructure",
+   "lines": [
+    {
+     "section": "experience",
+     "text": "Network operations at Star Chalk, managed DNS and Ansible on Linux.",
+     "reviewed": true
+    },
+    {
+     "section": "skills",
+     "text": "Azure and Bash",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "I do not need sponsorship.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Cloud",
+   "lines": [
+    {
+     "section": "projects",
+     "text": "Semester practicum | AWS and Python provisioned disposable cloud labs.",
+     "reviewed": true
+    },
+    {
+     "section": "skills",
+     "text": "Terraform",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "I require sponsorship.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Cloud",
+   "lines": [
+    {
+     "section": "experience",
+     "text": "2023-04 to present GCP cloud tenant billing at Lumen Fen with SQL.",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "2024-01 to 2024-12 GCP audits with Terraform and DNS.",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "I do not need sponsorship.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Backend",
+   "lines": [
+    {
+     "section": "experience",
+     "text": "Career switch from museum support to a Python backend at Linen Sky.",
+     "reviewed": true
+    },
+    {
+     "section": "projects",
+     "text": "FastAPI registration with Redis and Git.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Backend",
+   "lines": [
+    {
+     "section": "experience",
+     "text": "2020-07 to 2025-06 Go backend ledger at Finch Drum using SQL and Redis.",
+     "reviewed": true
+    },
+    {
+     "section": "education",
+     "text": "Earned bachelor degree",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "I require sponsorship.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "DevOps",
+   "lines": [
+    {
+     "section": "projects",
+     "text": "Volunteer DevOps build checks with GitHub Actions, Bash and Git.",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "Learning Jenkins and Helm.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "DevOps",
+   "lines": [
+    {
+     "section": "experience",
+     "text": "2019-06 to present Linux release engineer at Coral Tint with Jenkins and Docker.",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "CI/CD release gates using Helm.",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "I do not need sponsorship.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Reliability",
+   "lines": [
+    {
+     "section": "projects",
+     "text": "Campus reliability rotation, used Linux and Grafana to respond to alerts.",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "Keywords only: Python, Go, Prometheus and Kubernetes.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Reliability",
+   "lines": [
+    {
+     "section": "experience",
+     "text": "2022-03 to present Linux SRE at Mint Reed with Prometheus and Go.",
+     "reviewed": true
+    },
+    {
+     "section": "projects",
+     "text": "Deployed monitoring on K8s.",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "I require sponsorship.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Platform",
+   "lines": [
+    {
+     "section": "projects",
+     "text": "Open workshop platform onboarding with Git, Python and Docker.",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "No Kubernetes experience.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Platform",
+   "lines": [
+    {
+     "section": "experience",
+     "text": "At North Lantern maintained the internal developer portal in Go using Helm and Kubernetes.",
+     "reviewed": true
+    },
+    {
+     "section": "certifications",
+     "text": "Active CKA",
+     "reviewed": true
+    },
+    {
+     "section": "experience",
+     "text": "I do not need sponsorship.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Infrastructure",
+   "lines": [
+    {
+     "section": "experience",
+     "text": "2018-01 to 2024-01 Linux systems engineer at Dusk Wheel, automated hosts in Ansible.",
+     "reviewed": true
+    },
+    {
+     "section": "projects",
+     "text": "Patched DNS zones with Bash.",
+     "reviewed": true
+    }
+   ]
+  },
+  {
+   "family": "Infrastructure",
+   "lines": [
+    {
+     "section": "experience",
+     "text": "Moved from physical facilities into infrastructure at Iris Wharf. Replicated Azure DNS directories.",
+     "reviewed": true
+    },
+    {
+     "section": "skills",
+     "text": "Terraform and Linux",
+     "reviewed": false
+    },
+    {
+     "section": "experience",
+     "text": "I require sponsorship.",
+     "reviewed": true
+    }
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "title": "Cloud trainee",
+   "family": "Cloud",
+   "lines": [
+    "You will rotate storage keys.",
+    "Required: AWS and Linux",
+    "Preferred: Bash"
+   ]
+  },
+  {
+   "title": "Azure migration",
+   "family": "Cloud",
+   "lines": [
+    "You will migrate lab accounts.",
+    "Required: Azure or GCP",
+    "Preferred: Terraform",
+    "Required: 2 years of Azure"
+   ]
+  },
+  {
+   "title": "Cloud senior",
+   "family": "Cloud",
+   "lines": [
+    "Required: AWS and Terraform",
+    "Preferred: Python",
+    "Eligibility: No sponsorship available"
+   ]
+  },
+  {
+   "title": "Backend apprentice",
+   "family": "Backend",
+   "lines": [
+    "You will validate library requests.",
+    "Required: Python",
+    "Preferred: SQL"
+   ]
+  },
+  {
+   "title": "Java backend",
+   "family": "Backend",
+   "lines": [
+    "You will cache reservation requests.",
+    "Required: Java and Redis",
+    "Preferred: Docker"
+   ]
+  },
+  {
+   "title": "API engineer",
+   "family": "Backend",
+   "lines": [
+    "You will index course catalogues.",
+    "Required: FastAPI",
+    "Preferred: PostgreSQL",
+    "Required: Bachelor degree"
+   ]
+  },
+  {
+   "title": "DevOps intern",
+   "family": "DevOps",
+   "lines": [
+    "You will verify release artifacts.",
+    "Required: Git",
+    "Preferred: Docker"
+   ]
+  },
+  {
+   "title": "Delivery engineer",
+   "family": "DevOps",
+   "lines": [
+    "You will publish signed packages.",
+    "Required: Jenkins and Bash",
+    "Preferred: Linux"
+   ]
+  },
+  {
+   "title": "Release engineer",
+   "family": "DevOps",
+   "lines": [
+    "Required: GitHub Actions",
+    "Preferred: Kubernetes",
+    "Preferred: 2 years of CI/CD"
+   ]
+  },
+  {
+   "title": "SRE trainee",
+   "family": "Reliability",
+   "lines": [
+    "You will triage latency alerts.",
+    "Required: Prometheus",
+    "Preferred: Python"
+   ]
+  },
+  {
+   "title": "Incident lead",
+   "family": "Reliability",
+   "lines": [
+    "You will coordinate outage drills.",
+    "Required: Grafana and Linux",
+    "Preferred: Go",
+    "Eligibility: Security clearance"
+   ]
+  },
+  {
+   "title": "Reliability engineer",
+   "family": "Reliability",
+   "lines": [
+    "You will track incident budgets.",
+    "Required: Prometheus",
+    "Preferred: Grafana",
+    "Required: 3 years of Linux"
+   ]
+  },
+  {
+   "title": "Platform junior",
+   "family": "Platform",
+   "lines": [
+    "You will publish student templates.",
+    "Required: Docker",
+    "Preferred: Git"
+   ]
+  },
+  {
+   "title": "Platform operator",
+   "family": "Platform",
+   "lines": [
+    "You will run cluster upgrades.",
+    "Required: K8s and Helm",
+    "Preferred: CKA"
+   ]
+  },
+  {
+   "title": "Developer portal lead",
+   "family": "Platform",
+   "lines": [
+    "You will build shared tooling.",
+    "Required: Go",
+    "Preferred: Terraform"
+   ]
+  },
+  {
+   "title": "Network operations",
+   "family": "Infrastructure",
+   "lines": [
+    "Required: DNS",
+    "Preferred: Linux"
+   ]
+  },
+  {
+   "title": "Systems engineer",
+   "family": "Infrastructure",
+   "lines": [
+    "You will patch campus machines.",
+    "Required: Ansible and Linux",
+    "Preferred: Bash"
+   ]
+  },
+  {
+   "title": "Infrastructure lead",
+   "family": "Infrastructure",
+   "lines": [
+    "You will plan hardware replacements.",
+    "Required: Linux",
+    "Preferred: Azure",
+    "Eligibility: No sponsorship available"
+   ]
+  },
+  {
+   "title": "Cloud lab intern",
+   "family": "Cloud",
+   "lines": [
+    "deploy temporary training environments.",
+    "Must have (AWS or Azure) and Python",
+    "Preferred skill: Terraform"
+   ]
+  },
+  {
+   "title": "Cloud cost engineer",
+   "family": "Cloud",
+   "lines": [
+    "audit tenant billing on Google Cloud.",
+    "Must have GCP",
+    "Preferred skill: SQL",
+    "Preferred: 2 years of GCP",
+    "Minimum qualification: Linux"
+   ]
+  },
+  {
+   "title": "Cloud networking",
+   "family": "Cloud",
+   "lines": [
+    "plan private subnets and routing.",
+    "Must have Terraform and DNS",
+    "Preferred skill: AWS",
+    "Eligibility: No sponsorship available"
+   ]
+  },
+  {
+   "title": "Backend junior",
+   "family": "Backend",
+   "lines": [
+    "Must have FastAPI and Python",
+    "Preferred skill: Redis"
+   ]
+  },
+  {
+   "title": "Backend data services",
+   "family": "Backend",
+   "lines": [
+    "maintain SQL ledger transactions.",
+    "Must have Java or Go",
+    "Preferred skill: SQL",
+    "Required: Bachelor degree"
+   ]
+  },
+  {
+   "title": "Backend migration",
+   "family": "Backend",
+   "lines": [
+    "design queues for store events.",
+    "Must have Go and Redis",
+    "Preferred skill: Docker",
+    "Required: 3 years of Go",
+    "Minimum qualification: Linux"
+   ]
+  },
+  {
+   "title": "DevOps assistant",
+   "family": "DevOps",
+   "lines": [
+    "build package release checks.",
+    "Must have GitHub Actions and Git",
+    "Preferred skill: Bash"
+   ]
+  },
+  {
+   "title": "Build engineer",
+   "family": "DevOps",
+   "lines": [
+    "manage versioned container builds.",
+    "Must have CI/CD and Docker",
+    "Preferred skill: Jenkins",
+    "Eligibility: No sponsorship available"
+   ]
+  },
+  {
+   "title": "DevOps lead",
+   "family": "DevOps",
+   "lines": [
+    "Must have Jenkins or GitHub Actions",
+    "Preferred skill: Helm",
+    "Required: 4 years of Linux"
+   ]
+  },
+  {
+   "title": "Site reliability intern",
+   "family": "Reliability",
+   "lines": [
+    "support alert response rotations.",
+    "Must have Linux and Grafana",
+    "Preferred skill: Python"
+   ]
+  },
+  {
+   "title": "SRE observability",
+   "family": "Reliability",
+   "lines": [
+    "operate distributed metrics collectors.",
+    "Must have Prometheus and Go",
+    "Preferred skill: Grafana",
+    "Eligibility: Security clearance"
+   ]
+  },
+  {
+   "title": "Reliability engineer",
+   "family": "Reliability",
+   "lines": [
+    "maintain production error budgets.",
+    "Must have Prometheus",
+    "Preferred skill: Kubernetes",
+    "Preferred: 2 years of Linux"
+   ]
+  },
+  {
+   "title": "Platform intern",
+   "family": "Platform",
+   "lines": [
+    "develop onboarding scripts.",
+    "Must have Git and Python",
+    "Preferred skill: Docker",
+    "Minimum qualification: Linux"
+   ]
+  },
+  {
+   "title": "Platform tooling",
+   "family": "Platform",
+   "lines": [
+    "build charts for a shared runtime.",
+    "Must have Kubernetes and Helm",
+    "Preferred skill: CKA",
+    "Required: Kubernetes certification"
+   ]
+  },
+  {
+   "title": "Platform maintainer",
+   "family": "Platform",
+   "lines": [
+    "Must have Go or Python",
+    "Preferred skill: Helm",
+    "Eligibility: No sponsorship available"
+   ]
+  },
+  {
+   "title": "Infrastructure rotation",
+   "family": "Infrastructure",
+   "lines": [
+    "support site DNS changes.",
+    "Must have DNS or Linux",
+    "Preferred skill: Bash"
+   ]
+  },
+  {
+   "title": "Systems engineer",
+   "family": "Infrastructure",
+   "lines": [
+    "manage configuration across classrooms.",
+    "Must have Ansible and Linux",
+    "Preferred skill: Azure",
+    "Required: 2 years of Linux"
+   ]
+  },
+  {
+   "title": "Infrastructure security",
+   "family": "Infrastructure",
+   "lines": [
+    "operate directory replication.",
+    "Must have Azure and DNS",
+    "Preferred skill: Terraform",
+    "Eligibility: Citizenship"
+   ]
+  }
+ ]
+}

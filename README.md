@@ -121,6 +121,16 @@ Run from the repository root. This needs only the installed frontend dependencie
 
 Open [the read-only showcase](http://127.0.0.1:4173). Only the private app uses port 5173. Reproduce the [fictional snapshot](backend/showcase.py) with `(cd backend && .venv/bin/python showcase.py)` using the verified weights. This explicitly rewrites frontend/src/showcase.json. Use the opt-in test suite instead for a read-only comparison.
 
+## Phase 6 validation
+
+Read the [engineering handover](docs/PHASE_6.md), [security scope](docs/SECURITY_REVIEW.md), [ranking study](docs/EVALUATION_V2_REPORT.md), [performance measurements](docs/PERFORMANCE_REPORT.md) and [participant plan](docs/USABILITY_REPORT.md). The evaluation uses fictional data and AI-authored labels. The owner deferred independent human judgments and student usability sessions. Neither study has been conducted. Keep match relevance, eligibility and coverage separate. Treat approved text as a source to verify.
+
+With all private services stopped, independently test only the static preview using installed dependencies and Chrome.
+
+```sh
+(cd frontend && npm run build:demo && node_modules/.bin/playwright test --config static.config.ts)
+```
+
 ## Project guide
 
 Start with [project status](docs/PROJECT_STATUS.md), [product scope](docs/PRODUCT_SPEC.md), [architecture](docs/ARCHITECTURE.md), [deployment decision](docs/ADR-002.md) and [release gates](docs/IMPLEMENTATION_PLAN.md). See [contributing](CONTRIBUTING.md), [security](SECURITY.md), [roadmap](ROADMAP.md) and [changelog](CHANGELOG.md).

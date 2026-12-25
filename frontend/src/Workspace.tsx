@@ -187,9 +187,17 @@ export function Workspace({ view }: { view: string }) {
   if (view === "tracker") return <Tracker job={first} />;
   if (view === "studio") return <Studio target={first} draftId={second} />;
   if (view === "matches") return <Matches target={first} job={second} />;
-  return <Library view={view} target={first} />;
+  return <Library view={view} target={first} revision={second} />;
 }
-function Library({ view, target }: { view: string; target?: string }) {
+function Library({
+  view,
+  target,
+  revision,
+}: {
+  view: string;
+  target?: string;
+  revision?: string;
+}) {
   const [page, setPage] = useState<Page>();
   const [offset, setOffset] = useState(0);
   const [item, setItem] = useState<Detail>();
@@ -221,7 +229,11 @@ function Library({ view, target }: { view: string; target?: string }) {
         await load();
         if (target)
           setItem(
-            await read<Detail>((resumes ? "versions/" : "jobs/") + target),
+            await read<Detail>(
+              (resumes ? "versions/" : "jobs/") +
+                target +
+                (!resumes && revision ? "?revision_id=" + revision : ""),
+            ),
           );
       });
   }, [view]);

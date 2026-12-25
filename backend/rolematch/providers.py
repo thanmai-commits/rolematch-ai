@@ -27,6 +27,7 @@ from .generation import (
     select_blocks,
     template,
 )
+from .json_input import parse
 from .schema import provider_usage
 from .storage import write
 
@@ -54,25 +55,6 @@ def encode(data):
 
 def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
-
-
-def unique(items):
-    obj = dict(items)
-    if len(obj) != len(items):
-        raise ValueError
-    return obj
-
-
-def reject_constant(_):
-    raise ValueError
-
-
-def parse(raw):
-    return json.loads(
-        raw,
-        object_pairs_hook=unique,
-        parse_constant=reject_constant,
-    )
 
 
 def proposal(raw: str, blocks: list[Block], cap: int) -> list[Operation]:

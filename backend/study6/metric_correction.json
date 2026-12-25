@@ -1,0 +1,21 @@
+{
+  "initial_sha256": "a1415180fffb7dc0c3096aa31ba6a00527fc8a1f2734cd940ff34691313ff09e",
+  "original_evidence": {
+    "dev": {
+      "assessments": 390,
+      "cited": 64,
+      "correct": 64,
+      "missing_found": 194,
+      "missing_gold": 194,
+      "unresolved": 36
+    },
+    "held": {
+      "assessments": 936,
+      "cited": 104,
+      "correct": 104,
+      "missing_found": 460,
+      "missing_gold": 472,
+      "unresolved": 170
+    }
+  }
+}

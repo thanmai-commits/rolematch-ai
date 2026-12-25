@@ -354,3 +354,85 @@ test("compare, shortlist, draft and track offline", async ({ page }) => {
   ).toBeLessThanOrEqual(360);
   expect(unexpected).toEqual([]);
 });
+
+test("private keyboard, names, focus, cancellation and reflow", async ({
+  page,
+}) => {
+  await page.goto("http://127.0.0.1:5173");
+  await expect(
+    page.getByRole("button", { name: "Skip to workspace" }),
+  ).toBeAttached();
+  await page.keyboard.press("Tab");
+  await expect(page.getByText("Skip to workspace")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("h1")).toBeFocused();
+  for (const width of [375, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const link of await page.locator("nav a").all()) {
+      const name = await link.innerText();
+      await link.focus();
+      await page.keyboard.press("Enter");
+      await expect(page.locator("h1")).toHaveText(name);
+      await expect(page.locator("fieldset:disabled")).toHaveCount(0);
+      await expect(page.locator('main [role="alert"]')).toHaveCount(0);
+      const unnamed = await page
+        .locator("main input, main select, main textarea")
+        .evaluateAll(
+          (nodes) =>
+            nodes.filter(
+              (el) =>
+                !(el as HTMLInputElement).labels?.length &&
+                !el.getAttribute("aria-label") &&
+                !el.getAttribute("aria-labelledby"),
+            ).length,
+        );
+      expect(unnamed, name).toBe(0);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        name,
+      ).toBeLessThanOrEqual(width);
+    }
+  }
+  const button = page.getByRole("button", { name: "Delete all data" });
+  await button.focus();
+  page.once("dialog", (d) => d.dismiss());
+  await page.keyboard.press("Enter");
+  await expect(button).toBeFocused();
+  expect(
+    await button.evaluate((el) => getComputedStyle(el).outlineStyle),
+  ).not.toBe("none");
+  await page.addStyleTag({
+    content: "body{font-size:200%} main *{font-size:inherit!important}",
+  });
+  await page.setViewportSize({ width: 375, height: 800 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(375);
+});
+
+test("an older report opens the matched revision and rematches only by request", async ({
+  page,
+}) => {
+  await createMatch(page, "Revision fixture");
+  await page.getByRole("link", { name: "Review job", exact: true }).click();
+  await expect(page.getByLabel("Revision history")).toContainText("Revision 2");
+  await page.getByLabel("Classification 1").selectOption("preferred");
+  await page.getByRole("button", { name: "Save review" }).click();
+  await expect(page.getByLabel("Revision history")).toContainText("Revision 3");
+  await page.locator("nav").getByText("Dashboard").click();
+  await page
+    .getByRole("combobox", { name: "Results", exact: true })
+    .selectOption("historical");
+  await page.getByRole("button", { name: "Apply filters" }).click();
+  const row = page
+    .locator(".opportunity")
+    .filter({ hasText: "Revision fixture" });
+  await row.getByRole("link", { name: "Revision fixture" }).click();
+  await expect(page.getByText("Historical snapshot · read only")).toBeVisible();
+  await expect(page.getByLabel("Classification 1")).toHaveValue("required");
+  await page.locator("nav").getByText("Dashboard").click();
+  await row.getByRole("button", { name: "Rematch latest" }).click();
+  await expect(page.locator("article.inspection")).toContainText("Current");
+  await page.getByRole("link", { name: "Review job", exact: true }).click();
+  await expect(page.getByLabel("Classification 1")).toHaveValue("preferred");
+});

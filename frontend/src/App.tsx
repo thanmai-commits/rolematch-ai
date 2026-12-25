@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Layers,
   LayoutGrid,
@@ -118,6 +118,7 @@ function StatusPanel({ profile }: { profile: Profile }) {
 }
 
 export function App({ profile }: { profile: Profile }) {
+  const previous = useRef(location.hash);
   const [hash, setHash] = useState(location.hash);
   useEffect(() => {
     const update = () => setHash(location.hash);
@@ -130,7 +131,9 @@ export function App({ profile }: { profile: Profile }) {
     local = profile.mode === "local";
   useEffect(() => {
     document.title = title + " · RoleMatch AI";
-    document.querySelector("h1")?.focus({ preventScroll: true });
+    if (previous.current !== hash)
+      document.querySelector("h1")?.focus({ preventScroll: true });
+    previous.current = hash;
     function revealPage() {
       const current = document.querySelector<HTMLElement>("nav [aria-current]");
       const nav = current?.parentElement;
@@ -145,6 +148,12 @@ export function App({ profile }: { profile: Profile }) {
   }, [hash, title]);
   return (
     <div className="shell">
+      <button
+        className="skip"
+        onClick={() => document.querySelector("h1")?.focus()}
+      >
+        Skip to workspace
+      </button>
       <aside>
         <div className="brand">
           <Layers size={30} />

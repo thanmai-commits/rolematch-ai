@@ -4,6 +4,38 @@ import { Report } from "./Report";
 import { Insights } from "./Insights";
 import { ArrowRight } from "lucide-react";
 
+// This guard catches incomplete builds. Full content parity is checked offline.
+export function validSnapshot(value: unknown): boolean {
+  try {
+    const data = value as typeof snapshot;
+    return (
+      data.schema_version === 1 &&
+      data.scenarios.length === 2 &&
+      data.scenarios.every(
+        (s) =>
+          s.rows.length === 3 &&
+          s.rows.every(
+            (r) =>
+              Number.isFinite(r.score) &&
+              r.score >= 0 &&
+              r.score <= 100 &&
+              r.coverage >= 0 &&
+              r.coverage <= 1 &&
+              r.scoring_profile === data.scoring_profile &&
+              r.draft.length > 0 &&
+              r.history.length > 0 &&
+              r.assessments.length > 0 &&
+              r.draft.every((b) =>
+                b.spans.every((x) => s.resume.slice(x.start, x.end) === x.text),
+              ),
+          ),
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+const repository = "https://github.com/thanmai-commits/rolematch-ai";
 // In-memory navigation only. This module has no transport or storage capability.
 let profile = 0;
 let job = 0;
@@ -12,6 +44,12 @@ export function Showcase({ view }: { view: string }) {
   const [selected, setSelected] = useState(job);
   const [sort, setSort] = useState("score");
   const [filter, setFilter] = useState("");
+  if (!validSnapshot(snapshot))
+    return (
+      <section className="panel" role="alert">
+        Example data is incomplete. Reload the verified static build.
+      </section>
+    );
   const sample = snapshot.scenarios[index];
   const row = sample.rows[selected];
   const rows = sample.rows
@@ -105,6 +143,17 @@ export function Showcase({ view }: { view: string }) {
               Switch resumes to see how the ranking changes. Relevance measures
               documented fit and cannot predict hiring.
             </p>
+            <div className="actions related">
+              <a
+                href="#matches"
+                onClick={() => {
+                  job = sample.rows.indexOf(rows[0]);
+                }}
+              >
+                Explore the top result
+              </a>
+              <a href="#settings">Engineering evidence</a>
+            </div>
             {rows.map((x) => (
               <a
                 className="demo-row batch"
@@ -178,6 +227,14 @@ export function Showcase({ view }: { view: string }) {
             The offline template kept the original wording. Expand a passage to
             see its source.
           </p>
+          <details>
+            <summary>Original resume</summary>
+            <blockquote>{sample.resume}</blockquote>
+          </details>
+          <p>
+            Missing requirements stay out of the draft. Check the match to see
+            which skills need evidence.
+          </p>
           {row.draft.map((b) => (
             <div key={b.id} className="batch">
               <strong className="capitalize">{b.section}</strong>
@@ -198,6 +255,7 @@ export function Showcase({ view }: { view: string }) {
           <div className="actions related">
             <a href="#matches">View evidence</a>
             <a href="#tracker">Application history</a>
+            <a href="#settings">Engineering evidence</a>
           </div>
         </section>
       )}
@@ -226,13 +284,53 @@ export function Showcase({ view }: { view: string }) {
             All examples are fictional. Uploads, live matching, generation and
             storage are disabled. Reload to reset your choices.
           </p>
+          <h3>How it works</h3>
+          <p>
+            The private app uses React, FastAPI and SQLite. MiniLM finds related
+            passages locally. Explicit rules check qualifications separately.
+            This page shows six saved comparisons from two fictional resumes and
+            three jobs.
+          </p>
+          <p className="mt-3">
+            The Phase 5 checkpoint passed 126 backend tests, six component tests
+            and seven Chrome checks on Apple Silicon. The ranking labels were
+            AI-authored. Human validation is pending.
+          </p>
+          <div className="actions related">
+            <a href={repository} rel="noreferrer">
+              Source repository
+            </a>
+            <a href={repository + "#local-setup"} rel="noreferrer">
+              Installation guide
+            </a>
+            <a
+              href={repository + "/blob/main/docs/ARCHITECTURE.md"}
+              rel="noreferrer"
+            >
+              Architecture
+            </a>
+            <a
+              href={repository + "/blob/main/docs/BUILD_LOG.md"}
+              rel="noreferrer"
+            >
+              Test evidence
+            </a>
+            <a
+              href={repository + "/blob/main/docs/EVALUATION.md"}
+              rel="noreferrer"
+            >
+              Evaluation methods
+            </a>
+            <a href="#dashboard">Restart tour</a>
+          </div>
           <h3>Snapshot details</h3>
           <p>
             Schema {snapshot.schema_version} · {snapshot.scoring_profile} ·{" "}
             {snapshot.template} · {row.reference_date}
           </p>
           {[
-            ["Engine revision", snapshot.source_revision],
+            ["Engine baseline", snapshot.source_revision],
+            ["Generator revision", "5828f2b8792cf22ead280e6703bf353b7f054df1"],
             [snapshot.model, snapshot.model_revision],
             ["Resume SHA-256", sample.fixture_hash],
             ["Role and history SHA-256", row.fixture_hash],

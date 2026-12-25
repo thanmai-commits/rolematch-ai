@@ -355,6 +355,11 @@ export function Studio({
           <section className="panel">
             <h2>Approve source text</h2>
             <p>
+              Check that each passage describes your own work. Copied
+              requirements or keywords in a reviewed resume can look like
+              evidence. Keep dates and context together.
+            </p>
+            <p>
               Check each passage you want to use. Only reviewed sections are
               available. Work history stays together. Confirm the wording
               yourself, including credentials.

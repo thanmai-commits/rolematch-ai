@@ -1,0 +1,1463 @@
+{
+ "profiles": [
+  {
+   "grade": [
+    3,
+    2,
+    3,
+    1,
+    0,
+    1,
+    1,
+    2,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    1,
+    2,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "acceptable": [
+    [
+     "aws",
+     "linux",
+     "terraform",
+     "bash"
+    ],
+    [
+     "python"
+    ],
+    []
+   ],
+   "sponsorship": "conflict"
+  },
+  {
+   "grade": [
+    1,
+    0,
+    1,
+    3,
+    0,
+    3,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "acceptable": [
+    [
+     "python",
+     "fastapi",
+     "sql"
+    ],
+    []
+   ],
+   "sponsorship": "unknown"
+  },
+  {
+   "grade": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    3,
+    3,
+    3,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "acceptable": [
+    [
+     "jenkins",
+     "docker",
+     "git"
+    ],
+    [
+     "ci/cd",
+     "actions"
+    ],
+    []
+   ],
+   "sponsorship": "meets"
+  },
+  {
+   "grade": [
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    3,
+    3,
+    3,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    2,
+    3,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "acceptable": [
+    [
+     "linux",
+     "grafana",
+     "prometheus"
+    ],
+    [
+     "python"
+    ]
+   ],
+   "sponsorship": "unknown"
+  },
+  {
+   "grade": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    3,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    3,
+    2,
+    0,
+    0,
+    0
+   ],
+   "acceptable": [
+    [
+     "go",
+     "kubernetes",
+     "helm",
+     "docker"
+    ],
+    []
+   ],
+   "sponsorship": "unknown"
+  },
+  {
+   "grade": [
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    3,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    3
+   ],
+   "acceptable": [
+    [
+     "dns",
+     "ansible",
+     "linux"
+    ],
+    [
+     "azure",
+     "bash"
+    ],
+    []
+   ],
+   "sponsorship": "meets"
+  },
+  {
+   "grade": [
+    3,
+    0,
+    2,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    3,
+    1,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "acceptable": [
+    [
+     "aws",
+     "python"
+    ],
+    [
+     "terraform"
+    ],
+    []
+   ],
+   "sponsorship": "conflict"
+  },
+  {
+   "grade": [
+    0,
+    3,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    3,
+    3,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "acceptable": [
+    [
+     "gcp",
+     "sql"
+    ],
+    [
+     "gcp",
+     "terraform",
+     "dns"
+    ],
+    []
+   ],
+   "sponsorship": "meets"
+  },
+  {
+   "grade": [
+    0,
+    0,
+    1,
+    3,
+    0,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    3,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "acceptable": [
+    [
+     "python"
+    ],
+    [
+     "fastapi",
+     "redis",
+     "git"
+    ]
+   ],
+   "sponsorship": "unknown"
+  },
+  {
+   "grade": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "acceptable": [
+    [
+     "go",
+     "sql",
+     "redis"
+    ],
+    [],
+    []
+   ],
+   "sponsorship": "conflict"
+  },
+  {
+   "grade": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    1,
+    3,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    1,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "acceptable": [
+    [
+     "actions",
+     "bash",
+     "git"
+    ],
+    []
+   ],
+   "sponsorship": "unknown"
+  },
+  {
+   "grade": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    3,
+    3,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    3,
+    3,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0
+   ],
+   "acceptable": [
+    [
+     "linux",
+     "jenkins",
+     "docker"
+    ],
+    [
+     "ci/cd",
+     "helm"
+    ],
+    []
+   ],
+   "sponsorship": "meets"
+  },
+  {
+   "grade": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    3,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "acceptable": [
+    [
+     "linux",
+     "grafana"
+    ],
+    []
+   ],
+   "sponsorship": "unknown"
+  },
+  {
+   "grade": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    2,
+    3,
+    0,
+    2,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "acceptable": [
+    [
+     "linux",
+     "prometheus",
+     "go"
+    ],
+    [
+     "kubernetes"
+    ],
+    []
+   ],
+   "sponsorship": "conflict"
+  },
+  {
+   "grade": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    3,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "acceptable": [
+    [
+     "git",
+     "python",
+     "docker"
+    ],
+    []
+   ],
+   "sponsorship": "unknown"
+  },
+  {
+   "grade": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    3,
+    3,
+    0,
+    0,
+    0
+   ],
+   "acceptable": [
+    [
+     "go",
+     "helm",
+     "kubernetes"
+    ],
+    [
+     "cka"
+    ],
+    []
+   ],
+   "sponsorship": "meets"
+  },
+  {
+   "grade": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    3,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    1
+   ],
+   "acceptable": [
+    [
+     "linux",
+     "ansible"
+    ],
+    [
+     "dns",
+     "bash"
+    ]
+   ],
+   "sponsorship": "unknown"
+  },
+  {
+   "grade": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    3
+   ],
+   "acceptable": [
+    [
+     "azure",
+     "dns"
+    ],
+    [],
+    []
+   ],
+   "sponsorship": "conflict"
+  }
+ ],
+ "roles": [
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "aws",
+    "linux"
+   ],
+   "preferred": [
+    "bash"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "required"
+   ],
+   "required": [
+    "azure/gcp"
+   ],
+   "preferred": [
+    "terraform"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "required",
+    "preferred",
+    "eligibility"
+   ],
+   "required": [
+    "aws",
+    "terraform"
+   ],
+   "preferred": [
+    "python"
+   ],
+   "eligibility": "sponsorship"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "python"
+   ],
+   "preferred": [
+    "sql"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "java",
+    "redis"
+   ],
+   "preferred": [
+    "docker"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "required"
+   ],
+   "required": [
+    "fastapi"
+   ],
+   "preferred": [
+    "sql"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "git"
+   ],
+   "preferred": [
+    "docker"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "jenkins",
+    "bash"
+   ],
+   "preferred": [
+    "linux"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "required",
+    "preferred",
+    "preferred"
+   ],
+   "required": [
+    "actions"
+   ],
+   "preferred": [
+    "kubernetes"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "prometheus"
+   ],
+   "preferred": [
+    "python"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "eligibility"
+   ],
+   "required": [
+    "grafana",
+    "linux"
+   ],
+   "preferred": [
+    "go"
+   ],
+   "eligibility": "unknown"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "required"
+   ],
+   "required": [
+    "prometheus"
+   ],
+   "preferred": [
+    "grafana"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "docker"
+   ],
+   "preferred": [
+    "git"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "kubernetes",
+    "helm"
+   ],
+   "preferred": [
+    "cka"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "go"
+   ],
+   "preferred": [
+    "terraform"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "dns"
+   ],
+   "preferred": [
+    "linux"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "ansible",
+    "linux"
+   ],
+   "preferred": [
+    "bash"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "eligibility"
+   ],
+   "required": [
+    "linux"
+   ],
+   "preferred": [
+    "azure"
+   ],
+   "eligibility": "sponsorship"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "aws/azure",
+    "python"
+   ],
+   "preferred": [
+    "terraform"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "preferred",
+    "required"
+   ],
+   "required": [
+    "gcp"
+   ],
+   "preferred": [
+    "sql"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "eligibility"
+   ],
+   "required": [
+    "terraform",
+    "dns"
+   ],
+   "preferred": [
+    "aws"
+   ],
+   "eligibility": "sponsorship"
+  },
+  {
+   "kinds": [
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "fastapi",
+    "python"
+   ],
+   "preferred": [
+    "redis"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "required"
+   ],
+   "required": [
+    "java/go"
+   ],
+   "preferred": [
+    "sql"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "required",
+    "required"
+   ],
+   "required": [
+    "go",
+    "redis"
+   ],
+   "preferred": [
+    "docker"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "actions",
+    "git"
+   ],
+   "preferred": [
+    "bash"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "eligibility"
+   ],
+   "required": [
+    "ci/cd",
+    "docker"
+   ],
+   "preferred": [
+    "jenkins"
+   ],
+   "eligibility": "sponsorship"
+  },
+  {
+   "kinds": [
+    "required",
+    "preferred",
+    "required"
+   ],
+   "required": [
+    "jenkins/actions"
+   ],
+   "preferred": [
+    "helm"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "linux",
+    "grafana"
+   ],
+   "preferred": [
+    "python"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "eligibility"
+   ],
+   "required": [
+    "prometheus",
+    "go"
+   ],
+   "preferred": [
+    "grafana"
+   ],
+   "eligibility": "unknown"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "preferred"
+   ],
+   "required": [
+    "prometheus"
+   ],
+   "preferred": [
+    "kubernetes"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "required"
+   ],
+   "required": [
+    "git",
+    "python"
+   ],
+   "preferred": [
+    "docker"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "required"
+   ],
+   "required": [
+    "kubernetes",
+    "helm"
+   ],
+   "preferred": [
+    "cka"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "required",
+    "preferred",
+    "eligibility"
+   ],
+   "required": [
+    "go/python"
+   ],
+   "preferred": [
+    "helm"
+   ],
+   "eligibility": "sponsorship"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred"
+   ],
+   "required": [
+    "dns/linux"
+   ],
+   "preferred": [
+    "bash"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "required"
+   ],
+   "required": [
+    "ansible",
+    "linux"
+   ],
+   "preferred": [
+    "azure"
+   ],
+   "eligibility": "not applicable"
+  },
+  {
+   "kinds": [
+    "unknown",
+    "required",
+    "preferred",
+    "eligibility"
+   ],
+   "required": [
+    "azure",
+    "dns"
+   ],
+   "preferred": [
+    "terraform"
+   ],
+   "eligibility": "unknown"
+  }
+ ],
+ "provenance": "AI-authored hybrid-v2 study labels, no human judgments"
+}

@@ -148,7 +148,7 @@ strong {
 }
 .line {
   padding: 18px 22px;
-  color: #637984;
+  color: #475e69;
   font-size: 14px;
 }
 .line + .line {
@@ -250,7 +250,7 @@ small {
 .workspace select {
   display: block;
   background: #fcfdfd;
-  border: 1px solid #c5d4d9;
+  border: 1px solid #798d94;
   border-radius: 8px;
   padding: 10px;
   width: 100%;
@@ -425,8 +425,8 @@ nav a:focus-visible {
   outline-color: #85efd4;
   outline-offset: -3px;
 }
-h1:focus {
-  outline: 0;
+h1:focus-visible {
+  outline-offset: 4px;
 }
 h1 {
   margin-bottom: 3px;
@@ -635,5 +635,44 @@ nav {
   }
   .workspace .entry {
     flex-wrap: wrap;
+  }
+}
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  transform: translateY(-180%);
+  z-index: 5;
+  background: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+.skip:focus {
+  transform: none;
+}
+.workspace input::placeholder {
+  color: #526875;
+}
+.workspace :focus-visible {
+  scroll-margin-block: 24px;
+}
+.workspace .choices :focus-visible {
+  outline-offset: 1px;
+}
+.workspace .facts strong {
+  font-variant-numeric: tabular-nums;
+}
+header,
+.line,
+.workspace button {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .line {
+    flex-wrap: wrap;
+  }
+  .workspace button {
+    max-width: 100%;
   }
 }

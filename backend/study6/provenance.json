@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "engine_baseline": "d0a8bddb598fa5534c31aa23a80518b2e4b4b64d",
+  "generator_commit": "5828f2b8792cf22ead280e6703bf353b7f054df1",
+  "generator_sha256": "25dfe1b6bae780e975226a52072ee0b1ad849b619fa0319aee0c3915574baaa5",
+  "snapshot_sha256": "b765c3cdce68393fcea038e98cbbfd788d09d4043b4598015b5a88fd86f61719",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "release_commit": null
+}

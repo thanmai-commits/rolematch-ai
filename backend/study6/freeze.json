@@ -1,0 +1,9 @@
+{
+  "corpus.json": "078653c59c114a54cd2ab84ff07f72b5817c75c62f4d2e99fbba9a3a98c3091b",
+  "labels.json": "e6c32a7d112f719eba3a3a40b7cf67d06ac741b846a7741106776763a4afaea0",
+  "blind.md": "a12a4cb68661f0da696357fc673dfca6c6637aca7aa8f57003f710a721ee23cb",
+  "../../docs/PHASE_6_PLAN.md": "dc8ec1c71bcc91c9c0659762ee7dcdcbc7fcff87bf70cc53a0d6417e2536fd2a",
+  "../rolematch/scoring.py": "8f60b8df2897740e208822ebeb2772579c463253dc6917df828e8e19bb3c12f7",
+  "../rolematch/aliases.json": "9f8d59af294d8d07ac4900e27592c16dd0c8b6f21f424cbc1efa2ebb1e929bc5",
+  "../rolematch/vectors.py": "a1ecf00100179688633f4413c588e0b60db538772fb2d0c4ac90fa7b6577064c"
+}

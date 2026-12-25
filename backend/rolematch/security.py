@@ -1,9 +1,11 @@
+import asyncio
 import json
 import logging
 from uuid import uuid4
 
 from fastapi.responses import JSONResponse
 
+from .json_input import parse
 from .sessions import valid
 
 ORIGINS = ["http://127.0.0.1:5173", "http://127.0.0.1:8000"]
@@ -61,7 +63,7 @@ def error(request, status, message=None):
     )
 
 
-def bounded_review(request, cap=None):
+def bounded_review(request, cap):
     length = request.headers.get("content-length", "")
     return (
         len(request.headers.getlist("content-length")) == 1
@@ -69,8 +71,7 @@ def bounded_review(request, cap=None):
         and length.isascii()
         and length.isdigit()
         and len(length) <= 6
-        and int(length)
-        <= (cap or (2048 if request.scope["path"].endswith("/matches") else 262144))
+        and int(length) <= cap
     )
 
 
@@ -85,26 +86,9 @@ async def guard(request, call_next):
         or (origins and (len(origins) != 1 or origins[0] not in ORIGINS))
     ):
         response = error(request, 403)
-    elif (
-        request.method in {"POST", "PATCH"}
-        and (
-            request.scope["path"].endswith(
-                ("/drafts", "/preview", "/consent", "/settings", "/events")
-            )
-            or request.scope["path"].startswith("/api/v1/drafts/")
-        )
-        and not bounded_review(request, 32768)
-    ):
-        response = error(request, 413)
-    elif (
-        request.method == "POST"
-        and request.scope["path"].endswith(("/review", "/revisions", "/matches"))
-        and not bounded_review(request)
-    ):
-        response = error(request, 413)
     else:
         try:
-            response = await call_next(request)
+            response = await dispatch(request, call_next)
         except TimeoutError:
             response = error(request, 504)
         except Exception:  # noqa: BLE001 - final HTTP boundary must suppress sensitive details
@@ -129,3 +113,34 @@ async def guard(request, call_next):
         )
     )
     return response
+
+
+async def dispatch(request, call_next):
+    # Upload handlers enforce separate streaming caps for document and listing imports.
+    path = request.scope["path"]
+    if request.method in {"POST", "PATCH"}:
+        limit = None
+        if path.endswith(("/review", "/revisions", "/matches")):
+            limit = 2048 if path.endswith("/matches") else 262144
+        elif path.endswith(
+            ("/drafts", "/preview", "/consent", "/settings", "/events")
+        ) or path.startswith("/api/v1/drafts/"):
+            limit = 32768
+        if limit:
+            if not bounded_review(request, limit):
+                return error(request, 413)
+            if (
+                len(request.headers.getlist("content-type")) != 1
+                or request.headers["content-type"].split(";")[0].strip().lower()
+                != "application/json"
+            ):
+                return error(request, 415)
+            async with asyncio.timeout(15):
+                raw = await request.body()
+            if len(raw) != int(request.headers["content-length"]):
+                return error(request, 413)
+            try:
+                parse(raw.decode("utf-8"))
+            except ValueError, RecursionError:
+                return error(request, 400)
+    return await call_next(request)

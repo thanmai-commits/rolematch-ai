@@ -1,0 +1,789 @@
+{
+ "capacity": {
+  "10": {
+   "applications": {
+    "n": 20,
+    "p50_ms": 1.844,
+    "p95_ms": 1.934,
+    "scans": 5,
+    "statements": 31,
+    "temp_trees": 33
+   },
+   "dashboard": {
+    "n": 20,
+    "p50_ms": 0.902,
+    "p95_ms": 1.098,
+    "scans": 17,
+    "statements": 8,
+    "temp_trees": 4
+   },
+   "db_bytes": 393216,
+   "filtered": {
+    "n": 20,
+    "p50_ms": 1.201,
+    "p95_ms": 1.456,
+    "scans": 8,
+    "statements": 2,
+    "temp_trees": 4
+   },
+   "gaps": {
+    "n": 20,
+    "p50_ms": 1.616,
+    "p95_ms": 1.855,
+    "scans": 10,
+    "statements": 3,
+    "temp_trees": 7
+   },
+   "historical": {
+    "n": 20,
+    "p50_ms": 1.258,
+    "p95_ms": 1.487,
+    "scans": 8,
+    "statements": 2,
+    "temp_trees": 4
+   },
+   "missing": {
+    "n": 20,
+    "p50_ms": 1.382,
+    "p95_ms": 1.691,
+    "scans": 9,
+    "statements": 2,
+    "temp_trees": 4
+   },
+   "mixed_batch": {
+    "n": 20,
+    "p50_ms": 7.479,
+    "p95_ms": 8.661
+   },
+   "status": {
+    "n": 20,
+    "p50_ms": 1.062,
+    "p95_ms": 1.291,
+    "scans": 8,
+    "statements": 2,
+    "temp_trees": 4
+   },
+   "timeline": {
+    "n": 20,
+    "p50_ms": 0.722,
+    "p95_ms": 0.766,
+    "scans": 4,
+    "statements": 4,
+    "temp_trees": 5
+   }
+  },
+  "100": {
+   "applications": {
+    "n": 20,
+    "p50_ms": 2.195,
+    "p95_ms": 2.296,
+    "scans": 5,
+    "statements": 31,
+    "temp_trees": 33
+   },
+   "dashboard": {
+    "n": 20,
+    "p50_ms": 1.309,
+    "p95_ms": 1.4,
+    "scans": 17,
+    "statements": 8,
+    "temp_trees": 4
+   },
+   "db_bytes": 1536000,
+   "filtered": {
+    "n": 20,
+    "p50_ms": 2.055,
+    "p95_ms": 2.243,
+    "scans": 8,
+    "statements": 2,
+    "temp_trees": 4
+   },
+   "gaps": {
+    "n": 20,
+    "p50_ms": 4.004,
+    "p95_ms": 4.223,
+    "scans": 10,
+    "statements": 3,
+    "temp_trees": 7
+   },
+   "historical": {
+    "n": 20,
+    "p50_ms": 10.552,
+    "p95_ms": 11.498,
+    "scans": 8,
+    "statements": 2,
+    "temp_trees": 4
+   },
+   "missing": {
+    "n": 20,
+    "p50_ms": 4.008,
+    "p95_ms": 4.706,
+    "scans": 9,
+    "statements": 2,
+    "temp_trees": 4
+   },
+   "mixed_batch": {
+    "n": 20,
+    "p50_ms": 11.218,
+    "p95_ms": 17.279
+   },
+   "status": {
+    "n": 20,
+    "p50_ms": 1.827,
+    "p95_ms": 2.259,
+    "scans": 8,
+    "statements": 2,
+    "temp_trees": 4
+   },
+   "timeline": {
+    "n": 20,
+    "p50_ms": 0.923,
+    "p95_ms": 1.029,
+    "scans": 4,
+    "statements": 4,
+    "temp_trees": 5
+   }
+  },
+  "1000": {
+   "applications": {
+    "n": 20,
+    "p50_ms": 5.842,
+    "p95_ms": 5.959,
+    "plan": [
+     "CO-ROUTINE anon_2",
+     "CO-ROUTINE (subquery-4)",
+     "SCAN listing_source USING INDEX ix_listing_source_job_id",
+     "USE TEMP B-TREE FOR LAST TERM OF ORDER BY",
+     "SCAN (subquery-4)",
+     "MATERIALIZE anon_1",
+     "CO-ROUTINE (subquery-5)",
+     "SCAN status_event USING INDEX ix_status_event_application_id",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY",
+     "SCAN (subquery-5)",
+     "SCAN anon_2",
+     "SEARCH job USING COVERING INDEX sqlite_autoindex_job_1 (id=?)",
+     "SEARCH application USING INDEX sqlite_autoindex_application_2 (job_id=?)",
+     "SEARCH job_revision USING INDEX sqlite_autoindex_job_revision_1 (id=?)",
+     "BLOOM FILTER ON anon_1 (application_id=? AND position=?)",
+     "SEARCH anon_1 USING AUTOMATIC PARTIAL COVERING INDEX (application_id=? AND position=?) LEFT-JOIN",
+     "SEARCH resume_version USING INDEX sqlite_autoindex_resume_version_1 (id=?) LEFT-JOIN",
+     "SEARCH resume USING INDEX sqlite_autoindex_resume_1 (id=?) LEFT-JOIN",
+     "USE TEMP B-TREE FOR ORDER BY",
+     "SEARCH status_event USING INDEX ix_status_event_application_id (application_id=?)",
+     "SEARCH job_revision USING INDEX ix_job_revision_job_id (job_id=?)",
+     "SEARCH match_run USING INDEX ix_match_run_job_revision_id (job_revision_id=?)",
+     "SEARCH draft USING INDEX ix_draft_match_run_id (match_run_id=?)",
+     "LIST SUBQUERY 1"
+    ],
+    "scans": 5,
+    "statements": 31,
+    "temp_trees": 33
+   },
+   "dashboard": {
+    "n": 20,
+    "p50_ms": 5.573,
+    "p95_ms": 5.801,
+    "plan": [
+     "SCAN job USING COVERING INDEX sqlite_autoindex_job_2",
+     "SCAN resume_version USING COVERING INDEX ix_resume_version_resume_id",
+     "SCAN match_report USING COVERING INDEX sqlite_autoindex_match_report_1",
+     "SCAN draft USING COVERING INDEX ix_draft_resume_version_id",
+     "SCAN job_revision",
+     "SEARCH listing_source USING INDEX sqlite_autoindex_listing_source_1 (revision_id=?)",
+     "SCAN status_event USING INDEX ix_status_event_application_id",
+     "CO-ROUTINE anon_1",
+     "CO-ROUTINE (subquery-3)",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY",
+     "SCAN (subquery-3)",
+     "SCAN anon_1",
+     "USE TEMP B-TREE FOR GROUP BY",
+     "COMPOUND QUERY",
+     "LEFT-MOST SUBQUERY",
+     "UNION ALL",
+     "SCAN resume_version",
+     "SEARCH resume USING INDEX sqlite_autoindex_resume_1 (id=?)",
+     "SCAN match_run",
+     "SEARCH job_revision USING INDEX sqlite_autoindex_job_revision_1 (id=?)",
+     "SCAN draft",
+     "CO-ROUTINE anon_5",
+     "CO-ROUTINE (subquery-8)",
+     "SCAN listing_source USING INDEX ix_listing_source_job_id",
+     "USE TEMP B-TREE FOR LAST TERM OF ORDER BY",
+     "SCAN (subquery-8)",
+     "SCAN anon_5",
+     "SEARCH application USING INDEX sqlite_autoindex_application_2 (job_id=?)",
+     "SEARCH status_event USING INDEX ix_status_event_application_id (application_id=?)",
+     "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "scans": 17,
+    "statements": 8,
+    "temp_trees": 4
+   },
+   "db_bytes": 12914688,
+   "filtered": {
+    "n": 20,
+    "p50_ms": 10.523,
+    "p95_ms": 10.953,
+    "plan": [
+     "CO-ROUTINE anon_1",
+     "CO-ROUTINE (subquery-3)",
+     "SCAN resume_version USING INDEX ix_resume_version_resume_id",
+     "SEARCH resume USING INDEX sqlite_autoindex_resume_1 (id=?)",
+     "USE TEMP B-TREE FOR LAST TERM OF ORDER BY",
+     "SCAN (subquery-3)",
+     "SCAN anon_1",
+     "CO-ROUTINE (subquery-6)",
+     "SCAN listing_source USING INDEX ix_listing_source_job_id",
+     "SCAN (subquery-6)",
+     "MATERIALIZE anon_2",
+     "CO-ROUTINE (subquery-7)",
+     "SCAN status_event USING INDEX ix_status_event_application_id",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY",
+     "SCAN (subquery-7)",
+     "SEARCH match_run USING INDEX ix_match_run_resume_version_id (resume_version_id=?)",
+     "BLOOM FILTER ON anon_1 (position=? AND revision_id=?)",
+     "SEARCH anon_1 USING AUTOMATIC PARTIAL COVERING INDEX (position=? AND revision_id=?)",
+     "SEARCH job USING INDEX sqlite_autoindex_job_1 (id=?)",
+     "SEARCH job_revision USING INDEX sqlite_autoindex_job_revision_1 (id=?)",
+     "SEARCH application USING INDEX sqlite_autoindex_application_2 (job_id=?) LEFT-JOIN",
+     "BLOOM FILTER ON anon_2 (application_id=? AND position=?)",
+     "SEARCH anon_2 USING AUTOMATIC PARTIAL COVERING INDEX (application_id=? AND position=?) LEFT-JOIN",
+     "SEARCH match_report USING INDEX sqlite_autoindex_match_report_1 (run_id=?)",
+     "SEARCH job_revision USING COVERING INDEX sqlite_autoindex_job_revision_1 (id=?)",
+     "CORRELATED SCALAR SUBQUERY 1",
+     "SCAN anon_4 VIRTUAL TABLE INDEX 3:",
+     "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "scans": 8,
+    "statements": 2,
+    "temp_trees": 4
+   },
+   "gaps": {
+    "n": 20,
+    "p50_ms": 29.015,
+    "p95_ms": 29.678,
+    "plan": [
+     "CO-ROUTINE anon_1",
+     "CO-ROUTINE (subquery-3)",
+     "SCAN resume_version USING INDEX ix_resume_version_resume_id",
+     "SEARCH resume USING INDEX sqlite_autoindex_resume_1 (id=?)",
+     "USE TEMP B-TREE FOR LAST TERM OF ORDER BY",
+     "SCAN (subquery-3)",
+     "SCAN anon_1",
+     "SEARCH evidence USING INDEX ix_evidence_resume_version_id (resume_version_id=?)",
+     "SEARCH fact USING INDEX sqlite_autoindex_fact_2 (evidence_id=?) LEFT-JOIN",
+     "MATERIALIZE anon_1",
+     "CO-ROUTINE anon_4",
+     "CO-ROUTINE (subquery-9)",
+     "SCAN listing_source USING INDEX ix_listing_source_job_id",
+     "SCAN (subquery-9)",
+     "MATERIALIZE anon_5",
+     "CO-ROUTINE (subquery-10)",
+     "SCAN status_event USING INDEX ix_status_event_application_id",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY",
+     "SCAN (subquery-10)",
+     "SEARCH match_run USING INDEX ix_match_run_resume_version_id (resume_version_id=?)",
+     "BLOOM FILTER ON anon_4 (position=? AND revision_id=?)",
+     "SEARCH anon_4 USING AUTOMATIC PARTIAL COVERING INDEX (position=? AND revision_id=?)",
+     "SEARCH match_report USING INDEX sqlite_autoindex_match_report_1 (run_id=?)",
+     "SEARCH job USING COVERING INDEX sqlite_autoindex_job_1 (id=?)",
+     "SEARCH job_revision USING COVERING INDEX sqlite_autoindex_job_revision_1 (id=?)",
+     "SEARCH application USING INDEX sqlite_autoindex_application_2 (job_id=?) LEFT-JOIN",
+     "BLOOM FILTER ON anon_5 (application_id=? AND position=?)",
+     "SEARCH anon_5 USING AUTOMATIC PARTIAL COVERING INDEX (application_id=? AND position=?) LEFT-JOIN",
+     "SCAN anon_3 VIRTUAL TABLE INDEX 3:",
+     "USE TEMP B-TREE FOR DISTINCT",
+     "USE TEMP B-TREE FOR GROUP BY",
+     "SCALAR SUBQUERY 7",
+     "USE TEMP B-TREE FOR count(DISTINCT)",
+     "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "scans": 10,
+    "statements": 3,
+    "temp_trees": 7
+   },
+   "historical": {
+    "n": 20,
+    "p50_ms": 1406.793,
+    "p95_ms": 1445.462,
+    "plan": [
+     "CO-ROUTINE anon_1",
+     "CO-ROUTINE (subquery-3)",
+     "SCAN resume_version USING INDEX ix_resume_version_resume_id",
+     "SEARCH resume USING INDEX sqlite_autoindex_resume_1 (id=?)",
+     "USE TEMP B-TREE FOR LAST TERM OF ORDER BY",
+     "SCAN (subquery-3)",
+     "SCAN anon_1",
+     "CO-ROUTINE anon_2",
+     "CO-ROUTINE (subquery-6)",
+     "SCAN listing_source USING INDEX ix_listing_source_job_id",
+     "SCAN (subquery-6)",
+     "MATERIALIZE anon_3",
+     "CO-ROUTINE (subquery-7)",
+     "SCAN status_event USING INDEX ix_status_event_application_id",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY",
+     "SCAN (subquery-7)",
+     "SEARCH match_run USING INDEX ix_match_run_resume_version_id (resume_version_id=?)",
+     "BLOOM FILTER ON anon_2 (position=?)",
+     "SEARCH anon_2 USING AUTOMATIC PARTIAL COVERING INDEX (position=?)",
+     "SEARCH job USING INDEX sqlite_autoindex_job_1 (id=?)",
+     "SEARCH job_revision USING COVERING INDEX sqlite_autoindex_job_revision_1 (id=?)",
+     "SEARCH application USING INDEX sqlite_autoindex_application_2 (job_id=?) LEFT-JOIN",
+     "BLOOM FILTER ON anon_3 (application_id=? AND position=?)",
+     "SEARCH anon_3 USING AUTOMATIC PARTIAL COVERING INDEX (application_id=? AND position=?) LEFT-JOIN",
+     "SEARCH match_report USING INDEX sqlite_autoindex_match_report_1 (run_id=?)",
+     "SEARCH job_revision USING INDEX sqlite_autoindex_job_revision_1 (id=?)",
+     "CORRELATED SCALAR SUBQUERY 1",
+     "SCAN anon_4 VIRTUAL TABLE INDEX 3:",
+     "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "scans": 8,
+    "statements": 2,
+    "temp_trees": 4
+   },
+   "missing": {
+    "n": 20,
+    "p50_ms": 28.349,
+    "p95_ms": 30.44,
+    "plan": [
+     "CO-ROUTINE anon_1",
+     "CO-ROUTINE (subquery-3)",
+     "SCAN resume_version USING INDEX ix_resume_version_resume_id",
+     "SEARCH resume USING INDEX sqlite_autoindex_resume_1 (id=?)",
+     "USE TEMP B-TREE FOR LAST TERM OF ORDER BY",
+     "SCAN (subquery-3)",
+     "SCAN anon_1",
+     "CO-ROUTINE (subquery-7)",
+     "SCAN listing_source USING INDEX ix_listing_source_job_id",
+     "SCAN (subquery-7)",
+     "MATERIALIZE anon_2",
+     "CO-ROUTINE (subquery-8)",
+     "SCAN status_event USING INDEX ix_status_event_application_id",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY",
+     "SCAN (subquery-8)",
+     "SEARCH match_run USING INDEX ix_match_run_resume_version_id (resume_version_id=?)",
+     "CORRELATED SCALAR SUBQUERY 5",
+     "SEARCH match_report USING INDEX sqlite_autoindex_match_report_1 (run_id=?)",
+     "SCAN anon_4 VIRTUAL TABLE INDEX 3:",
+     "BLOOM FILTER ON anon_1 (position=? AND revision_id=?)",
+     "SEARCH anon_1 USING AUTOMATIC PARTIAL COVERING INDEX (position=? AND revision_id=?)",
+     "SEARCH job USING INDEX sqlite_autoindex_job_1 (id=?)",
+     "SEARCH job_revision USING INDEX sqlite_autoindex_job_revision_1 (id=?)",
+     "SEARCH application USING INDEX sqlite_autoindex_application_2 (job_id=?) LEFT-JOIN",
+     "BLOOM FILTER ON anon_2 (application_id=? AND position=?)",
+     "SEARCH anon_2 USING AUTOMATIC PARTIAL COVERING INDEX (application_id=? AND position=?) LEFT-JOIN",
+     "SEARCH job_revision USING COVERING INDEX sqlite_autoindex_job_revision_1 (id=?)",
+     "CORRELATED SCALAR SUBQUERY 1",
+     "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "scans": 9,
+    "statements": 2,
+    "temp_trees": 4
+   },
+   "mixed_batch": {
+    "n": 20,
+    "p50_ms": 87.198,
+    "p95_ms": 90.36
+   },
+   "status": {
+    "n": 20,
+    "p50_ms": 7.323,
+    "p95_ms": 7.675,
+    "plan": [
+     "CO-ROUTINE anon_1",
+     "CO-ROUTINE (subquery-3)",
+     "SCAN resume_version USING INDEX ix_resume_version_resume_id",
+     "SEARCH resume USING INDEX sqlite_autoindex_resume_1 (id=?)",
+     "USE TEMP B-TREE FOR LAST TERM OF ORDER BY",
+     "SCAN (subquery-3)",
+     "SCAN anon_1",
+     "CO-ROUTINE (subquery-6)",
+     "SCAN listing_source USING INDEX ix_listing_source_job_id",
+     "SCAN (subquery-6)",
+     "MATERIALIZE anon_2",
+     "CO-ROUTINE (subquery-7)",
+     "SCAN status_event USING INDEX ix_status_event_application_id",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY",
+     "SCAN (subquery-7)",
+     "SEARCH match_run USING INDEX ix_match_run_resume_version_id (resume_version_id=?)",
+     "BLOOM FILTER ON anon_1 (position=? AND revision_id=?)",
+     "SEARCH anon_1 USING AUTOMATIC PARTIAL COVERING INDEX (position=? AND revision_id=?)",
+     "SEARCH job USING INDEX sqlite_autoindex_job_1 (id=?)",
+     "SEARCH job_revision USING INDEX sqlite_autoindex_job_revision_1 (id=?)",
+     "SEARCH application USING INDEX sqlite_autoindex_application_2 (job_id=?)",
+     "BLOOM FILTER ON anon_2 (status=? AND application_id=? AND position=?)",
+     "SEARCH anon_2 USING AUTOMATIC PARTIAL COVERING INDEX (status=? AND application_id=? AND position=?)",
+     "SEARCH match_report USING INDEX sqlite_autoindex_match_report_1 (run_id=?)",
+     "SEARCH job_revision USING COVERING INDEX sqlite_autoindex_job_revision_1 (id=?)",
+     "CORRELATED SCALAR SUBQUERY 1",
+     "SCAN anon_4 VIRTUAL TABLE INDEX 3:",
+     "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "scans": 8,
+    "statements": 2,
+    "temp_trees": 4
+   },
+   "timeline": {
+    "n": 20,
+    "p50_ms": 2.742,
+    "p95_ms": 2.871,
+    "plan": [
+     "CO-ROUTINE anon_2",
+     "CO-ROUTINE (subquery-4)",
+     "SEARCH listing_source USING INDEX sqlite_autoindex_listing_source_2 (job_id=?)",
+     "SCAN (subquery-4)",
+     "MATERIALIZE anon_1",
+     "CO-ROUTINE (subquery-5)",
+     "SCAN status_event USING INDEX ix_status_event_application_id",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY",
+     "SCAN (subquery-5)",
+     "SEARCH job USING COVERING INDEX sqlite_autoindex_job_1 (id=?)",
+     "SCAN anon_2",
+     "SEARCH job_revision USING INDEX sqlite_autoindex_job_revision_1 (id=?)",
+     "SEARCH application USING INDEX sqlite_autoindex_application_2 (job_id=?) LEFT-JOIN",
+     "BLOOM FILTER ON anon_1 (application_id=? AND position=?)",
+     "SEARCH anon_1 USING AUTOMATIC PARTIAL COVERING INDEX (application_id=? AND position=?) LEFT-JOIN",
+     "SEARCH resume_version USING INDEX sqlite_autoindex_resume_version_1 (id=?) LEFT-JOIN",
+     "SEARCH resume USING INDEX sqlite_autoindex_resume_1 (id=?) LEFT-JOIN",
+     "USE TEMP B-TREE FOR ORDER BY",
+     "SEARCH status_event USING INDEX ix_status_event_application_id (application_id=?)",
+     "SEARCH job_revision USING INDEX ix_job_revision_job_id (job_id=?)",
+     "SEARCH match_run USING INDEX ix_match_run_job_revision_id (job_revision_id=?)",
+     "SEARCH draft USING INDEX ix_draft_match_run_id (match_run_id=?)",
+     "LIST SUBQUERY 1"
+    ],
+    "scans": 4,
+    "statements": 4,
+    "temp_trees": 5
+   }
+  }
+ },
+ "encoder_init_ms": 2297.891374997562,
+ "environment": {
+  "cores": 12,
+  "dirty": true,
+  "git": "5828f2b8792cf22ead280e6703bf353b7f054df1",
+  "hashes": {
+   "PHASE_6_PLAN.md": "dc8ec1c71bcc91c9c0659762ee7dcdcbc7fcff87bf70cc53a0d6417e2536fd2a",
+   "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "api.py": "c6781ca3c8e85fa55f3e6f152f6b2b1a98cf0016d708ad052f5e1b24e834cefb",
+   "config.py": "13476db907749ed537800484d2b113376938c9fbe4ff5e2f3fae62c2712a0126",
+   "contracts.py": "b67647c3d658d104678deaa0ee9bde550d76e6b29505ee72ca389551b882cef3",
+   "db.py": "9b57ce31a708191d09584ffbe906e5922279f6d1749dc944e9f772e707c20db1",
+   "documents.py": "5ae37d194372d1691fb2a15053209d171d323e9637ee26f227bcedb31c16baee",
+   "domain.py": "9c033f2ee7c76ecb615a23bb3eb827fd0a9e69c01445193bbef9a593e30e09b4",
+   "drafts.py": "fcda9ad8f2ded32e8773dde22397b5ec20b068d4e584e2188052f2bda3e329da",
+   "generation.py": "751afaa04c962c5433d43ee7f1f8ff442ac9cde8cd946bb176d7f19f74ffb361",
+   "ingestion.py": "47e349d8550cba79755373fabe1b0065c8fdb5b2a987b424768d384ca58b2fc2",
+   "jobs.py": "cbc5af94e7f10b04998c077f609d178978f9d4e9b5cc2928e04f5e98469a6cd7",
+   "json_input.py": "982f0d66454807e2f400cbafe5a6078e35a03ca239bcae7a8fd090c61b580914",
+   "load.py": "f7e7b9fd5e9a8873377c81137a856ce39b75d459dd2bbf3abdcb5fda15cb7370",
+   "main.py": "e02fc593afde753f58a4587b2bbf0a82f4e4fdd14babf7818d3f1c8e04d72af1",
+   "matches.py": "21c767f7b349e20712481b18442d4ade21885dc5c0e3d4c216065169f029a54c",
+   "model_setup.py": "60c5c92819ad2bbef42514a381112a47fe5eded659dcd8735f6cc669e44ef925",
+   "package-lock.json": "f8a4d148f4e2c4e0f5f45691f15e26ba86567d578c21208163c6880fa5b824b0",
+   "providers.py": "d8888f694337ed973db4039e6276a13b9d93b2a2091b54732819a51ce9c206db",
+   "resumes.py": "faa010477f2636ca5430b9e4fc12d522d4c9d5f68afffdf0ca2a964a52dbc3cb",
+   "schema.py": "36bd462684390607fb0d6f1ceaae97924e6957839ecddc6f54f391fe3b123e50",
+   "scoring.py": "8f60b8df2897740e208822ebeb2772579c463253dc6917df828e8e19bb3c12f7",
+   "security.py": "46f05abf0e300365a3b94c29cb9428b8565266888ba2c8aa7086d9447270dabe",
+   "services.py": "d86b5e40c32012c135a678f16d93cf50f00b3c85d36d2d1e78c4607b26c07729",
+   "sessions.py": "9598d2fc3cf0f9da7516043ab0f1d6003826bbfe6052cc0094f2a0607dc5be24",
+   "showcase.json": "b765c3cdce68393fcea038e98cbbfd788d09d4043b4598015b5a88fd86f61719",
+   "storage.py": "5af6c88ebfc439e046c48fd4aae71255a3465c3b107b99ddb5b7b7c862ffb885",
+   "tracker.py": "c94fb2f7cf1dbaef3f0c3d9a7b14487de657b2cfaf0c7c41454f9364177f35f2",
+   "uv.lock": "43c3fc52dbe078fe5b17a5e19d6cc4e52a13dcae8f4b06cb26c502427833624a",
+   "vectors.py": "a1ecf00100179688633f4413c588e0b60db538772fb2d0c4ac90fa7b6577064c",
+   "worker.py": "13e3d5b37d3a83f94fd9bc9275ae6bfb46f84b6a0adf521d2941a3863962242a",
+   "workspace.py": "770ecdc3c754aa63811c27b810a969b6f8d30d12eaf065778e58b0c089dd60ec"
+  },
+  "load": [
+   4.57421875,
+   3.3642578125,
+   2.75146484375
+  ],
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "node": "v26.15.0",
+  "os": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "ram": 17179869184,
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "seed": 6,
+  "sqlite": "3.55.0",
+  "threads": 2
+ },
+ "inference": {
+  "bursts": [
+   {
+    "codes": {
+     "201": 1
+    },
+    "level": 1,
+    "mode": "same",
+    "ms": 12.585165997734293,
+    "waiters": 1
+   },
+   {
+    "codes": {
+     "201": 1
+    },
+    "level": 1,
+    "mode": "distinct",
+    "ms": 11.694374996295664,
+    "waiters": 1
+   },
+   {
+    "codes": {
+     "200": 1
+    },
+    "level": 1,
+    "mode": "cached",
+    "ms": 1.2625000017578714,
+    "waiters": 1
+   },
+   {
+    "codes": {
+     "200": 3,
+     "201": 1,
+     "429": 1
+    },
+    "level": 5,
+    "mode": "same",
+    "ms": 13.118208000378218,
+    "waiters": 4
+   },
+   {
+    "codes": {
+     "201": 1,
+     "429": 4
+    },
+    "level": 5,
+    "mode": "distinct",
+    "ms": 12.68437500402797,
+    "waiters": 1
+   },
+   {
+    "codes": {
+     "200": 4,
+     "429": 1
+    },
+    "level": 5,
+    "mode": "cached",
+    "ms": 2.044791996013373,
+    "waiters": 4
+   },
+   {
+    "codes": {
+     "200": 3,
+     "201": 1,
+     "429": 6
+    },
+    "level": 10,
+    "mode": "same",
+    "ms": 14.303666997875553,
+    "waiters": 4
+   },
+   {
+    "codes": {
+     "201": 1,
+     "429": 9
+    },
+    "level": 10,
+    "mode": "distinct",
+    "ms": 13.754542000242509,
+    "waiters": 1
+   },
+   {
+    "codes": {
+     "200": 4,
+     "429": 6
+    },
+    "level": 10,
+    "mode": "cached",
+    "ms": 3.158083993184846,
+    "waiters": 4
+   },
+   {
+    "codes": {
+     "200": 3,
+     "201": 1,
+     "429": 21
+    },
+    "level": 25,
+    "mode": "same",
+    "ms": 18.189250004070345,
+    "waiters": 4
+   },
+   {
+    "codes": {
+     "201": 1,
+     "429": 24
+    },
+    "level": 25,
+    "mode": "distinct",
+    "ms": 17.419458999938797,
+    "waiters": 1
+   },
+   {
+    "codes": {
+     "200": 4,
+     "429": 21
+    },
+    "level": 25,
+    "mode": "cached",
+    "ms": 6.9955840008333325,
+    "waiters": 4
+   }
+  ],
+  "cached_get": {
+   "n": 20,
+   "p50_ms": 0.69,
+   "p95_ms": 0.708
+  },
+  "cached_post": {
+   "n": 20,
+   "p50_ms": 0.784,
+   "p95_ms": 0.906
+  },
+  "draft_create": {
+   "n": 20,
+   "p50_ms": 2.059,
+   "p95_ms": 2.355
+  },
+  "draft_get": {
+   "n": 20,
+   "p50_ms": 1.048,
+   "p95_ms": 1.082
+  },
+  "encode1": {
+   "n": 20,
+   "p50_ms": 1.923,
+   "p95_ms": 2.114
+  },
+  "encode16": {
+   "n": 20,
+   "p50_ms": 4.074,
+   "p95_ms": 4.386
+  },
+  "encode64": {
+   "n": 20,
+   "p50_ms": 15.682,
+   "p95_ms": 15.981
+  },
+  "event": {
+   "n": 20,
+   "p50_ms": 0.854,
+   "p95_ms": 0.899
+  },
+  "export": {
+   "n": 20,
+   "p50_ms": 241.074,
+   "p95_ms": 245.141
+  },
+  "export_bytes": 1027361,
+  "first_model_and_match_ms": 88.64366600028006,
+  "input_bytes": [
+   465,
+   8380
+  ],
+  "input_sha256": "bdd46e9c95494e8ab938d028572c605e4d9458197fff92bf58614978f3ef4d08",
+  "lifespan_ready_ms": 17.221041998709552,
+  "new_pair": {
+   "n": 20,
+   "p50_ms": 11.435,
+   "p95_ms": 11.999
+  },
+  "preview": {
+   "n": 20,
+   "p50_ms": 1.13,
+   "p95_ms": 1.28
+  },
+  "reports": 69,
+  "retrieve1": {
+   "n": 20,
+   "p50_ms": 0.003,
+   "p95_ms": 0.003
+  },
+  "retrieve16": {
+   "n": 20,
+   "p50_ms": 0.004,
+   "p95_ms": 0.005
+  },
+  "retrieve64": {
+   "n": 20,
+   "p50_ms": 0.005,
+   "p95_ms": 0.005
+  },
+  "rss_end_mib": 639.9375,
+  "vector_reuse": {
+   "n": 20,
+   "p50_ms": 2.413,
+   "p95_ms": 2.914
+  }
+ },
+ "parse": {
+  "docx1": {
+   "bytes": 36740,
+   "digest": "692ef2f7d294f5eed87f5d34c029aef75c52a1dec0f2c6240c4207d52b3e0fb5",
+   "n": 5,
+   "p50_ms": 55.138,
+   "p95_ms": 55.316
+  },
+  "docx10": {
+   "bytes": 36929,
+   "digest": "47a5accb4b00d7d00886cd4df814d76c5650a2ec99dd3a149638640aa8b2a4bf",
+   "n": 5,
+   "p50_ms": 60.009,
+   "p95_ms": 60.698
+  },
+  "docx3": {
+   "bytes": 36803,
+   "digest": "fc983fc806f1629d5df1a0c48b309cad8a37b8e3212c2eb91089d0fd053accc5",
+   "n": 5,
+   "p50_ms": 56.306,
+   "p95_ms": 59.029
+  },
+  "pdf1": {
+   "bytes": 2096,
+   "digest": "240fcca8e8a51c154b053c637d539ceef8537fee8722a34f27abc3ddd4d9332b",
+   "n": 5,
+   "p50_ms": 55.432,
+   "p95_ms": 56.061
+  },
+  "pdf10": {
+   "bytes": 18164,
+   "digest": "d86ad3f4ce0e23beb5631a7837259e500a3e6a814f1550fdadcb8715f8799c17",
+   "n": 5,
+   "p50_ms": 62.255,
+   "p95_ms": 63.321
+  },
+  "pdf3": {
+   "bytes": 5664,
+   "digest": "68e8433ef3b48711780dff0cb901f19cb7b5cad0b71f69d22645b6ee5747a841",
+   "n": 5,
+   "p50_ms": 56.943,
+   "p95_ms": 57.579
+  },
+  "txt1": {
+   "bytes": 1299,
+   "digest": "3f7b191774cb21385fbdfcced0ac824b94f678f835e17c907a0c8746ad1507fa",
+   "n": 5,
+   "p50_ms": 21.755,
+   "p95_ms": 21.936
+  },
+  "txt10": {
+   "bytes": 12990,
+   "digest": "1fa1249aa918b61618a56e68f629a1a0abc113a2d5dcc86600aff926434e69df",
+   "n": 5,
+   "p50_ms": 23.326,
+   "p95_ms": 23.82
+  },
+  "txt3": {
+   "bytes": 3897,
+   "digest": "70d2f97b9d19cf624f3f6bc2572d0ff874a74143dc9f3dd99ce5ce1605673d27",
+   "n": 5,
+   "p50_ms": 21.76,
+   "p95_ms": 22.065
+  }
+ }
+}
