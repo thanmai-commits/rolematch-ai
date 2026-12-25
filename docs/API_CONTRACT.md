@@ -13,7 +13,7 @@ JSON except multipart upload. UUID identifiers, ISO 8601 UTC, null for unknowns.
 |POST /matches|version_id, revision_id, scoring_profile → 201 run or 200 cached run|
 |GET /matches/{id}, GET /matches?version_id=…|200 detailed run or ranked summaries with coverage and warnings|
 |POST /matches/{id}/drafts|provider and optional single-use approval → 201 operations and citations|
-|POST /applications/{job_id}/events|status, occurred_at, optional version_id → 201 event|
+|POST /applications/{job_id}/events|request_id, previous_event_id, status and optional version_id → 201 event or 200 current replay|
 |GET /applications, GET /gaps?version_id=…|200 current statuses or skill counts|
 |GET /settings, PATCH /settings|provider preferences only → 200 sanitized settings|
 |GET /export|200 local JSON attachment with schema version, records and citations, excluding secrets and derived vectors|
@@ -89,3 +89,35 @@ These routes use the existing session cookie, header, exact Host and Origin rule
 |DELETE /drafts/{id}|X-Confirm drafts/{id}, 204.|
 |GET /settings, PATCH /settings|Sanitized provider status and limits. PATCH accepts only provider for this session, cannot enable a transport or authorize sending.|
 |GET /export|Schema 4 includes draft records. Excludes provider bodies, credentials, approvals, sessions, counters and vectors.|
+
+## Phase 5 private endpoints
+
+All paths below use /api/v1 and the existing session cookie plus X-Session. Writes also require an allowed Origin. The server returns no-store responses and the existing sanitized error envelope. Unknown or stale data can return 404 or 409. Validation failures return 422. Clients must refresh after 403 or 409 and explicitly retry writes. Match summary and detail responses now also carry job_id (UUID), resolved from the revision at read time. Snapshots on disk are unchanged.
+
+In the shapes below `?` after a type permits null. UUID, UTC timestamp and date values are JSON strings. A page is `{items:T[], next_cursor:int?}`. GET cursor is an integer offset from 0 to 100000000, default 0. Limit ranges from 1 to 100, default 10 for opportunities and applications, 25 for versions. Refresh from the first page after concurrent edits.
+
+|Request|200 response|
+|---|---|
+|GET /dashboard|{counts:{imported:int, jobs:int, versions:int, matches:int, drafts:int, submitted:int, saved:int, applied:int, interviewing:int, offer:int, rejected:int, withdrawn:int}, recent:[{action:string, label:string, at:timestamp}]} with the six latest activities at most|
+|GET /versions|Page of {id:UUID, label:string, sequence:int, latest_id:UUID} ordered by creation and sequence descending, then ID|
+|GET /opportunities|Page of Opportunity with two additional top-level fields reference_date (current UTC YYYY-MM) and latest_id (UUID for the latest version of this resume)|
+|GET /gaps|{analyzed:int, items:[{kind:required or preferred, skill:string, count:int}]} ordered by count descending, then kind and skill. Each frequency is count divided by analyzed. Empty populations return zero and an empty list.|
+|GET /applications|Page of Record ordered by most recent event first, then job ID. Optional status, job_id UUID and history_cursor offset. With job_id, an existing untracked job is returned with null status and empty history. No match returns an empty page. Positive history_cursor requires job_id.|
+
+Opportunity and gap queries require version_id UUID. Optional scope is current (default), partial, historical, unmatched or all. The last combines current groups with complete results first. The UI keeps the groups separate. Optional title, company, location and missing are literal substring filters up to 150 characters each, case-insensitive for ASCII. Missing searches the original requirement text. Optional status is a known status or untracked. Eligibility accepts meets, conflict, unknown or not applicable. min_score and min_coverage take integers 0–100. since is an inclusive UTC date YYYY-MM-DD. Sort accepts score (default), coverage, title, company, location, status, eligibility, missing, newest or oldest. Scores and coverage descend, missing counts ascend, text sorts ascending. Ties use IDs. Historical score and coverage sorts use creation time descending within completeness groups. Gaps ignore ordering and pagination, use all matching active jobs and return no statistics for historical or unmatched views.
+
+```text
+Opportunity = {job_id:UUID, title:string, company:string?, location:string?,
+  imported_at:timestamp, revision_id:UUID, status:Status?, match_id:UUID?,
+  score:number?, coverage:number?, partial:boolean?, eligibility:string?,
+  reference_date:string?, scoring_profile:string?, missing:int}
+Status = saved | applied | interviewing | offer | rejected | withdrawn
+Event = {id:UUID, application_id:UUID, status:Status, occurred_at:timestamp}
+Record = {job_id:UUID, title:string, company:string?, status:Status?,
+  version_id:UUID?, submitted_label:string?, match_id:UUID?, draft_id:UUID?,
+  draft_match_id:UUID?, history:Event[], history_cursor:int?}
+```
+
+Opportunity revision_id always identifies the latest job revision for explicit rematching. Historical title, company and location come from the matched revision. Imported time means first import of the job. Score uses 0–100 and coverage 0–1. Missing counts required or preferred assessment groups marked missing. Unmatched reports have null score, eligibility and coverage, with zero missing observations. Record links select the newest match and most recently updated draft independently, restricted to the submitted version when linked. Draft opening uses draft_match_id. History is newest first, up to 20 events. Pass history_cursor back to read earlier entries.
+
+POST /applications/{job_id}/events requires a JSON object with request_id (fresh UUID), previous_event_id (UUID of the latest event or explicit null for the first), and status (Status). Optional version_id (UUID or null) is allowed only with applied. Omission preserves the link, null clears it. Extra fields are rejected. The server requires a bounded Content-Length up to 32768 bytes and supplies the UTC timestamp. A successful append returns 201 Event with id equal to request_id. Repeating the current request with the same predecessor and effective state returns 200 without another row. Older replays, stale predecessors, ID collisions, and unchanged status without a version correction return 409. Missing job or submitted version returns 404. No event editing or sending endpoint exists. Export stays at schema 4 and already includes application and status_event.

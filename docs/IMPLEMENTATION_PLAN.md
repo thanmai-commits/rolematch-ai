@@ -41,7 +41,11 @@ Phase 4 requires explicit authorization. Start with approved evidence only, dete
 
 Implemented offline selection, conservative hybrid-v2 support, private draft storage, consent, mock provider evaluation and local Resume Studio. See [generation evidence](GENERATION_EVALUATION.md). Ollama installation, model download, coexistence measurement and actual provider testing remain unapproved. Gemini has no live transport. Keep v1 frozen.
 
-Phase 5 needs separate approval. Proposed work includes the application tracker, status history, dashboard and responsive accessibility checks across all seven views. Broader ranking changes and sustained load testing remain Phase 6.
+The owner approved the Phase 4 Git checkpoint and authorized Phase 5 after remote verification.
+
+## Phase 5 gate · 2026-12-24
+
+Local acceptance passed for seven connected sections, comparable ranking, filtered reviewed skill counts, manual tracking and the read-only synthetic adapter. See [handover](PHASE_5.md) and [execution evidence](BUILD_LOG.md). Retain the Phase 4 schema and frozen evaluation. The owner approved the Phase 5 Git checkpoint. Phase 6 requires separate authorization for adversarial review, fresh labels, load testing and the [participant checklist](WORKFLOW.md#feedback-sheet-for-phase-6). Phase 7 should simplify local startup and verify locked packaging, data volumes and Linux CI.
 
 ## Release objective · 2026-12-24
 

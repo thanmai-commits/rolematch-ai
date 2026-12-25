@@ -1,0 +1,1817 @@
+{
+  "chunk_policy": "role-sentence-v1",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "scenarios": [
+    {
+      "fixture_hash": "ab5ede24e631f082ea075598387daf1150257a5e3816ec3504cab56965fe9a64",
+      "label": "Systems student",
+      "resume": "Skills\nLinux, Python, Git, Docker\nProjects\nBuilt a campus lab monitor with Python on Linux.\nRan Docker containers for the student platform.",
+      "rows": [
+        {
+          "assessments": [
+            {
+              "candidates": [
+                {
+                  "end": 12,
+                  "evidence_id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.5630884766578674,
+                  "start": 7,
+                  "text": "Linux"
+                },
+                {
+                  "end": 91,
+                  "evidence_id": "4af9ccd3-e9e4-545f-8ca6-171e0ff992d6",
+                  "locator": "line 4",
+                  "reviewed": true,
+                  "similarity": 0.28342822194099426,
+                  "start": 43,
+                  "text": "Built a campus lab monitor with Python on Linux."
+                },
+                {
+                  "end": 139,
+                  "evidence_id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.26021909713745117,
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                }
+              ],
+              "citations": [
+                {
+                  "end": 12,
+                  "evidence_id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "start": 7,
+                  "text": "Linux"
+                }
+              ],
+              "group": "linux",
+              "kind": "required",
+              "requirement": "Required: Linux",
+              "requirement_id": "3b29c9fb-546c-5a90-96e1-fed2eec26ff9",
+              "reviewed": true,
+              "source_span": "0:15",
+              "state": "supported"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 33,
+                  "evidence_id": "2ec679e1-bb17-595a-b989-b2bf814418ed",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.6924300193786621,
+                  "start": 27,
+                  "text": "Docker"
+                },
+                {
+                  "end": 139,
+                  "evidence_id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.5959560871124268,
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                },
+                {
+                  "end": 25,
+                  "evidence_id": "7939e227-cdfb-5dc0-973d-84bdcd2ed132",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.22689318656921387,
+                  "start": 22,
+                  "text": "Git"
+                }
+              ],
+              "citations": [
+                {
+                  "end": 33,
+                  "evidence_id": "2ec679e1-bb17-595a-b989-b2bf814418ed",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "start": 27,
+                  "text": "Docker"
+                }
+              ],
+              "group": "docker",
+              "kind": "required",
+              "requirement": "Required: Docker",
+              "requirement_id": "e27860a3-d251-56fd-968b-a08786d11ef6",
+              "reviewed": true,
+              "source_span": "16:32",
+              "state": "supported"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 25,
+                  "evidence_id": "7939e227-cdfb-5dc0-973d-84bdcd2ed132",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.34107306599617004,
+                  "start": 22,
+                  "text": "Git"
+                },
+                {
+                  "end": 33,
+                  "evidence_id": "2ec679e1-bb17-595a-b989-b2bf814418ed",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.31689390540122986,
+                  "start": 27,
+                  "text": "Docker"
+                },
+                {
+                  "end": 139,
+                  "evidence_id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.30293065309524536,
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                }
+              ],
+              "citations": [],
+              "group": "terraform",
+              "kind": "preferred",
+              "requirement": "Preferred: Terraform",
+              "requirement_id": "eabbc00f-00d4-5757-b308-bb21e4f216f2",
+              "reviewed": true,
+              "source_span": "33:53",
+              "state": "missing"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 139,
+                  "evidence_id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.4415454864501953,
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                },
+                {
+                  "end": 91,
+                  "evidence_id": "4af9ccd3-e9e4-545f-8ca6-171e0ff992d6",
+                  "locator": "line 4",
+                  "reviewed": true,
+                  "similarity": 0.37890625,
+                  "start": 43,
+                  "text": "Built a campus lab monitor with Python on Linux."
+                }
+              ],
+              "citations": [],
+              "group": null,
+              "kind": "unknown",
+              "requirement": "You will maintain the student platform.",
+              "requirement_id": "1b6cc69f-14dc-5034-98f0-abceb7dc5dff",
+              "reviewed": true,
+              "source_span": "54:93",
+              "state": "candidate"
+            }
+          ],
+          "company": "Paper Kite Lab",
+          "components": {
+            "education": null,
+            "experience": null,
+            "preferred": 0.0,
+            "required": 1.0,
+            "role": 1.0,
+            "semantic": 0.4415454864501953
+          },
+          "config_hash": "e782f452941dc4674de4f93a990a0276cc0844e8e138c3f6e4a3389c34128716",
+          "coverage": 0.75,
+          "description": "Required: Linux\nRequired: Docker\nPreferred: Terraform\nYou will maintain the student platform.",
+          "draft": [
+            {
+              "id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+              "priority": 0,
+              "related": [],
+              "section": "skills",
+              "spans": [
+                {
+                  "end": 12,
+                  "id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+                  "locator": "line 2",
+                  "review_state": "reviewed",
+                  "section": "skills",
+                  "start": 7,
+                  "text": "Linux"
+                }
+              ],
+              "supports": [
+                "Required: Linux"
+              ]
+            },
+            {
+              "id": "2ec679e1-bb17-595a-b989-b2bf814418ed",
+              "priority": 0,
+              "related": [
+                "Preferred: Terraform"
+              ],
+              "section": "skills",
+              "spans": [
+                {
+                  "end": 33,
+                  "id": "2ec679e1-bb17-595a-b989-b2bf814418ed",
+                  "locator": "line 2",
+                  "review_state": "reviewed",
+                  "section": "skills",
+                  "start": 27,
+                  "text": "Docker"
+                }
+              ],
+              "supports": [
+                "Required: Docker"
+              ]
+            },
+            {
+              "id": "4af9ccd3-e9e4-545f-8ca6-171e0ff992d6",
+              "priority": 1,
+              "related": [
+                "Required: Linux",
+                "You will maintain the student platform.",
+                "Required: Docker"
+              ],
+              "section": "projects",
+              "spans": [
+                {
+                  "end": 91,
+                  "id": "4af9ccd3-e9e4-545f-8ca6-171e0ff992d6",
+                  "locator": "line 4",
+                  "review_state": "reviewed",
+                  "section": "projects",
+                  "start": 43,
+                  "text": "Built a campus lab monitor with Python on Linux."
+                },
+                {
+                  "end": 139,
+                  "id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "review_state": "reviewed",
+                  "section": "projects",
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                }
+              ],
+              "supports": []
+            }
+          ],
+          "eligibility": "not applicable",
+          "fixture_hash": "35a44c2bb688c25332b6807351f5ab27a6224a88567dc4c22c51aa0083ab73c0",
+          "historical": false,
+          "history": [
+            {
+              "date": "2026-12-02",
+              "status": "Saved"
+            },
+            {
+              "date": "2026-12-07",
+              "status": "Applied"
+            },
+            {
+              "date": "2026-12-12",
+              "status": "Interviewing"
+            }
+          ],
+          "id": "dd4a21b8-df73-5bab-a343-664d4d67a55b",
+          "partial": false,
+          "reference_date": "2026-12",
+          "revision_id": "877ebb98-8d4b-5667-8f94-2da8e36185b8",
+          "role_citations": [
+            {
+              "end": 139,
+              "evidence_id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+              "locator": "line 5",
+              "reviewed": true,
+              "start": 92,
+              "text": "Ran Docker containers for the student platform."
+            }
+          ],
+          "score": 68.05151621500652,
+          "scoring_profile": "hybrid-v2",
+          "title": "Platform engineer",
+          "version_id": "1d4f47a8-6b77-5ada-8fc7-8bdc15f74093",
+          "warnings": [
+            "Reviewed categories are user classifications, not independent credential verification."
+          ]
+        },
+        {
+          "assessments": [
+            {
+              "candidates": [
+                {
+                  "end": 33,
+                  "evidence_id": "2ec679e1-bb17-595a-b989-b2bf814418ed",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.24513119459152222,
+                  "start": 27,
+                  "text": "Docker"
+                },
+                {
+                  "end": 139,
+                  "evidence_id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.18460437655448914,
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                },
+                {
+                  "end": 25,
+                  "evidence_id": "7939e227-cdfb-5dc0-973d-84bdcd2ed132",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.17287284135818481,
+                  "start": 22,
+                  "text": "Git"
+                }
+              ],
+              "citations": [],
+              "group": "aws",
+              "kind": "required",
+              "requirement": "Required: AWS",
+              "requirement_id": "fe6ea61b-7721-53d9-b3a6-1d29b64a9425",
+              "reviewed": true,
+              "source_span": "0:13",
+              "state": "missing"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 12,
+                  "evidence_id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.5630884766578674,
+                  "start": 7,
+                  "text": "Linux"
+                },
+                {
+                  "end": 91,
+                  "evidence_id": "4af9ccd3-e9e4-545f-8ca6-171e0ff992d6",
+                  "locator": "line 4",
+                  "reviewed": true,
+                  "similarity": 0.28342822194099426,
+                  "start": 43,
+                  "text": "Built a campus lab monitor with Python on Linux."
+                },
+                {
+                  "end": 139,
+                  "evidence_id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.26021909713745117,
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                }
+              ],
+              "citations": [
+                {
+                  "end": 12,
+                  "evidence_id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "start": 7,
+                  "text": "Linux"
+                }
+              ],
+              "group": "linux",
+              "kind": "required",
+              "requirement": "Required: Linux",
+              "requirement_id": "77627004-f2aa-5986-aee5-8cba4a504da6",
+              "reviewed": true,
+              "source_span": "14:29",
+              "state": "supported"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 25,
+                  "evidence_id": "7939e227-cdfb-5dc0-973d-84bdcd2ed132",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.34107306599617004,
+                  "start": 22,
+                  "text": "Git"
+                },
+                {
+                  "end": 33,
+                  "evidence_id": "2ec679e1-bb17-595a-b989-b2bf814418ed",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.31689390540122986,
+                  "start": 27,
+                  "text": "Docker"
+                },
+                {
+                  "end": 139,
+                  "evidence_id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.30293065309524536,
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                }
+              ],
+              "citations": [],
+              "group": "terraform",
+              "kind": "preferred",
+              "requirement": "Preferred: Terraform",
+              "requirement_id": "d3f7916c-9acc-5772-970b-077fe3b9f1d1",
+              "reviewed": true,
+              "source_span": "30:50",
+              "state": "missing"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 139,
+                  "evidence_id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.3732834458351135,
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                },
+                {
+                  "end": 91,
+                  "evidence_id": "4af9ccd3-e9e4-545f-8ca6-171e0ff992d6",
+                  "locator": "line 4",
+                  "reviewed": true,
+                  "similarity": 0.20683467388153076,
+                  "start": 43,
+                  "text": "Built a campus lab monitor with Python on Linux."
+                }
+              ],
+              "citations": [],
+              "group": null,
+              "kind": "unknown",
+              "requirement": "You will deploy cloud infrastructure.",
+              "requirement_id": "96bacf94-0e5e-5203-9255-8049574428ba",
+              "reviewed": true,
+              "source_span": "51:88",
+              "state": "candidate"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 12,
+                  "evidence_id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.19532455503940582,
+                  "start": 7,
+                  "text": "Linux"
+                },
+                {
+                  "end": 20,
+                  "evidence_id": "bdbc6ba3-a3f5-526d-b261-5aee9b9de0f1",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.18740525841712952,
+                  "start": 14,
+                  "text": "Python"
+                },
+                {
+                  "end": 33,
+                  "evidence_id": "2ec679e1-bb17-595a-b989-b2bf814418ed",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.12376783788204193,
+                  "start": 27,
+                  "text": "Docker"
+                }
+              ],
+              "citations": [],
+              "group": null,
+              "kind": "eligibility",
+              "requirement": "Eligibility: Security clearance",
+              "requirement_id": "8dcfee8f-98e7-5515-b595-eb9f9399890d",
+              "reviewed": true,
+              "source_span": "89:120",
+              "state": "unknown"
+            }
+          ],
+          "company": "Cedar Atlas",
+          "components": {
+            "education": null,
+            "experience": null,
+            "preferred": 0.0,
+            "required": 0.5,
+            "role": 0.0,
+            "semantic": 0.3732834458351135
+          },
+          "config_hash": "e782f452941dc4674de4f93a990a0276cc0844e8e138c3f6e4a3389c34128716",
+          "coverage": 0.75,
+          "description": "Required: AWS\nRequired: Linux\nPreferred: Terraform\nYou will deploy cloud infrastructure.\nEligibility: Security clearance",
+          "draft": [
+            {
+              "id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+              "priority": 0,
+              "related": [],
+              "section": "skills",
+              "spans": [
+                {
+                  "end": 12,
+                  "id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+                  "locator": "line 2",
+                  "review_state": "reviewed",
+                  "section": "skills",
+                  "start": 7,
+                  "text": "Linux"
+                }
+              ],
+              "supports": [
+                "Required: Linux"
+              ]
+            },
+            {
+              "id": "4af9ccd3-e9e4-545f-8ca6-171e0ff992d6",
+              "priority": 1,
+              "related": [
+                "Required: Linux",
+                "You will deploy cloud infrastructure.",
+                "Required: AWS"
+              ],
+              "section": "projects",
+              "spans": [
+                {
+                  "end": 91,
+                  "id": "4af9ccd3-e9e4-545f-8ca6-171e0ff992d6",
+                  "locator": "line 4",
+                  "review_state": "reviewed",
+                  "section": "projects",
+                  "start": 43,
+                  "text": "Built a campus lab monitor with Python on Linux."
+                },
+                {
+                  "end": 139,
+                  "id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "review_state": "reviewed",
+                  "section": "projects",
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                }
+              ],
+              "supports": []
+            }
+          ],
+          "eligibility": "unknown",
+          "fixture_hash": "1c3d51acb5c60f131b0561155f7d243f353986ed42aef9ca41fda97abc4ab24d",
+          "historical": false,
+          "history": [
+            {
+              "date": "2026-12-02",
+              "status": "Saved"
+            }
+          ],
+          "id": "634264eb-3954-56c8-9670-5f451585762b",
+          "partial": false,
+          "reference_date": "2026-12",
+          "revision_id": "264d558e-1049-51ad-9976-561cb8b6ab70",
+          "role_citations": [],
+          "score": 35.77611486117045,
+          "scoring_profile": "hybrid-v2",
+          "title": "Cloud associate",
+          "version_id": "1d4f47a8-6b77-5ada-8fc7-8bdc15f74093",
+          "warnings": [
+            "Reviewed categories are user classifications, not independent credential verification.",
+            "Review unresolved requirements."
+          ]
+        },
+        {
+          "assessments": [
+            {
+              "candidates": [
+                {
+                  "end": 12,
+                  "evidence_id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.5630884766578674,
+                  "start": 7,
+                  "text": "Linux"
+                },
+                {
+                  "end": 91,
+                  "evidence_id": "4af9ccd3-e9e4-545f-8ca6-171e0ff992d6",
+                  "locator": "line 4",
+                  "reviewed": true,
+                  "similarity": 0.28342822194099426,
+                  "start": 43,
+                  "text": "Built a campus lab monitor with Python on Linux."
+                },
+                {
+                  "end": 139,
+                  "evidence_id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.26021909713745117,
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                }
+              ],
+              "citations": [
+                {
+                  "end": 12,
+                  "evidence_id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "start": 7,
+                  "text": "Linux"
+                }
+              ],
+              "group": "linux",
+              "kind": "required",
+              "requirement": "Required: Linux",
+              "requirement_id": "2daf6b08-2737-5a05-b1cf-19ad3f33da30",
+              "reviewed": true,
+              "source_span": "0:15",
+              "state": "supported"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 25,
+                  "evidence_id": "7939e227-cdfb-5dc0-973d-84bdcd2ed132",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.3283815085887909,
+                  "start": 22,
+                  "text": "Git"
+                },
+                {
+                  "end": 33,
+                  "evidence_id": "2ec679e1-bb17-595a-b989-b2bf814418ed",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.29112687706947327,
+                  "start": 27,
+                  "text": "Docker"
+                },
+                {
+                  "end": 139,
+                  "evidence_id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.21891078352928162,
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                }
+              ],
+              "citations": [],
+              "group": "terraform",
+              "kind": "required",
+              "requirement": "Required: Terraform",
+              "requirement_id": "64c88311-869b-5f5b-82fc-2402cb07a949",
+              "reviewed": true,
+              "source_span": "16:35",
+              "state": "missing"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 20,
+                  "evidence_id": "bdbc6ba3-a3f5-526d-b261-5aee9b9de0f1",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.5489422082901001,
+                  "start": 14,
+                  "text": "Python"
+                },
+                {
+                  "end": 91,
+                  "evidence_id": "4af9ccd3-e9e4-545f-8ca6-171e0ff992d6",
+                  "locator": "line 4",
+                  "reviewed": true,
+                  "similarity": 0.4707348942756653,
+                  "start": 43,
+                  "text": "Built a campus lab monitor with Python on Linux."
+                },
+                {
+                  "end": 12,
+                  "evidence_id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.32396525144577026,
+                  "start": 7,
+                  "text": "Linux"
+                }
+              ],
+              "citations": [
+                {
+                  "end": 20,
+                  "evidence_id": "bdbc6ba3-a3f5-526d-b261-5aee9b9de0f1",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "start": 14,
+                  "text": "Python"
+                }
+              ],
+              "group": "python",
+              "kind": "preferred",
+              "requirement": "Preferred: Python",
+              "requirement_id": "a7153a48-03d3-5a03-ac0a-3041b6430d35",
+              "reviewed": true,
+              "source_span": "36:53",
+              "state": "supported"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 91,
+                  "evidence_id": "4af9ccd3-e9e4-545f-8ca6-171e0ff992d6",
+                  "locator": "line 4",
+                  "reviewed": true,
+                  "similarity": 0.23581990599632263,
+                  "start": 43,
+                  "text": "Built a campus lab monitor with Python on Linux."
+                },
+                {
+                  "end": 139,
+                  "evidence_id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.032516125589609146,
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                }
+              ],
+              "citations": [],
+              "group": null,
+              "kind": "unknown",
+              "requirement": "You will monitor service health.",
+              "requirement_id": "4c93e4ae-9458-542e-a42e-16bb1820dbd1",
+              "reviewed": true,
+              "source_span": "54:86",
+              "state": "candidate"
+            }
+          ],
+          "company": "Comet Workshop",
+          "components": {
+            "education": null,
+            "experience": null,
+            "preferred": 1.0,
+            "required": 0.5,
+            "role": 0.0,
+            "semantic": 0.23581990599632263
+          },
+          "config_hash": "e782f452941dc4674de4f93a990a0276cc0844e8e138c3f6e4a3389c34128716",
+          "coverage": 0.75,
+          "description": "Required: Linux\nRequired: Terraform\nPreferred: Python\nYou will monitor service health.",
+          "draft": [
+            {
+              "id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+              "priority": 0,
+              "related": [
+                "Preferred: Python"
+              ],
+              "section": "skills",
+              "spans": [
+                {
+                  "end": 12,
+                  "id": "fb988380-834d-52c5-93cd-b6ec4e399361",
+                  "locator": "line 2",
+                  "review_state": "reviewed",
+                  "section": "skills",
+                  "start": 7,
+                  "text": "Linux"
+                }
+              ],
+              "supports": [
+                "Required: Linux"
+              ]
+            },
+            {
+              "id": "bdbc6ba3-a3f5-526d-b261-5aee9b9de0f1",
+              "priority": 2,
+              "related": [],
+              "section": "skills",
+              "spans": [
+                {
+                  "end": 20,
+                  "id": "bdbc6ba3-a3f5-526d-b261-5aee9b9de0f1",
+                  "locator": "line 2",
+                  "review_state": "reviewed",
+                  "section": "skills",
+                  "start": 14,
+                  "text": "Python"
+                }
+              ],
+              "supports": [
+                "Preferred: Python"
+              ]
+            },
+            {
+              "id": "4af9ccd3-e9e4-545f-8ca6-171e0ff992d6",
+              "priority": 1,
+              "related": [
+                "Required: Linux",
+                "Preferred: Python",
+                "You will monitor service health."
+              ],
+              "section": "projects",
+              "spans": [
+                {
+                  "end": 91,
+                  "id": "4af9ccd3-e9e4-545f-8ca6-171e0ff992d6",
+                  "locator": "line 4",
+                  "review_state": "reviewed",
+                  "section": "projects",
+                  "start": 43,
+                  "text": "Built a campus lab monitor with Python on Linux."
+                },
+                {
+                  "end": 139,
+                  "id": "f6f873dc-7447-5217-94b9-1b30a09d5c05",
+                  "locator": "line 5",
+                  "review_state": "reviewed",
+                  "section": "projects",
+                  "start": 92,
+                  "text": "Ran Docker containers for the student platform."
+                }
+              ],
+              "supports": []
+            }
+          ],
+          "eligibility": "not applicable",
+          "fixture_hash": "4410d90e6d1ccd098806ed8200f41d0dea8fb7fc942bf830805311c5959efbfa",
+          "historical": false,
+          "history": [
+            {
+              "date": "2026-12-02",
+              "status": "Saved"
+            },
+            {
+              "date": "2026-12-07",
+              "status": "Applied"
+            }
+          ],
+          "id": "17894be3-733c-5d48-a1e0-11587fb4ad56",
+          "partial": false,
+          "reference_date": "2026-12",
+          "revision_id": "90be5e53-741e-590a-b521-07997d67d6d6",
+          "role_citations": [],
+          "score": 44.52733019987742,
+          "scoring_profile": "hybrid-v2",
+          "title": "Reliability intern",
+          "version_id": "1d4f47a8-6b77-5ada-8fc7-8bdc15f74093",
+          "warnings": [
+            "Reviewed categories are user classifications, not independent credential verification."
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_hash": "ea862a5473417e4124a1ccd3d762dd688a77c815aebdf7d1ee1f866ccc935fde",
+      "label": "Cloud intern",
+      "resume": "Skills\nAWS, Terraform, Linux, Bash\nExperience\nCloud infrastructure intern at Fictional Orchard, 2025-05 to 2025-08\nProvisioned a sandbox with Terraform and AWS.",
+      "rows": [
+        {
+          "assessments": [
+            {
+              "candidates": [
+                {
+                  "end": 28,
+                  "evidence_id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.5630886554718018,
+                  "start": 23,
+                  "text": "Linux"
+                },
+                {
+                  "end": 34,
+                  "evidence_id": "de1e6138-dc0a-5060-bce0-b55774b97388",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.19971442222595215,
+                  "start": 30,
+                  "text": "Bash"
+                },
+                {
+                  "end": 10,
+                  "evidence_id": "83a940c3-9193-5b88-b41d-32c966d35a2f",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.1812952756881714,
+                  "start": 7,
+                  "text": "AWS"
+                }
+              ],
+              "citations": [
+                {
+                  "end": 28,
+                  "evidence_id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "start": 23,
+                  "text": "Linux"
+                }
+              ],
+              "group": "linux",
+              "kind": "required",
+              "requirement": "Required: Linux",
+              "requirement_id": "3b29c9fb-546c-5a90-96e1-fed2eec26ff9",
+              "reviewed": true,
+              "source_span": "0:15",
+              "state": "supported"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 160,
+                  "evidence_id": "87b162f2-df37-58af-a868-d4e51bf6ef66",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.2887785732746124,
+                  "start": 115,
+                  "text": "Provisioned a sandbox with Terraform and AWS."
+                },
+                {
+                  "end": 114,
+                  "evidence_id": "ea8e6a26-b9e9-5004-a34d-141ebbc3f94a",
+                  "locator": "line 4",
+                  "reviewed": true,
+                  "similarity": 0.22063614428043365,
+                  "start": 46,
+                  "text": "Cloud infrastructure intern at Fictional Orchard, 2025-05 to 2025-08"
+                },
+                {
+                  "end": 34,
+                  "evidence_id": "de1e6138-dc0a-5060-bce0-b55774b97388",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.18839439749717712,
+                  "start": 30,
+                  "text": "Bash"
+                }
+              ],
+              "citations": [],
+              "group": "docker",
+              "kind": "required",
+              "requirement": "Required: Docker",
+              "requirement_id": "e27860a3-d251-56fd-968b-a08786d11ef6",
+              "reviewed": true,
+              "source_span": "16:32",
+              "state": "missing"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 21,
+                  "evidence_id": "f326384d-ba94-52af-b007-c2add365861e",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.7643033862113953,
+                  "start": 12,
+                  "text": "Terraform"
+                },
+                {
+                  "end": 160,
+                  "evidence_id": "87b162f2-df37-58af-a868-d4e51bf6ef66",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.6530330777168274,
+                  "start": 115,
+                  "text": "Provisioned a sandbox with Terraform and AWS."
+                },
+                {
+                  "end": 10,
+                  "evidence_id": "83a940c3-9193-5b88-b41d-32c966d35a2f",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.4219402074813843,
+                  "start": 7,
+                  "text": "AWS"
+                }
+              ],
+              "citations": [
+                {
+                  "end": 21,
+                  "evidence_id": "f326384d-ba94-52af-b007-c2add365861e",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "start": 12,
+                  "text": "Terraform"
+                }
+              ],
+              "group": "terraform",
+              "kind": "preferred",
+              "requirement": "Preferred: Terraform",
+              "requirement_id": "eabbc00f-00d4-5757-b308-bb21e4f216f2",
+              "reviewed": true,
+              "source_span": "33:53",
+              "state": "supported"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 114,
+                  "evidence_id": "ea8e6a26-b9e9-5004-a34d-141ebbc3f94a",
+                  "locator": "line 4",
+                  "reviewed": true,
+                  "similarity": 0.2539147734642029,
+                  "start": 46,
+                  "text": "Cloud infrastructure intern at Fictional Orchard, 2025-05 to 2025-08"
+                },
+                {
+                  "end": 160,
+                  "evidence_id": "87b162f2-df37-58af-a868-d4e51bf6ef66",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.13718630373477936,
+                  "start": 115,
+                  "text": "Provisioned a sandbox with Terraform and AWS."
+                }
+              ],
+              "citations": [],
+              "group": null,
+              "kind": "unknown",
+              "requirement": "You will maintain the student platform.",
+              "requirement_id": "1b6cc69f-14dc-5034-98f0-abceb7dc5dff",
+              "reviewed": true,
+              "source_span": "54:93",
+              "state": "candidate"
+            }
+          ],
+          "company": "Paper Kite Lab",
+          "components": {
+            "education": null,
+            "experience": null,
+            "preferred": 1.0,
+            "required": 0.5,
+            "role": 0.0,
+            "semantic": 0.2539147734642029
+          },
+          "config_hash": "e782f452941dc4674de4f93a990a0276cc0844e8e138c3f6e4a3389c34128716",
+          "coverage": 0.75,
+          "description": "Required: Linux\nRequired: Docker\nPreferred: Terraform\nYou will maintain the student platform.",
+          "draft": [
+            {
+              "id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+              "priority": 0,
+              "related": [],
+              "section": "skills",
+              "spans": [
+                {
+                  "end": 28,
+                  "id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+                  "locator": "line 2",
+                  "review_state": "reviewed",
+                  "section": "skills",
+                  "start": 23,
+                  "text": "Linux"
+                }
+              ],
+              "supports": [
+                "Required: Linux"
+              ]
+            },
+            {
+              "id": "f326384d-ba94-52af-b007-c2add365861e",
+              "priority": 2,
+              "related": [],
+              "section": "skills",
+              "spans": [
+                {
+                  "end": 21,
+                  "id": "f326384d-ba94-52af-b007-c2add365861e",
+                  "locator": "line 2",
+                  "review_state": "reviewed",
+                  "section": "skills",
+                  "start": 12,
+                  "text": "Terraform"
+                }
+              ],
+              "supports": [
+                "Preferred: Terraform"
+              ]
+            },
+            {
+              "id": "ea8e6a26-b9e9-5004-a34d-141ebbc3f94a",
+              "priority": 1,
+              "related": [
+                "Required: Docker",
+                "You will maintain the student platform.",
+                "Preferred: Terraform"
+              ],
+              "section": "experience",
+              "spans": [
+                {
+                  "end": 114,
+                  "id": "ea8e6a26-b9e9-5004-a34d-141ebbc3f94a",
+                  "locator": "line 4",
+                  "review_state": "reviewed",
+                  "section": "experience",
+                  "start": 46,
+                  "text": "Cloud infrastructure intern at Fictional Orchard, 2025-05 to 2025-08"
+                },
+                {
+                  "end": 160,
+                  "id": "87b162f2-df37-58af-a868-d4e51bf6ef66",
+                  "locator": "line 5",
+                  "review_state": "reviewed",
+                  "section": "experience",
+                  "start": 115,
+                  "text": "Provisioned a sandbox with Terraform and AWS."
+                }
+              ],
+              "supports": []
+            }
+          ],
+          "eligibility": "not applicable",
+          "fixture_hash": "35a44c2bb688c25332b6807351f5ab27a6224a88567dc4c22c51aa0083ab73c0",
+          "historical": false,
+          "history": [
+            {
+              "date": "2026-12-02",
+              "status": "Saved"
+            },
+            {
+              "date": "2026-12-07",
+              "status": "Applied"
+            },
+            {
+              "date": "2026-12-12",
+              "status": "Interviewing"
+            }
+          ],
+          "id": "4b1f09b9-78ef-58d1-b7bc-94c196c94522",
+          "partial": false,
+          "reference_date": "2026-12",
+          "revision_id": "877ebb98-8d4b-5667-8f94-2da8e36185b8",
+          "role_citations": [],
+          "score": 45.13049244880676,
+          "scoring_profile": "hybrid-v2",
+          "title": "Platform engineer",
+          "version_id": "0fccad0e-0b89-5cdb-b0c6-53ca230befd9",
+          "warnings": [
+            "Reviewed categories are user classifications, not independent credential verification."
+          ]
+        },
+        {
+          "assessments": [
+            {
+              "candidates": [
+                {
+                  "end": 10,
+                  "evidence_id": "83a940c3-9193-5b88-b41d-32c966d35a2f",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.6661934852600098,
+                  "start": 7,
+                  "text": "AWS"
+                },
+                {
+                  "end": 160,
+                  "evidence_id": "87b162f2-df37-58af-a868-d4e51bf6ef66",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.5514169931411743,
+                  "start": 115,
+                  "text": "Provisioned a sandbox with Terraform and AWS."
+                },
+                {
+                  "end": 21,
+                  "evidence_id": "f326384d-ba94-52af-b007-c2add365861e",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.3698570132255554,
+                  "start": 12,
+                  "text": "Terraform"
+                }
+              ],
+              "citations": [
+                {
+                  "end": 10,
+                  "evidence_id": "83a940c3-9193-5b88-b41d-32c966d35a2f",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "start": 7,
+                  "text": "AWS"
+                }
+              ],
+              "group": "aws",
+              "kind": "required",
+              "requirement": "Required: AWS",
+              "requirement_id": "fe6ea61b-7721-53d9-b3a6-1d29b64a9425",
+              "reviewed": true,
+              "source_span": "0:13",
+              "state": "supported"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 28,
+                  "evidence_id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.5630886554718018,
+                  "start": 23,
+                  "text": "Linux"
+                },
+                {
+                  "end": 34,
+                  "evidence_id": "de1e6138-dc0a-5060-bce0-b55774b97388",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.19971442222595215,
+                  "start": 30,
+                  "text": "Bash"
+                },
+                {
+                  "end": 10,
+                  "evidence_id": "83a940c3-9193-5b88-b41d-32c966d35a2f",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.1812952756881714,
+                  "start": 7,
+                  "text": "AWS"
+                }
+              ],
+              "citations": [
+                {
+                  "end": 28,
+                  "evidence_id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "start": 23,
+                  "text": "Linux"
+                }
+              ],
+              "group": "linux",
+              "kind": "required",
+              "requirement": "Required: Linux",
+              "requirement_id": "77627004-f2aa-5986-aee5-8cba4a504da6",
+              "reviewed": true,
+              "source_span": "14:29",
+              "state": "supported"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 21,
+                  "evidence_id": "f326384d-ba94-52af-b007-c2add365861e",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.7643033862113953,
+                  "start": 12,
+                  "text": "Terraform"
+                },
+                {
+                  "end": 160,
+                  "evidence_id": "87b162f2-df37-58af-a868-d4e51bf6ef66",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.6530330777168274,
+                  "start": 115,
+                  "text": "Provisioned a sandbox with Terraform and AWS."
+                },
+                {
+                  "end": 10,
+                  "evidence_id": "83a940c3-9193-5b88-b41d-32c966d35a2f",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.4219402074813843,
+                  "start": 7,
+                  "text": "AWS"
+                }
+              ],
+              "citations": [
+                {
+                  "end": 21,
+                  "evidence_id": "f326384d-ba94-52af-b007-c2add365861e",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "start": 12,
+                  "text": "Terraform"
+                }
+              ],
+              "group": "terraform",
+              "kind": "preferred",
+              "requirement": "Preferred: Terraform",
+              "requirement_id": "d3f7916c-9acc-5772-970b-077fe3b9f1d1",
+              "reviewed": true,
+              "source_span": "30:50",
+              "state": "supported"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 114,
+                  "evidence_id": "ea8e6a26-b9e9-5004-a34d-141ebbc3f94a",
+                  "locator": "line 4",
+                  "reviewed": true,
+                  "similarity": 0.5907605886459351,
+                  "start": 46,
+                  "text": "Cloud infrastructure intern at Fictional Orchard, 2025-05 to 2025-08"
+                },
+                {
+                  "end": 160,
+                  "evidence_id": "87b162f2-df37-58af-a868-d4e51bf6ef66",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.5044447183609009,
+                  "start": 115,
+                  "text": "Provisioned a sandbox with Terraform and AWS."
+                }
+              ],
+              "citations": [],
+              "group": null,
+              "kind": "unknown",
+              "requirement": "You will deploy cloud infrastructure.",
+              "requirement_id": "96bacf94-0e5e-5203-9255-8049574428ba",
+              "reviewed": true,
+              "source_span": "51:88",
+              "state": "candidate"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 10,
+                  "evidence_id": "83a940c3-9193-5b88-b41d-32c966d35a2f",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.2489779144525528,
+                  "start": 7,
+                  "text": "AWS"
+                },
+                {
+                  "end": 28,
+                  "evidence_id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.19532454013824463,
+                  "start": 23,
+                  "text": "Linux"
+                },
+                {
+                  "end": 21,
+                  "evidence_id": "f326384d-ba94-52af-b007-c2add365861e",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.15624792873859406,
+                  "start": 12,
+                  "text": "Terraform"
+                }
+              ],
+              "citations": [],
+              "group": null,
+              "kind": "eligibility",
+              "requirement": "Eligibility: Security clearance",
+              "requirement_id": "8dcfee8f-98e7-5515-b595-eb9f9399890d",
+              "reviewed": true,
+              "source_span": "89:120",
+              "state": "unknown"
+            }
+          ],
+          "company": "Cedar Atlas",
+          "components": {
+            "education": null,
+            "experience": null,
+            "preferred": 1.0,
+            "required": 1.0,
+            "role": 1.0,
+            "semantic": 0.5907605886459351
+          },
+          "config_hash": "e782f452941dc4674de4f93a990a0276cc0844e8e138c3f6e4a3389c34128716",
+          "coverage": 0.75,
+          "description": "Required: AWS\nRequired: Linux\nPreferred: Terraform\nYou will deploy cloud infrastructure.\nEligibility: Security clearance",
+          "draft": [
+            {
+              "id": "83a940c3-9193-5b88-b41d-32c966d35a2f",
+              "priority": 0,
+              "related": [
+                "Required: Linux",
+                "Preferred: Terraform"
+              ],
+              "section": "skills",
+              "spans": [
+                {
+                  "end": 10,
+                  "id": "83a940c3-9193-5b88-b41d-32c966d35a2f",
+                  "locator": "line 2",
+                  "review_state": "reviewed",
+                  "section": "skills",
+                  "start": 7,
+                  "text": "AWS"
+                }
+              ],
+              "supports": [
+                "Required: AWS"
+              ]
+            },
+            {
+              "id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+              "priority": 0,
+              "related": [],
+              "section": "skills",
+              "spans": [
+                {
+                  "end": 28,
+                  "id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+                  "locator": "line 2",
+                  "review_state": "reviewed",
+                  "section": "skills",
+                  "start": 23,
+                  "text": "Linux"
+                }
+              ],
+              "supports": [
+                "Required: Linux"
+              ]
+            },
+            {
+              "id": "f326384d-ba94-52af-b007-c2add365861e",
+              "priority": 2,
+              "related": [
+                "Required: AWS"
+              ],
+              "section": "skills",
+              "spans": [
+                {
+                  "end": 21,
+                  "id": "f326384d-ba94-52af-b007-c2add365861e",
+                  "locator": "line 2",
+                  "review_state": "reviewed",
+                  "section": "skills",
+                  "start": 12,
+                  "text": "Terraform"
+                }
+              ],
+              "supports": [
+                "Preferred: Terraform"
+              ]
+            },
+            {
+              "id": "ea8e6a26-b9e9-5004-a34d-141ebbc3f94a",
+              "priority": 1,
+              "related": [
+                "You will deploy cloud infrastructure.",
+                "Required: AWS",
+                "Preferred: Terraform"
+              ],
+              "section": "experience",
+              "spans": [
+                {
+                  "end": 114,
+                  "id": "ea8e6a26-b9e9-5004-a34d-141ebbc3f94a",
+                  "locator": "line 4",
+                  "review_state": "reviewed",
+                  "section": "experience",
+                  "start": 46,
+                  "text": "Cloud infrastructure intern at Fictional Orchard, 2025-05 to 2025-08"
+                },
+                {
+                  "end": 160,
+                  "id": "87b162f2-df37-58af-a868-d4e51bf6ef66",
+                  "locator": "line 5",
+                  "review_state": "reviewed",
+                  "section": "experience",
+                  "start": 115,
+                  "text": "Provisioned a sandbox with Terraform and AWS."
+                }
+              ],
+              "supports": []
+            }
+          ],
+          "eligibility": "unknown",
+          "fixture_hash": "1c3d51acb5c60f131b0561155f7d243f353986ed42aef9ca41fda97abc4ab24d",
+          "historical": false,
+          "history": [
+            {
+              "date": "2026-12-02",
+              "status": "Saved"
+            }
+          ],
+          "id": "df69c1ad-7358-547f-b1ed-6192a784d89e",
+          "partial": false,
+          "reference_date": "2026-12",
+          "revision_id": "264d558e-1049-51ad-9976-561cb8b6ab70",
+          "role_citations": [
+            {
+              "end": 114,
+              "evidence_id": "ea8e6a26-b9e9-5004-a34d-141ebbc3f94a",
+              "locator": "line 4",
+              "reviewed": true,
+              "start": 46,
+              "text": "Cloud infrastructure intern at Fictional Orchard, 2025-05 to 2025-08"
+            }
+          ],
+          "score": 86.35868628819783,
+          "scoring_profile": "hybrid-v2",
+          "title": "Cloud associate",
+          "version_id": "0fccad0e-0b89-5cdb-b0c6-53ca230befd9",
+          "warnings": [
+            "Reviewed categories are user classifications, not independent credential verification.",
+            "Review unresolved requirements."
+          ]
+        },
+        {
+          "assessments": [
+            {
+              "candidates": [
+                {
+                  "end": 28,
+                  "evidence_id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.5630886554718018,
+                  "start": 23,
+                  "text": "Linux"
+                },
+                {
+                  "end": 34,
+                  "evidence_id": "de1e6138-dc0a-5060-bce0-b55774b97388",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.19971442222595215,
+                  "start": 30,
+                  "text": "Bash"
+                },
+                {
+                  "end": 10,
+                  "evidence_id": "83a940c3-9193-5b88-b41d-32c966d35a2f",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.1812952756881714,
+                  "start": 7,
+                  "text": "AWS"
+                }
+              ],
+              "citations": [
+                {
+                  "end": 28,
+                  "evidence_id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "start": 23,
+                  "text": "Linux"
+                }
+              ],
+              "group": "linux",
+              "kind": "required",
+              "requirement": "Required: Linux",
+              "requirement_id": "2daf6b08-2737-5a05-b1cf-19ad3f33da30",
+              "reviewed": true,
+              "source_span": "0:15",
+              "state": "supported"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 21,
+                  "evidence_id": "f326384d-ba94-52af-b007-c2add365861e",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.7689952850341797,
+                  "start": 12,
+                  "text": "Terraform"
+                },
+                {
+                  "end": 160,
+                  "evidence_id": "87b162f2-df37-58af-a868-d4e51bf6ef66",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.6517061591148376,
+                  "start": 115,
+                  "text": "Provisioned a sandbox with Terraform and AWS."
+                },
+                {
+                  "end": 10,
+                  "evidence_id": "83a940c3-9193-5b88-b41d-32c966d35a2f",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.42039260268211365,
+                  "start": 7,
+                  "text": "AWS"
+                }
+              ],
+              "citations": [
+                {
+                  "end": 21,
+                  "evidence_id": "f326384d-ba94-52af-b007-c2add365861e",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "start": 12,
+                  "text": "Terraform"
+                }
+              ],
+              "group": "terraform",
+              "kind": "required",
+              "requirement": "Required: Terraform",
+              "requirement_id": "64c88311-869b-5f5b-82fc-2402cb07a949",
+              "reviewed": true,
+              "source_span": "16:35",
+              "state": "supported"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 28,
+                  "evidence_id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.3239651918411255,
+                  "start": 23,
+                  "text": "Linux"
+                },
+                {
+                  "end": 34,
+                  "evidence_id": "de1e6138-dc0a-5060-bce0-b55774b97388",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.27690625190734863,
+                  "start": 30,
+                  "text": "Bash"
+                },
+                {
+                  "end": 21,
+                  "evidence_id": "f326384d-ba94-52af-b007-c2add365861e",
+                  "locator": "line 2",
+                  "reviewed": true,
+                  "similarity": 0.21273469924926758,
+                  "start": 12,
+                  "text": "Terraform"
+                }
+              ],
+              "citations": [],
+              "group": "python",
+              "kind": "preferred",
+              "requirement": "Preferred: Python",
+              "requirement_id": "a7153a48-03d3-5a03-ac0a-3041b6430d35",
+              "reviewed": true,
+              "source_span": "36:53",
+              "state": "missing"
+            },
+            {
+              "candidates": [
+                {
+                  "end": 114,
+                  "evidence_id": "ea8e6a26-b9e9-5004-a34d-141ebbc3f94a",
+                  "locator": "line 4",
+                  "reviewed": true,
+                  "similarity": 0.18912950158119202,
+                  "start": 46,
+                  "text": "Cloud infrastructure intern at Fictional Orchard, 2025-05 to 2025-08"
+                },
+                {
+                  "end": 160,
+                  "evidence_id": "87b162f2-df37-58af-a868-d4e51bf6ef66",
+                  "locator": "line 5",
+                  "reviewed": true,
+                  "similarity": 0.048139121383428574,
+                  "start": 115,
+                  "text": "Provisioned a sandbox with Terraform and AWS."
+                }
+              ],
+              "citations": [],
+              "group": null,
+              "kind": "unknown",
+              "requirement": "You will monitor service health.",
+              "requirement_id": "4c93e4ae-9458-542e-a42e-16bb1820dbd1",
+              "reviewed": true,
+              "source_span": "54:86",
+              "state": "candidate"
+            }
+          ],
+          "company": "Comet Workshop",
+          "components": {
+            "education": null,
+            "experience": null,
+            "preferred": 0.0,
+            "required": 1.0,
+            "role": 0.0,
+            "semantic": 0.18912950158119202
+          },
+          "config_hash": "e782f452941dc4674de4f93a990a0276cc0844e8e138c3f6e4a3389c34128716",
+          "coverage": 0.75,
+          "description": "Required: Linux\nRequired: Terraform\nPreferred: Python\nYou will monitor service health.",
+          "draft": [
+            {
+              "id": "f326384d-ba94-52af-b007-c2add365861e",
+              "priority": 0,
+              "related": [
+                "Preferred: Python"
+              ],
+              "section": "skills",
+              "spans": [
+                {
+                  "end": 21,
+                  "id": "f326384d-ba94-52af-b007-c2add365861e",
+                  "locator": "line 2",
+                  "review_state": "reviewed",
+                  "section": "skills",
+                  "start": 12,
+                  "text": "Terraform"
+                }
+              ],
+              "supports": [
+                "Required: Terraform"
+              ]
+            },
+            {
+              "id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+              "priority": 0,
+              "related": [
+                "Preferred: Python"
+              ],
+              "section": "skills",
+              "spans": [
+                {
+                  "end": 28,
+                  "id": "ef324843-782a-5dcc-8922-e6a6b1255437",
+                  "locator": "line 2",
+                  "review_state": "reviewed",
+                  "section": "skills",
+                  "start": 23,
+                  "text": "Linux"
+                }
+              ],
+              "supports": [
+                "Required: Linux"
+              ]
+            },
+            {
+              "id": "ea8e6a26-b9e9-5004-a34d-141ebbc3f94a",
+              "priority": 1,
+              "related": [
+                "You will monitor service health.",
+                "Required: Terraform"
+              ],
+              "section": "experience",
+              "spans": [
+                {
+                  "end": 114,
+                  "id": "ea8e6a26-b9e9-5004-a34d-141ebbc3f94a",
+                  "locator": "line 4",
+                  "review_state": "reviewed",
+                  "section": "experience",
+                  "start": 46,
+                  "text": "Cloud infrastructure intern at Fictional Orchard, 2025-05 to 2025-08"
+                },
+                {
+                  "end": 160,
+                  "id": "87b162f2-df37-58af-a868-d4e51bf6ef66",
+                  "locator": "line 5",
+                  "review_state": "reviewed",
+                  "section": "experience",
+                  "start": 115,
+                  "text": "Provisioned a sandbox with Terraform and AWS."
+                }
+              ],
+              "supports": []
+            }
+          ],
+          "eligibility": "not applicable",
+          "fixture_hash": "4410d90e6d1ccd098806ed8200f41d0dea8fb7fc942bf830805311c5959efbfa",
+          "historical": false,
+          "history": [
+            {
+              "date": "2026-12-02",
+              "status": "Saved"
+            },
+            {
+              "date": "2026-12-07",
+              "status": "Applied"
+            }
+          ],
+          "id": "268a70cf-6557-5479-9a26-9d62ee950298",
+          "partial": false,
+          "reference_date": "2026-12",
+          "revision_id": "90be5e53-741e-590a-b521-07997d67d6d6",
+          "role_citations": [],
+          "score": 52.970983386039734,
+          "scoring_profile": "hybrid-v2",
+          "title": "Reliability intern",
+          "version_id": "0fccad0e-0b89-5cdb-b0c6-53ca230befd9",
+          "warnings": [
+            "Reviewed categories are user classifications, not independent credential verification."
+          ]
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "scoring_profile": "hybrid-v2",
+  "source_revision": "d0a8bddb598fa5534c31aa23a80518b2e4b4b64d",
+  "template": "blocks-v1",
+  "weights": {
+    "education": 5,
+    "experience": 20,
+    "preferred": 10,
+    "required": 35,
+    "role": 5,
+    "semantic": 25
+  }
+}

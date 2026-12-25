@@ -1,3 +1,4 @@
+import { usePages } from "./usePages";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Copy, Save, Trash2 } from "lucide-react";
 import { read, patch, remove } from "./private";
@@ -16,6 +17,7 @@ type Span = {
 };
 type Block = { id: string; section: string; spans: Span[] };
 type Match = {
+  job_id: string;
   id: string;
   title: string;
   historical: boolean;
@@ -45,6 +47,7 @@ type Summary = {
   status: string;
 };
 type Draft = Summary & {
+  match_id: string;
   historical: boolean;
   blocks: Block[];
   edits: Record<string, string>;
@@ -85,28 +88,23 @@ function Citation({ block }: { block: Block }) {
   );
 }
 
-async function list<T>(path: string) {
-  const rows: T[] = [];
-  let cursor: number | null = 0;
-  while (cursor !== null) {
-    const page: { items: T[]; next_cursor: number | null } = await read(
-      path + (path.includes("?") ? "&" : "?") + "limit=100&cursor=" + cursor,
-    );
-    rows.push(...page.items);
-    cursor = page.next_cursor;
-  }
-  return rows;
-}
-
-export function Studio() {
-  const [matches, setMatches] = useState<Match[]>([]);
+export function Studio({
+  target,
+  draftId,
+}: {
+  target?: string;
+  draftId?: string;
+}) {
+  const reports = usePages<Match>();
+  const matches = reports.items;
   const [match, setMatch] = useState<Match>();
   const [context, setContext] = useState<Context>();
   const [settings, setSettings] = useState<Settings>();
   const [provider, setProvider] = useState<Mode>("template");
   const [approved, setApproved] = useState<string[]>([]);
   const [preview, setPreview] = useState<Preview>();
-  const [saved, setSaved] = useState<Summary[]>([]);
+  const drafts = usePages<Summary>();
+  const saved = drafts.items;
   const [draft, setDraft] = useState<Draft>();
   const [busy, setBusy] = useState(true);
   const [message, setMessage] = useState("");
@@ -135,7 +133,7 @@ export function Studio() {
     setDirty(false);
   }
   async function refresh(id: string) {
-    setSaved(await list<Summary>("drafts?match_id=" + id));
+    await drafts.load("drafts?match_id=" + id);
   }
   async function choose(m?: Match) {
     setMatch(m);
@@ -143,7 +141,7 @@ export function Studio() {
     setContext(undefined);
     setApproved([]);
     setPreview(undefined);
-    setSaved([]);
+    drafts.clear();
     open();
     if (m) {
       const next = await read<Context>("matches/" + m.id + "/studio");
@@ -155,9 +153,19 @@ export function Studio() {
     void run(async () => {
       const options = await read<Settings>("settings");
       setSettings(options);
-      const rows = await list<Match>("matches");
-      setMatches(rows);
-      await choose(rows.find((m) => !m.historical) ?? rows[0]);
+      const rows = await reports.load("matches");
+      const selected = target
+        ? (rows.find((m) => m.id === target) ??
+          (await read<Match>("matches/" + target)))
+        : (rows.find((m) => !m.historical) ?? rows[0]);
+      if (selected) reports.pin(selected);
+      await choose(selected);
+      if (draftId) {
+        const item = await read<Draft>("drafts/" + draftId);
+        if (item.match_id !== selected?.id)
+          throw Error("This draft belongs to another match.");
+        open(item);
+      }
       if (options.provider === "ollama" && options.modes.ollama.available)
         setProvider("ollama");
     });
@@ -257,6 +265,23 @@ export function Studio() {
               </select>
             </label>
           )}
+          {reports.more && (
+            <button
+              onClick={() =>
+                run(async () => {
+                  await reports.load("matches", true);
+                })
+              }
+            >
+              Load more matches
+            </button>
+          )}
+          {match && (
+            <div className="actions related">
+              <a href={"#matches/" + match.id}>View match</a>
+              <a href={"#tracker/" + match.job_id}>Track application</a>
+            </div>
+          )}
           {context && (
             <>
               <small>
@@ -313,6 +338,17 @@ export function Studio() {
                 {new Date(d.updated_at).toLocaleString()}
               </button>
             ))}
+            {drafts.more && match && (
+              <button
+                onClick={() =>
+                  run(async () => {
+                    await drafts.load("drafts?match_id=" + match.id, true);
+                  })
+                }
+              >
+                Load more drafts
+              </button>
+            )}
           </section>
         )}
         {context && editable && (

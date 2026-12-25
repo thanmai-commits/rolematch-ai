@@ -8,7 +8,6 @@ import {
   PenLine,
   Columns3,
   Settings,
-  ArrowUpRight,
   ShieldCheck,
   RefreshCw,
   Server,
@@ -19,38 +18,43 @@ import {
 import type { Profile, Connection } from "./profile";
 
 const pages = [
-  ["dashboard", "Dashboard", LayoutGrid, "Your job search workspace"],
+  [
+    "dashboard",
+    "Dashboard",
+    LayoutGrid,
+    "Compare roles and decide where to spend your time.",
+  ],
   [
     "resumes",
     "Resume Library",
     Files,
-    "This demo cannot upload or access private resumes.",
+    "Check each excerpt against the source before matching.",
   ],
   [
     "jobs",
     "Job Inbox",
     Inbox,
-    "This demo cannot import or access private job listings.",
+    "Review the skills and qualifications each role asks for.",
   ],
   [
     "matches",
     "Match Details",
     ScanSearch,
-    "Live matching is available in the local app only.",
+    "Trace each result to the evidence behind it.",
   ],
   [
     "studio",
     "Resume Studio",
     PenLine,
-    "Open the local app to select evidence and save drafts.",
+    "Choose supported claims for a tailored draft.",
   ],
   [
     "tracker",
     "Application Tracker",
     Columns3,
-    "Track applications and status changes in Phase 5.",
+    "Follow each application from shortlist to outcome.",
   ],
-  ["settings", "Settings", Settings, "Local configuration"],
+  ["settings", "Settings", Settings, "Review privacy and workspace settings."],
 ] as const;
 
 function StatusPanel({ profile }: { profile: Profile }) {
@@ -66,13 +70,6 @@ function StatusPanel({ profile }: { profile: Profile }) {
       active = false;
     };
   }, [attempt, profile]);
-  if (profile.mode === "demo")
-    return (
-      <section className="panel">
-        Synthetic demo · Precomputed results are planned for Phase 8. Private
-        services are disabled.
-      </section>
-    );
   return (
     <>
       <div className="flex items-center justify-between">
@@ -127,10 +124,25 @@ export function App({ profile }: { profile: Profile }) {
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
-  const [id, title, Icon, description] =
-    pages.find(([key]) => hash === "#" + key) ?? pages[0];
+  const [id, title, , description] =
+    pages.find(([key]) => hash.split("/")[0] === "#" + key) ?? pages[0];
   const home = id === "dashboard",
     local = profile.mode === "local";
+  useEffect(() => {
+    document.title = title + " · RoleMatch AI";
+    document.querySelector("h1")?.focus({ preventScroll: true });
+    function revealPage() {
+      const current = document.querySelector<HTMLElement>("nav [aria-current]");
+      const nav = current?.parentElement;
+      if (nav && nav.scrollWidth > nav.clientWidth)
+        nav.scrollLeft =
+          current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
+    }
+    revealPage();
+    window.addEventListener("resize", revealPage);
+    if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+    return () => window.removeEventListener("resize", revealPage);
+  }, [hash, title]);
   return (
     <div className="shell">
       <aside>
@@ -162,89 +174,16 @@ export function App({ profile }: { profile: Profile }) {
           {title}
           <b>
             <Monitor size={16} />
-            {local ? "Local mode" : "Synthetic demo"}
+            {local ? "Local mode" : "Synthetic demo — Precomputed results"}
           </b>
         </header>
         <main>
-          <h1>{title}</h1>
-          {home ? (
-            <>
-              <section className="hero">
-                <div>
-                  <span className="tag">PHASE 04</span>
-                  <h2>{local ? "Your local workspace" : "Synthetic demo"}</h2>
-                  <p>
-                    {local
-                      ? "Upload a resume or save a job description to review the extracted evidence."
-                      : "This preview is isolated from the local app. Sample results are not available yet."}
-                  </p>
-                </div>
-                <svg viewBox="0 0 240 160" width="240" aria-hidden="true">
-                  <circle cx="121" cy="80" r="77" fill="#c2e9de" />
-                  <g transform="translate(52 20) rotate(-12 48 58)">
-                    <rect width="90" height="116" rx="10" fill="#22837b" />
-                    <path
-                      d="M16 25h42M16 40h58M16 55h58"
-                      stroke="#99d7c5"
-                      strokeWidth="5"
-                    />
-                  </g>
-                  <g transform="translate(94 15) rotate(9 48 60)">
-                    <rect
-                      width="98"
-                      height="125"
-                      rx="10"
-                      fill="white"
-                      stroke="#205651"
-                      strokeWidth="2"
-                    />
-                    <circle cx="25" cy="28" r="11" fill="#eba545" />
-                    <path
-                      d="M44 24h34M44 33h21M16 54h65M16 67h45M16 80h60M16 93h50"
-                      stroke="#8cb4ad"
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                    />
-                  </g>
-                  <circle cx="180" cy="116" r="24" fill="#143e40" />
-                  <path
-                    d="M169 116l8 8 14-16"
-                    fill="none"
-                    stroke="white"
-                    strokeWidth="4"
-                  />
-                </svg>
-              </section>
-              <h2>Workspace</h2>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {pages.slice(1, 3).map(([key, name, Symbol]) => (
-                  <a key={key} className="card" href={"#" + key}>
-                    <Symbol />
-                    <strong>{name}</strong>
-                    <ArrowUpRight size={18} />
-                  </a>
-                ))}
-              </div>
-            </>
-          ) : profile.mode === "local" &&
-            ["resumes", "jobs", "settings", "matches", "studio"].includes(
-              id,
-            ) ? (
-            <profile.Workspace key={id} view={id} />
-          ) : id !== "settings" ? (
-            <section className="panel p-8">
-              <Icon className="mb-4" />
-              <h2>
-                {!local && ["resumes", "jobs", "studio"].includes(id)
-                  ? "Available in the local app only"
-                  : "Coming soon"}
-              </h2>
-              <p>{description}</p>
-            </section>
-          ) : (
-            <p className="mb-6">External AI providers are disabled.</p>
+          <h1 tabIndex={-1}>{title}</h1>
+          <p className="subtitle">{description}</p>
+          <profile.Workspace key={hash} view={id} />
+          {local && (home || id === "settings") && (
+            <StatusPanel profile={profile} />
           )}
-          {(home || id === "settings") && <StatusPanel profile={profile} />}
         </main>
       </div>
     </div>

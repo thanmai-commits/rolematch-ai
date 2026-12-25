@@ -11,19 +11,28 @@ afterEach(() => vi.unstubAllGlobals());
 it("renders the workspace, checks both endpoints and shows readiness", async () => {
   const root = createRoot(el);
   const fetcher = vi.fn(async (url: string) =>
-    Response.json({
-      status: url.endsWith("ready") ? "ready" : "ok",
-      version: "0.1.0",
-    }),
+    url.endsWith("dashboard")
+      ? Response.json({ counts: {}, recent: [] })
+      : url.endsWith("versions")
+        ? Response.json({ items: [], next_cursor: null })
+        : Response.json({
+            status: url.endsWith("ready") ? "ready" : "ok",
+            version: "0.1.0",
+          }),
   );
   vi.stubGlobal("fetch", fetcher);
   await act(async () => root.render(<App profile={profile} />));
   expect(el.querySelectorAll("nav a")).toHaveLength(7);
   expect(el.textContent).toContain("Connected");
-  expect(fetcher.mock.calls.map(([url]) => url)).toEqual([
-    "/api/v1/health",
-    "/api/v1/ready",
-  ]);
+  expect(fetcher.mock.calls.map(([url]) => url)).toEqual(
+    expect.arrayContaining([
+      "/api/v1/health",
+      "/api/v1/ready",
+      "/api/v1/dashboard",
+      "/api/v1/versions",
+    ]),
+  );
+  expect(el.textContent).toContain("Start with your resume");
   await act(() => root.unmount());
 });
 it("shows loading then reports failure", async () => {
@@ -47,6 +56,7 @@ it("isolates demo", async () => {
 });
 
 it("keeps session tokens out of URLs and does not replay failed writes", async () => {
+  vi.resetModules();
   const { read } = await import("./private");
   const fetcher = vi
     .fn()

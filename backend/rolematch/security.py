@@ -89,7 +89,7 @@ async def guard(request, call_next):
         request.method in {"POST", "PATCH"}
         and (
             request.scope["path"].endswith(
-                ("/drafts", "/preview", "/consent", "/settings")
+                ("/drafts", "/preview", "/consent", "/settings", "/events")
             )
             or request.scope["path"].startswith("/api/v1/drafts/")
         )

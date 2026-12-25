@@ -1,2 +1,3 @@
 import type { Profile } from "./profile";
-export const profile: Profile = { mode: "demo" };
+import { Showcase } from "./Showcase";
+export const profile: Profile = { mode: "demo", Workspace: Showcase };

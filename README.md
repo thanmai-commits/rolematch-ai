@@ -1,10 +1,10 @@
 # RoleMatch AI
 
-A local workspace for comparing technical jobs with evidence from a resume. Phase 4 adds offline Resume Studio to local matching. Select reviewed passages, inspect citations, save drafts and keep personal edits separate. No generative model or paid account is needed. Application tracking remains future work.
+A local workspace for comparing technical jobs with evidence from a resume. Compare roles for a specific resume, inspect citations and missing skills, prepare an evidence-backed draft and track manual applications. No paid account or generative model is required. Start with the [student walkthrough](docs/WORKFLOW.md).
 
 ## Public demo and private use
 
-**No public demo URL has been verified yet.** The [Phase 8 release checklist](docs/RELEASE_ACCEPTANCE.md) requires a public HTTPS showcase anyone can explore without installing software. Recruiters and students will be able to compare fictional examples and trace scores and draft choices back to their sources. The current demo build is an isolated shell.
+**No public demo URL has been verified yet.** The [Phase 8 release checklist](docs/RELEASE_ACCEPTANCE.md) requires a public HTTPS showcase anyone can explore without installing software. Recruiters and students will be able to compare fictional examples and trace scores and draft choices back to their sources. The local static preview includes two fictional resumes, three roles and six precomputed matches across all seven views. AWS Amplify Gen 3 Basic remains conditional on eligibility, cost controls and separate publication approval. The website must work with the owner’s Mac offline.
 
 To work with your own resume, run the private application on your own computer. Keep the servers on loopback. Share the source and setup instructions with friends, and keep documents, exports and databases private.
 
@@ -105,7 +105,21 @@ Ordinary unit tests skip the real-model check. With the approved snapshot alread
 (cd frontend && ROLEMATCH_REAL_MODEL=1 npm run test:e2e)
 ```
 
-The local production build in frontend/dist expects a same-origin /api/v1 proxy. The separate frontend/dist-demo build uses a static adapter and has no live API or examples yet. Build it with npm run build:demo in frontend. Neither build publishes anything.
+The local production build in frontend/dist expects a same-origin /api/v1 proxy. The separate frontend/dist-demo build reads only the bundled fictional examples. Preview locally with the commands below. Neither build publishes anything.
+
+## Track and compare
+
+Choose a comparison version on Dashboard. Start with Current ranking, then check Partial results and Needs matching. Open a job to review it, shortlist it or open Studio from a result. After applying yourself, use Track application to record Applied and the version you submitted. Record later changes in Application Tracker. Use Settings to export or delete data. See [how counts work](docs/PRODUCT_SPEC.md#phase-5-workspace).
+
+## Static preview
+
+Run from the repository root. This needs only the installed frontend dependencies.
+
+```sh
+(cd frontend && npm run build:demo && node_modules/.bin/vite preview --mode demo --host 127.0.0.1 --strictPort)
+```
+
+Open [the read-only showcase](http://127.0.0.1:4173). Only the private app uses port 5173. Reproduce the [fictional snapshot](backend/showcase.py) with `(cd backend && .venv/bin/python showcase.py)` using the verified weights. This explicitly rewrites frontend/src/showcase.json. Use the opt-in test suite instead for a read-only comparison.
 
 ## Project guide
 

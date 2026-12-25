@@ -57,6 +57,7 @@ class Assessment(BaseModel):
 class Summary(Pair):
     scoring_profile: Literal["hybrid-v1", "hybrid-v2"]
     id: UUID
+    job_id: UUID
     title: str
     historical: bool
     score: float | None
@@ -116,7 +117,10 @@ def historical(c, pair):
 
 def load(c, key):
     payload = one(c, select(report).where(report.c.run_id == key)).payload
-    pair = Match(**payload, id=key, historical=False)
+    owner = c.scalar(
+        select(revision.c.job_id).where(revision.c.id == UUID(payload["revision_id"]))
+    )
+    pair = Match(**payload, id=key, job_id=owner, historical=False)
     stale = (
         pair.scoring_profile != scoring.PROFILE
         or historical(c, pair)

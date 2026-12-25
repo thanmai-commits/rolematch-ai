@@ -1,144 +1,22 @@
 import { useEffect, useState } from "react";
 import { read, type Page, type Detail } from "./private";
 
-type Citation = {
-  reviewed?: boolean | null;
-  text: string;
-  locator: string;
-  start: number;
-  end: number;
-  similarity?: number | null;
-};
-type Summary = {
-  id: string;
-  title: string;
-  score: number | null;
-  partial: boolean;
-  historical: boolean;
-  scoring_profile?: string;
-  reference_date?: string;
-  coverage: number;
-  eligibility: string;
-};
-type Result = Summary & {
-  warnings: string[];
-  components: Record<string, number | null>;
-  role_citations: Citation[];
-  assessments: {
-    kind: string;
-    requirement: string;
-    group?: string;
-    state: string;
-    source_span: string;
-    citations: Citation[];
-    candidates: Citation[];
-    reviewed?: boolean;
-  }[];
-};
-const score = (s: number | null) =>
-  s === null ? "Unscored" : s.toFixed(1) + " / 100";
-function Quotes({ items }: { items: Citation[] }) {
-  return (
-    <>
-      {items.map((c, i) => (
-        <blockquote key={i}>
-          <small>
-            {c.locator} · {c.start}–{c.end}
-            {c.reviewed === false
-              ? " · automatically extracted"
-              : c.reviewed
-                ? " · reviewed"
-                : ""}
-            {c.similarity != null && " · cosine " + c.similarity.toFixed(3)}
-          </small>
-          {c.text}
-        </blockquote>
-      ))}
-    </>
-  );
-}
-export function Report({ value: m }: { value: Result }) {
-  return (
-    <article className="panel inspection">
-      <small>
-        {m.historical ? "Historical" : "Current"} ·{" "}
-        {m.partial ? "Partial · excluded from ranking" : "Comparable"}
-      </small>
-      <h2>{m.title}</h2>
-      <small>
-        {m.scoring_profile} · Experience through {m.reference_date}
-      </small>
-      <div className="flex flex-wrap gap-4 items-center">
-        <strong>Relevance · {score(m.score)}</strong>
-        <span>Coverage · {Math.round(m.coverage * 100)}%</span>
-        <strong className={m.eligibility === "conflict" ? "danger" : ""}>
-          Eligibility · {m.eligibility}
-        </strong>
-      </div>
-      <div className="metrics">
-        {Object.entries(m.components).map(([name, value]) => (
-          <div key={name}>
-            <small>{name}</small>
-            <strong>
-              {value === null ? "N/A" : (100 * value).toFixed(1) + "%"}
-            </strong>
-          </div>
-        ))}
-      </div>
-      {m.warnings.map((w) => (
-        <p key={w}>{w}</p>
-      ))}
-      {m.role_citations.length > 0 && (
-        <details>
-          <summary>Role evidence</summary>
-          <Quotes items={m.role_citations} />
-        </details>
-      )}
-      {m.assessments.map((a, i) => (
-        <section key={i} className="batch">
-          <small>
-            {a.kind} · job characters {a.source_span}
-            {a.reviewed === false ? " · unreviewed" : ""}
-          </small>
-          <strong>{a.requirement}</strong>
-          <div>
-            {a.group}{" "}
-            <span className={"pill " + (a.state === "supported" ? "good" : "")}>
-              {a.state}
-            </span>
-          </div>
-          <Quotes items={a.citations} />
-          {a.candidates.length > 0 && (
-            <details>
-              <summary>Related passages · similarity only</summary>
-              <Quotes items={a.candidates} />
-            </details>
-          )}
-        </section>
-      ))}
-    </article>
-  );
-}
-
-async function library(path: string) {
-  const rows: Page["items"] = [];
-  let cursor: number | null = 0;
-  while (cursor !== null) {
-    const page: Page = await read(path + "?limit=100&cursor=" + cursor);
-    rows.push(...page.items);
-    cursor = page.next_cursor;
-  }
-  return rows;
-}
-export function Matches() {
+import { Report, score, type Result, type Summary } from "./Report";
+export { Report } from "./Report";
+import { selection } from "./selection";
+import { usePages } from "./usePages";
+export function Matches({ target, job }: { target?: string; job?: string }) {
   const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
-  const [profiles, setProfiles] = useState<Page["items"]>([]);
-  const [jobs, setJobs] = useState<Page["items"]>([]);
+  const resumes = usePages<Page["items"][number]>();
+  const inbox = usePages<Page["items"][number]>();
+  const profiles = resumes.items;
+  const jobs = inbox.items;
   const [version, setVersion] = useState("");
   const [resume, setResume] = useState<Detail>();
   const [selected, setSelected] = useState<string[]>([]);
   const [reports, setReports] = useState<Result[]>([]);
-  const [saved, setSaved] = useState<Summary[]>([]);
+  const history = usePages<Summary>();
+  const saved = history.items;
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   async function run(fn: () => Promise<void>) {
@@ -154,26 +32,53 @@ export function Matches() {
   }
   async function loadVersion(id: string) {
     setReports([]);
-    setSaved([]);
+    history.clear();
     setVersion(id);
+    if (selection.version !== id) {
+      selection.offset = 0;
+      selection.filters = "";
+    }
+    selection.version = id;
     if (id) {
-      setResume(await read<Detail>("versions/" + id));
+      const detail = await read<Detail>("versions/" + id);
+      setResume(detail);
+      if ("resume_id" in detail)
+        resumes.pin({
+          id: detail.resume_id,
+          label: detail.label,
+          current_id: detail.history[0].id,
+          sequence: detail.history[0].sequence,
+        });
       await refresh(id);
     }
   }
   async function refresh(id: string) {
-    const result = await read<{ items: Summary[] }>(
-      "matches?limit=100&version_id=" + id,
-    );
-    setSaved(result.items);
+    await history.load("matches?version_id=" + id);
   }
   function init() {
     void run(async () => {
-      const rows = await library("resumes");
-      setProfiles(rows);
-      setJobs(await library("jobs"));
-      setSelected([]);
-      await loadVersion(rows[0]?.current_id ?? "");
+      const rows = await resumes.load("resumes");
+      await inbox.load("jobs");
+      if (job) {
+        const detail = await read<Detail>("jobs/" + job);
+        if ("job_id" in detail) {
+          inbox.pin({
+            id: job,
+            label: detail.title,
+            current_id: detail.revision_id,
+            sequence: detail.sequence,
+            company: detail.company,
+          });
+          setSelected([detail.revision_id]);
+        }
+      } else setSelected([]);
+      const report = target
+        ? await read<Result>("matches/" + target)
+        : undefined;
+      await loadVersion(
+        report?.version_id || selection.version || rows[0]?.current_id || "",
+      );
+      if (report) setReports([report]);
     });
   }
   useEffect(init, []);
@@ -233,6 +138,17 @@ export function Matches() {
                   ))}
                 </select>
               </label>
+              {resumes.more && (
+                <button
+                  onClick={() =>
+                    run(async () => {
+                      await resumes.load("resumes", true);
+                    })
+                  }
+                >
+                  Load more resumes
+                </button>
+              )}
               <label>
                 Resume version
                 <select
@@ -288,6 +204,17 @@ export function Matches() {
                   </label>
                 ))}
               </div>
+              {inbox.more && (
+                <button
+                  onClick={() =>
+                    run(async () => {
+                      await inbox.load("jobs", true);
+                    })
+                  }
+                >
+                  Load more jobs
+                </button>
+              )}
               <button
                 className="primary"
                 disabled={!version || !selected.length || !month}
@@ -299,7 +226,15 @@ export function Matches() {
           )}
         </section>
         {reports.map((m) => (
-          <Report key={m.id} value={m} />
+          <div key={m.id}>
+            <div className="actions related">
+              <a href="#dashboard">Compare roles</a>
+              <a href={"#jobs/" + m.job_id}>Review job</a>
+              <a href={"#tracker/" + m.job_id}>Shortlist or track</a>
+              <a href={"#studio/" + m.id}>Open Studio</a>
+            </div>
+            <Report value={m} />
+          </div>
         ))}
         {saved.length > 0 && (
           <section className="panel">
@@ -307,7 +242,13 @@ export function Matches() {
             {["Current ranking", "Partial results", "Historical results"].map(
               (group, index) => {
                 const list = saved.filter(
-                  (m) => (m.historical ? 2 : m.partial ? 1 : 0) === index,
+                  (m) =>
+                    (m.historical ||
+                    m.reference_date !== new Date().toISOString().slice(0, 7)
+                      ? 2
+                      : m.partial
+                        ? 1
+                        : 0) === index,
                 );
                 return list.length ? (
                   <div key={group}>
@@ -330,6 +271,17 @@ export function Matches() {
                   </div>
                 ) : null;
               },
+            )}
+            {history.more && (
+              <button
+                onClick={() =>
+                  run(async () => {
+                    await history.load("matches?version_id=" + version, true);
+                  })
+                }
+              >
+                Load more reports
+              </button>
             )}
           </section>
         )}

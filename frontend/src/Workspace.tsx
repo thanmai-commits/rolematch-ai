@@ -1,4 +1,7 @@
 import { Studio } from "./Studio";
+import { Dashboard } from "./Dashboard";
+import { Tracker } from "./Tracker";
+import { selection } from "./selection";
 import { Matches } from "./Matches";
 import { useState, useEffect, type FormEvent } from "react";
 import {
@@ -52,6 +55,24 @@ function Review({
   return (
     <section className="panel block">
       <h2>{resume ? item.label : item.title}</h2>
+      <div className="actions related">
+        {resume ? (
+          <>
+            <a href="#jobs">Import jobs</a>
+            <a
+              href="#matches"
+              onClick={() => (selection.version = item.version_id)}
+            >
+              Match this version
+            </a>
+          </>
+        ) : (
+          <>
+            <a href={"#matches/job/" + item.job_id}>Match latest revision</a>
+            <a href={"#tracker/" + item.job_id}>Shortlist or track</a>
+          </>
+        )}
+      </div>
       {!resume && (
         <p>
           {[item.company, item.location, item.external_id, item.source_url]
@@ -156,10 +177,19 @@ function Review({
 }
 
 export function Workspace({ view }: { view: string }) {
-  if (view === "studio") return <Studio />;
-  return view === "matches" ? <Matches /> : <Library view={view} />;
+  const [first, second] = location.hash
+    .split("/")
+    .slice(1)
+    .map((x) =>
+      /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(x) ? x : undefined,
+    );
+  if (view === "dashboard") return <Dashboard />;
+  if (view === "tracker") return <Tracker job={first} />;
+  if (view === "studio") return <Studio target={first} draftId={second} />;
+  if (view === "matches") return <Matches target={first} job={second} />;
+  return <Library view={view} target={first} />;
 }
-function Library({ view }: { view: string }) {
+function Library({ view, target }: { view: string; target?: string }) {
   const [page, setPage] = useState<Page>();
   const [offset, setOffset] = useState(0);
   const [item, setItem] = useState<Detail>();
@@ -186,7 +216,14 @@ function Library({ view }: { view: string }) {
     setOffset(cursor);
   }
   useEffect(() => {
-    if (view !== "settings") void run("Loading…", () => load());
+    if (view !== "settings")
+      void run("Loading…", async () => {
+        await load();
+        if (target)
+          setItem(
+            await read<Detail>((resumes ? "versions/" : "jobs/") + target),
+          );
+      });
   }, [view]);
   function open(path: string) {
     void run("Loading…", async () => setItem(await read<Detail>(path)));
@@ -197,6 +234,10 @@ function Library({ view }: { view: string }) {
       async () => {
         const data = await read<Detail>(path, body);
         setItem(data);
+        if ("version_id" in data) {
+          selection.version = data.version_id;
+          selection.offset = 0;
+        }
         await load();
         setMessage("Saved locally.");
       },
@@ -215,6 +256,9 @@ function Library({ view }: { view: string }) {
       return;
     void run("Deleting…", async () => {
       await remove(path);
+      selection.version = "";
+      selection.filters = "";
+      selection.offset = 0;
       setItem(undefined);
       setResults([]);
       if (path !== "data") await load();
@@ -293,6 +337,15 @@ function Library({ view }: { view: string }) {
           </section>
         ) : (
           <>
+            {item && (
+              <Review
+                key={"version_id" in item ? item.version_id : item.revision_id}
+                item={item}
+                open={open}
+                save={save}
+                erase={erase}
+              />
+            )}
             {resumes ? (
               <form className="panel block" onSubmit={submit}>
                 <h2>Add a resume</h2>
@@ -432,15 +485,6 @@ function Library({ view }: { view: string }) {
                 )}
               </div>
             </section>
-            {item && (
-              <Review
-                key={"version_id" in item ? item.version_id : item.revision_id}
-                item={item}
-                open={open}
-                save={save}
-                erase={erase}
-              />
-            )}
           </>
         )}
       </fieldset>

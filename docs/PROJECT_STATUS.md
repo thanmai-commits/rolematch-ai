@@ -1,16 +1,14 @@
-# Phase 4 · local drafting complete
+# Phase 5 · local workspace complete
 
-**Phase 5 entry decision · 2026-12-24.** Phase 4 passed locally. At review, local main and cached origin/main both pointed to a4bc48e. The Phase 4 changes still awaited owner review and a separate approved commit and push. Stop at this checkpoint before any Phase 5 implementation. See the [checkpoint evidence](BUILD_LOG.md#2026-12-24--phase-5-entry-check).
+**2026-12-24 · Phase 5 checkpoint approved.** Phase 4 passed and was committed and pushed with approval. Local HEAD and GitHub main were verified at [d0a8bdd](https://github.com/thanmai-commits/rolematch-ai/commit/d0a8bddb598fa5534c31aa23a80518b2e4b4b64d). The owner approved committing and pushing Phase 5 to main. Await the Phase 6 master prompt. No deployment is authorized.
 
-The local gate passed with real MiniLM, deterministic templates and mocked generative providers. See [setup](../README.md), [generation evaluation](GENERATION_EVALUATION.md) and [execution log](BUILD_LOG.md). Head fa964b0605cb extends 17173c4e34f6. Only isolated test databases were migrated. Back up persistent data before intentional migration.
+The seven sections now support a private workflow from evidence review through manual application tracking. Try the [student walkthrough](WORKFLOW.md), read the [handover](PHASE_5.md) and see [test evidence](BUILD_LOG.md). The opt-in suite passed 126 backend, six frontend and seven Chrome tests. No change to dependencies, migrations or frozen evaluation. Alembic head remains fa964b0605cb. No personal database migration or provider activation.
 
-Use current hybrid-v2 reports, reviewed job classifications and individually approved reviewed blocks. Old v1 reports are historical. The original evaluation reproduced byte-for-byte. Human label review and broad ranking validation are outstanding. No Ollama installation, generative model download, real provider inference, personal database migration, cloud change or deployment. Combined Ollama and MiniLM memory remains unmeasured. Gemini is mock-only. Phase 5 needs separate authorization.
+The fictional showcase works locally. There is no verified public URL. The [Phase 8 release](RELEASE_ACCEPTANCE.md) requires a public HTTPS demo accessible from a resume with the owner’s Mac offline. AWS Amplify Gen 3 Basic remains conditional on eligibility, verified cost controls and explicit approval. Browser-native processing of visitors’ own resumes remains a [later proposal](PRODUCT_SPEC.md#post-release-proposal).
 
-## Phase 4 verification · 2026-12-24
+## Historical Phase 4 verification · 2026-12-24
 
-The local implementation passed revalidation with 118 backend, six frontend and five Chrome tests. Two new regression cases cover partial support for a compound job requirement in Resume Studio. A separate offline check verified that excluding a previewed item, editing the draft, reopening it in a fresh application instance and deleting it left both source versions unchanged. Phase 5 has not started.
-
-The [Phase 8 public HTTPS showcase](RELEASE_ACCEPTANCE.md) is required for release. The current static shell has no interactive examples or verified public URL. Publication and infrastructure remain unauthorized. Browser-native analysis of personal resumes is a [post-release proposal](PRODUCT_SPEC.md#post-release-proposal).
+The local gate passed with 118 backend, six frontend and five Chrome checks. Compound requirement citations were corrected. An offline check verified exclusion before approval, user edits, persistence in a fresh application and original immutability. See [generation evaluation](GENERATION_EVALUATION.md). Ollama and Gemini were tested with mocks. Human label review, combined model memory measurement and broad ranking validation remain outstanding.
 
 ## Historical Phase 3 gate
 

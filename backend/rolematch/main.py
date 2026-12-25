@@ -7,7 +7,16 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.exceptions import HTTPException
 
-from . import documents, drafts, ingestion, matches, sessions, vectors
+from . import (
+    documents,
+    drafts,
+    ingestion,
+    matches,
+    sessions,
+    tracker,
+    vectors,
+    workspace,
+)
 from .api import router
 from .config import Settings
 from .db import database
@@ -81,6 +90,8 @@ def create_app(settings: Settings | None = None):
             "Local encoder unavailable. Run the model setup command and retry.",
         )
 
+    app.include_router(tracker.router)
+    app.include_router(workspace.router)
     app.include_router(drafts.router)
     app.include_router(matches.router)
     app.include_router(ingestion.router)

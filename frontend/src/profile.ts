@@ -1,6 +1,6 @@
 export type Connection = { api: boolean; ready: boolean; version?: string };
 export type Profile =
-  | { mode: "demo" }
+  | { mode: "demo"; Workspace: import("react").ComponentType<{ view: string }> }
   | {
       mode: "local";
       Workspace: import("react").ComponentType<{ view: string }>;

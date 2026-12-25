@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 test("proxy connects to the migrated database", async ({ page, request }) => {
   await page.goto("http://127.0.0.1:5173");
+  await expect(page.getByText("Start with your resume")).toBeVisible();
   await expect(page.getByText("Connected", { exact: true })).toBeVisible();
   await expect(page.getByText("Ready", { exact: true })).toBeVisible();
   const rejected = await request.get(
@@ -38,13 +39,42 @@ test("demo only requests static assets", async ({ page }) => {
     "Settings",
     "Match Details",
     "Resume Studio",
+    "Application Tracker",
+    "Dashboard",
   ]) {
     await page.locator("nav").getByRole("link", { name }).click();
+    await expect(page.locator("header")).toContainText(
+      "Synthetic demo — Precomputed results",
+    );
+    await expect(page.locator("main .panel").first()).toBeVisible();
     await expect(page.locator("input[type=file]")).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Export data" })).toHaveCount(
       0,
     );
   }
+  await expect(page.locator(".demo-row").first()).toContainText(
+    "Platform engineer",
+  );
+  await page.getByLabel("Fictional resume").selectOption("1");
+  await expect(page.locator(".demo-row").first()).toContainText(
+    "Cloud associate",
+  );
+  await page.screenshot({ path: test.info().outputPath("demo.png") });
+  await page.setViewportSize({ width: 360, height: 740 });
+  for (const link of await page.locator("nav a").all()) {
+    await link.click();
+    await expect(page.locator("h1")).toHaveText(await link.innerText());
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(360);
+  }
+  expect(
+    await page.evaluate(() => [
+      localStorage.length,
+      sessionStorage.length,
+      document.cookie,
+    ]),
+  ).toEqual([0, 0, ""]);
   expect(unexpected).toEqual([]);
 });
 
@@ -208,4 +238,119 @@ test("Studio approves, previews, edits, reopens and deletes a local draft", asyn
   page.once("dialog", (dialog) => dialog.accept());
   await page.getByRole("button", { name: "Delete draft" }).click();
   await expect(page.getByText("Draft deleted.")).toBeVisible();
+});
+
+test("dashboard recovers from an expired session", async ({ page }) => {
+  await page.route(
+    "**/api/v1/dashboard",
+    (route) => route.fulfill({ status: 403 }),
+    { times: 1 },
+  );
+  await page.goto("http://127.0.0.1:5173");
+  await expect(page.getByRole("alert")).toContainText("expired");
+  await page.getByRole("button", { name: "Retry dashboard" }).press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "Opportunities" }),
+  ).toBeVisible();
+});
+
+test("compare, shortlist, draft and track offline", async ({ page }) => {
+  test.setTimeout(70000);
+  const unexpected: string[] = [];
+  await page.route("**/*", (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin === "http://127.0.0.1:5173") return route.continue();
+    unexpected.push(url.hostname);
+    return route.abort();
+  });
+  await createMatch(page, "Orbit engineer");
+  for (const [name, skill] of [
+    ["Cloud assistant", "Python"],
+    ["Platform assistant", "Terraform"],
+  ]) {
+    await page.locator("nav").getByText("Job Inbox").click();
+    await page.getByLabel("Job title").fill(name);
+    await page
+      .getByLabel("Description")
+      .fill(
+        "Required: Linux\nRequired: " +
+          skill +
+          "\nPreferred: Docker\nYou will maintain Linux servers.",
+      );
+    await page.getByRole("button", { name: "Import job", exact: true }).click();
+    await page.getByRole("button", { name: new RegExp(name) }).click();
+    await page
+      .getByRole("button", { name: "Confirm all classifications" })
+      .click();
+    await expect(page.getByLabel("Revision history")).toContainText(
+      "Revision 2",
+    );
+  }
+  await page.locator("nav").getByText("Match Details").click();
+  await page.getByLabel("Cloud assistant").check();
+  await page.getByLabel("Platform assistant").check();
+  await page.getByRole("button", { name: "Run matching" }).click();
+  await expect(page.locator("article.inspection")).toHaveCount(2);
+
+  await page.locator("nav").getByText("Dashboard").click();
+  const version = page.getByLabel("Comparison version");
+  await expect(page.locator(".opportunity")).toHaveCount(3);
+  await expect(page.locator(".gaps")).toContainText("2 of 3");
+  await expect(page.locator(".opportunity").first()).toContainText(
+    "Cloud assistant",
+  );
+  const chosen = await version.inputValue();
+  await version.selectOption({ index: 1 });
+  await version.selectOption(chosen);
+  await expect(page.locator(".opportunity")).toHaveCount(3);
+  await page.getByLabel("Sort by").selectOption("title");
+  await page.getByRole("button", { name: "Apply filters" }).click();
+  await expect(page.locator(".opportunity").nth(1)).toContainText(
+    "Orbit engineer",
+  );
+  await expect(
+    page.getByRole("button", { name: "Apply filters" }),
+  ).toBeEnabled();
+  await page.screenshot({ path: test.info().outputPath("desktop.png") });
+
+  await page.getByLabel("Job title").fill("Orbit");
+  await page.getByRole("button", { name: "Apply filters" }).press("Enter");
+  const row = page
+    .locator(".opportunity")
+    .filter({ hasText: "Orbit engineer" });
+  await expect(row).toContainText("conflict");
+  await expect(page.locator(".gaps")).toContainText(/terraform/i);
+  await expect(page.locator(".gaps")).toContainText("1 of 1");
+  await row.getByRole("button", { name: "Shortlist" }).click();
+  await expect(row).toContainText("Saved");
+  await row.getByText("Open Studio").click();
+  await page.getByRole("checkbox", { name: /Approve Linux/ }).check();
+  await page.getByRole("button", { name: "Preview selection" }).click();
+  await page.getByRole("button", { name: "Create draft" }).click();
+  await expect(page.getByLabel("Draft text")).toHaveValue("Skills\nLinux");
+  await page.getByText("Track application").click();
+  await page.getByLabel("New status").selectOption("applied");
+  await page.getByLabel("Submitted version").selectOption(chosen);
+  await page.getByRole("button", { name: "Record status" }).click();
+  await expect(page.locator("ol")).toContainText("Applied");
+  await page.getByLabel("New status").selectOption("interviewing");
+  await page.getByRole("button", { name: "Record status" }).click();
+  await expect(page.locator("ol")).toContainText("Interviewing");
+  await page.reload();
+  await expect(page.locator("ol li")).toHaveCount(3);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.screenshot({ path: test.info().outputPath("tracker.png") });
+  await page.getByText("Open draft").click();
+  await expect(page.getByLabel("Draft text")).toHaveValue("Skills\nLinux");
+  await page.locator("nav").getByText("Dashboard").click();
+  await page.getByLabel("Comparison version").selectOption(chosen);
+  await expect(page.locator(".opportunity").first()).toBeVisible();
+  await page.screenshot({
+    path: test.info().outputPath("mobile.png"),
+    fullPage: true,
+  });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+  expect(unexpected).toEqual([]);
 });
